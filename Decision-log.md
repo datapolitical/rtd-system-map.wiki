@@ -585,6 +585,12 @@
   per "## " section with a grouped contents page, regenerated on every change
   on main (`scripts/wiki.mjs`, `.github/workflows/wiki.yml`). This file stays
   the only source; the wiki is never edited by hand.
+- 2026-11-08: Unattended work talks only through GitHub issue labels and
+  comments: a GitHub Actions worker (`.github/workflows/agent.yml`) does
+  the building, fixing and finding, and a home evaluator checks finished
+  work and writes the worker's next instructions. Either side can stop or
+  restart without the other noticing; the satellite overlay
+  (`qa/sat/render.py`) is how builders check their own work first.
 
 ---
 

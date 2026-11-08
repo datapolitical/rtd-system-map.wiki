@@ -1,0 +1,29 @@
+The map is worked on continuously in two halves that talk only through
+GitHub issue labels and comments, so either side can stop or restart
+without the other noticing.
+
+- The worker runs on GitHub Actions (`.github/workflows/agent.yml`,
+  every four hours and on demand): one issue or one review pass per run,
+  done by an AI agent, with map changes on branches and docs, tests and
+  CI allowed to main fast-forward. Its briefs are `.github/daily/find.md`
+  and `.github/daily/fix.md`; it records what it did in `ledger.json` on
+  the orphan branch `daily-ledger` and one line per run on the "Agent log"
+  issue. When a run finishes a map change it posts an evaluation request
+  (branch, commit, round, what was asked, what changed, and where to look,
+  with views that open the map at the zooms where the change shows) and
+  labels the issue `ready for evaluation`.
+- The evaluator runs on the home machine and is the only thing that talks
+  to a human. It checks the preview, puts phone captures beside a
+  satellite overlay (`qa/sat/render.py`), and returns `pass` (a phone
+  check for a human), `revise` (instructions for the worker), or
+  `escalate` (a decision only a human can make). After round 3 without a
+  pass it escalates whatever the evaluation said.
+
+The satellite overlay (`qa/sat/render.py`) draws Esri satellite tiles
+with OpenStreetMap shapes and the map's own stops, rail lines,
+terminals, structures and stations on top, so a builder checks their own
+work against the real structure before asking for evaluation.
+
+---
+
+This page is the "Unattended work" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#unattended-work).

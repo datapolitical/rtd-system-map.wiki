@@ -44,3 +44,7 @@ decision log at the bottom.
 - [V1 review](V1-review) — Red team, 2026-11-01
 - [V2 review](V2-review) — Red team, 2026-11-07
 - [Sources](Sources)
+
+**Other sections**
+
+- [Unattended work](Unattended-work)

@@ -36,4 +36,8 @@
 - [V2 review](V2-review)
 - [Sources](Sources)
 
+**Other sections**
+
+- [Unattended work](Unattended-work)
+
 [DESIGN.md on GitHub](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md)
