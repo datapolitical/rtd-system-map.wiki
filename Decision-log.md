@@ -598,6 +598,14 @@
 - 2026-11-08: Work is credited to who made it (free model, DeepSeek or
   Claude) in the commit author, a "Made by" line on every comment, and a
   `made by:` label on the issue, so it is clear which models did which work.
+- 2026-11-08: The worker runs DeepSeek V4.1 Flash only, and only when there
+  is a reason to: instructions waiting, a human's answer, or a review once
+  the map on main has changed. Its first four runs, on the free models,
+  produced nothing: the models ended their turns early and the workflow
+  took that as success. Now a job is done only when the agent writes
+  `daily-summary.txt` (until then it is told to carry on), and the
+  workflow sets the labels after each run from what really happened on
+  GitHub, so a finished or stuck issue is never picked again by itself.
 
 ---
 
