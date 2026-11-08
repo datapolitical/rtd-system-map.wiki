@@ -1,0 +1,364 @@
+All data is public and comes from RTD. Nothing depends on a private key, a
+private server, or the departures project on mini.
+
+## Map geometry: RTD's own system map
+
+The same ArcGIS feature services that RTD's official Experience Builder map
+uses. All are public, return GeoJSON, and allow requests from any site. The
+build discovers them from the Experience item on every run (see Rule 1). The
+table below shows what that discovery currently finds, as of 2026-11-01 (web
+map `941d6614b0cf4ece851cad9960e295e7`).
+
+Base: `https://services5.arcgis.com/1fZoXlzLW6FCIUcE/arcgis/rest/services/`
+
+| Layer | Service / layer | Notes |
+|---|---|---|
+| Bus and rail routes | `RTD_GIS_Current_Runboard/FeatureServer/4` | 131 routes. `TYPE` is LOC, REG, SKY, CNR or LRT (LRT includes commuter rail). `SERVICE` gives the category. |
+| FlexRide zones | `RTD_GIS_Current_Runboard/FeatureServer/7` | 13 polygons |
+| Rail stations | `RTD_GIS_Current_Runboard/FeatureServer/1` | 77 stations |
+| Facilities | `RTD_GIS_Current_Runboard/FeatureServer/0` | 131: Park-n-Rides, transit centers, stations. Parking spaces (`AUTOS`) and fees. |
+| Bus stops | `RTD_GIS_Current_Runboard/FeatureServer/2` | 7,555 stops. `BSID` matches the GTFS `stop_id` for 7,497 of them. |
+| RTD boundary | `RTD_GIS_Boundaries/FeatureServer/0` | Use the web map's own filter (currently `BND <> 'IN'`) |
+| Landmarks | `RTD_Search_Layers/FeatureServer/1` | 371 landmarks, for search. Found through the Experience's search data source. |
+
+Where RTD's web map applies a filter to a layer, the build reads and applies
+that filter instead of copying it into our code.
+
+The boundary layer RTD's map shows is a mask: a large rectangle with the
+district cut out of it. ArcGIS's GeoJSON output lists that cut-out as a
+separate polygon, so the build rebuilds polygon nesting from the geometry
+for every polygon layer.
+
+The build step downloads these and saves simplified GeoJSON, so the site
+doesn't depend on ArcGIS staying up.
+
+**Rail is drawn from GTFS shapes, not from RTD's map.** RTD's map draws some
+rail lines twice on slightly different paths, with tail track past the last
+station and connecting spurs, so line ends looked wrong and shared track
+couldn't be found. Each rail line is drawn from the shape its trains most
+often use in each direction on a typical weekday, simplified to about a
+meter. A line with no shapes keeps the map's geometry. Then the build:
+
+- keeps a line's track once: the longest direction whole, the other only
+  where it goes somewhere the first doesn't
+- drops kinks where a shape doubles back over less than 100 m (at a stop or a
+  switch), which offset lines would turn into spikes
+- cuts the track at each line's end stations, removing tail track
+- moves each station onto its lines' track when it's within 200 m, since
+  RTD's station points can sit a platform's width off it
+
+## Frequency and schedules: RTD's GTFS feed
+
+`https://www.rtd-denver.com/files/gtfs/google_transit.zip` (about 11 MB).
+RTD updates it with each runboard and sometimes between runboards. The build
+records the feed's `feed_version` and file hash in `meta.json`.
+
+**How frequency is measured.** For each route and direction, take the typical
+(median) gap between departures at one representative place within a time
+window; a rail line's place is its busiest stop, a bus route's is described
+under "Bus routes are measured by stretch". A tier is set by the less
+frequent direction. When trips bunch, the average gap stands in for the
+median: if the average is more than 1.5 times the median, the average is
+used (`BUNCHED` in `scripts/lib/gtfs.mjs`). The threshold comes from the
+November 2026 feed, where genuinely bunched pairs ran at 4 times the median
+or more and ordinary timetable drift stayed under 1.4. Route 8's Broadway
+stretch is the one that changed: "every 7 min" became every 30. The window
+follows the time the map shows:
+
+| Time shown | Window |
+|---|---|
+| Weekday daytime (the full map, the default) | 9am to 3pm on a representative weekday |
+| Saturday, Sunday | 9am to 3pm on a representative date |
+| Weekday evening | 7 to 10pm on a representative weekday |
+| Live | the next 90 minutes of today's service |
+| A day and time you pick | the 90 minutes from then, on that date's service |
+
+Times are Denver's, whatever time zone the device is set to. Representative
+dates come from the feed's calendar (see Rule 1). Live and a picked time use
+the real calendar for that date, exceptions included.
+
+**How this compares with RTD's and DRCOG's measures.** The map's measure is
+for riders: how often one line comes at one time of day. It is not RTD's
+service standard, and the README says so where RTD's staff will look first.
+
+- RTD's *Transit Service Policies & Standards* (revised July 22, 2016, the
+  latest version found, see Sources) sets minimum frequencies by service type
+  and time of day, "by corridor (multiple routes sharing a segment)" (Table
+  1). Its weekday midday is 9am to 3pm, the same window as ours; its peaks
+  are 6 to 9am and 3 to 6pm (our "Rush hours only" test uses 3 to 8pm). Rail
+  and BRT: every 15 min weekdays 6am to 6pm, every 30 weekday evenings and
+  Saturday, every 60 on Sunday and late at night. Local buses: every 30 at
+  peaks; every 30 or 60 at midday, by ridership; every 60 evenings and
+  weekends. It defines no "frequent" label. Section 2.3.4 says RTD schedules
+  on the clock (every 60, 30, 15, 10, 7.5 or 5 min), so our tier breaks at
+  15, 30 and 60 sit on RTD's own scheduled frequencies.
+- DRCOG's Metro Vision plan calls a stop high-frequency when it has 96 or
+  more departures on a typical weekday (an average of every 15 min across
+  the day), counted at the stop.
+
+Where the map differs: it measures each route alone (combined frequency on
+shared streets is open, see "Corridors by combined frequency are not
+built"), and it shows one window, so all-day standards and the map can
+disagree about the same route.
+
+| Tier | In the window | How it's drawn |
+|---|---|---|
+| Frequent | every 15 min or better | bold, full ink |
+| Every 30 | 16–30 min | medium |
+| Hourly | 31–60 min | thin, light |
+| Infrequent | more than 60 min, or a single trip | thin, light (the same look as hourly) |
+| Not running | no departure in the next hour (Live, picked time); no trips that day (typical times) | hairline, faint, no tag |
+
+Hourly and infrequent stay separate in the data (`tier` keeps both) but share
+one look and one row in the key, "Every 31 min or more", because the 30-minute,
+hourly and less-than-hourly looks could not be told apart on screen.
+
+In the typical views, a route that runs that day but not in the window is
+described by when it does run:
+
+- **Rush hours only:** trips both before 9am and between 3 and 8pm. Drawn
+  thin, dashed, and faint.
+- **A few trips:** any other part-time pattern. Drawn thin, dotted, and faint.
+
+In Live, the same routes are simply running or not, and their panel says
+"Rush hours only".
+
+"Rush hours only" is a promise about *when*, so it is used only when the
+route really runs in both rush periods. A route whose only trips are early
+in the morning is "A few trips"; calling that rush-hour service would mislead.
+
+Every frequency shown to riders says when it applies. Some examples:
+
+- "Every 10 min now"
+- "Every 15 min, weekdays 9 to 3"
+- "Not running now, starts 5:12 am"
+- "No more trips today"
+
+The route panel also shows weekday peak, evening, Saturday, and Sunday
+frequency, plus first and last trips, so one number is never read as all-day
+service.
+
+**Bus routes are measured by stretch, not once per route.** A bus route can
+come every 15 minutes in one place and a few times a day in another: the
+Flatiron Flyer family was drawn as every 15 minutes all the way to Aurora,
+where only a few trips a day run, and routes 83, 225, 228, AB, AT and NB had
+the same error. So the build (`scripts/lib/stretches.mjs`):
+
+1. cuts each drawn bus line into 50 m cells
+2. matches the cells to GTFS shapes (within 50 m, on a similar bearing).
+   A shape can pass a cell twice: a loop, or a tail past the last stop where
+   the bus runs back empty along the street it came in on (the airport
+   routes do). Each trip pattern takes its closest pass that lies between
+   its own first and last stops
+3. measures the weekday 9am to 3pm gap in each direction at one
+   representative place for each stretch, the middle of the stretch's longest
+   run; the worse direction sets the tier
+4. merges runs shorter than 600 m (300 m at a free end) into their neighbour
+
+In `routes.geojson` each bus feature is one stretch with its own `tier`,
+`wk`, `sa`, `su`, trip counts, and first and last times. It also carries
+`route_tier` and `route_wk` for the whole route, and `stretch` (0 is the
+longest). A stretch's tier can be `none`: no weekday service there, weekend
+only. Today 31 of 108 bus routes are split. `directory.json` keeps one
+whole-route entry per route. Rail is not split.
+
+Known limit: the worse direction sets the tier even where it is a couple of
+stray trips on a one-way roadway. The AL's last 0.8 km into the airport
+carries 16 inbound trips a day, hourly, and 2 outbound, so it is drawn "rush
+hours only"; the hourly line beside it reaches the terminal. Ignoring a
+direction with under a quarter of the other's trips was tried 2026-11-06 and
+not adopted: it also relabelled pieces of the 169L, 225 and FF where neither
+reading is clearly better.
+
+**What the build publishes for this.** The build doesn't fix one answer. It
+publishes:
+
+- **The weekday daytime tiers** on the route lines themselves, as now, so
+  the full map draws with nothing else loaded.
+- **Shared-street labels** (`busnames.geojson`, built and tested, not loaded
+  by the page since 2026-11-06; see ["Bus routes"](Map-design#bus-routes), "Numbers"): where several
+  routes share a street (within 35 m, within 25 degrees of bearing), one
+  label run naming them, strongest tier first and then in number order, at
+  most four, with a "+" for the rest. Fields: `pills`
+  (`"0:frequent 15:frequent 9:slow +:more"`: each route's look, the two main
+  tiers and one look for every slower tier, so a route's hourly and
+  rush-hour stretches share a row), `text_main` (the routes every 30 minutes
+  or better, as text), `more` (1 when the row doesn't name every route),
+  `routes`, `tier` and `n`. This is naming only: lines are still drawn per
+  route, not by combined frequency (see ["Open questions"](Open-questions)).
+- **Stops** with `lines`, the drawn map routes that actually stop there
+  (families mapped to the drawn code, so FF1 is FF), and `heading`
+  ("Northbound", "Southeast-bound", and so on). Stop popups used to list
+  routes that pass a stop but do not stop at it, with no direction.
+- **`meta.json`:** besides source versions and bounds, `window` (`{"from":
+  "09:00","to":"15:00"}`, from which the page words "Weekdays, 9am to 3pm"),
+  `rail[].ends` (each line's two end names, from what trains there say
+  they're going),
+  and `counts.busnames`. `tiers` counts the routes with at least one stretch
+  in each tier.
+- **FlexRide zones** carry `url`, which is null for every zone today: RTD's
+  layer and GTFS have no per-zone link. The page falls back to RTD's general
+  FlexRide page (a named constant in `public/js/select.js`).
+- **A schedule summary:** each route's departure times at its reference stop,
+  for each direction and service pattern, plus the calendar with its
+  exceptions. It loads in the background after the map draws, so Live and
+  the other times switch instantly. It must stay small: tens of KB
+  compressed, measured on every build.
+- **Per-route timetables:** compact stop patterns with trip start times and
+  offsets, one small file per route. They load when a stop, station, or route
+  panel opens, and give scheduled departures where there's no live
+  prediction.
+
+The page works out the tiers for any moment from the summary. In Live it
+recomputes every minute and fades a line to its new tier when it changes.
+
+## Station service: also from GTFS
+
+RTD's station layer lists every station, including ones with no trains right
+now. Today ten stations on the downtown loop and Welton Street (16th &
+California, 16th & Stout, 18th & California, 18th & Stout, 20th & Welton,
+25th & Welton, 27th & Welton, 30th & Downing, Theatre District, Colfax at
+Auraria) have no rail trips at all, but RTD's map draws them like every other
+station. Service will return to them, so the build must notice both the loss
+and the return on its own.
+
+On every build:
+
+1. Find GTFS stops served by rail trips and group platforms by their
+   `parent_station`.
+2. Match each group to the nearest station on RTD's map within 300 m.
+3. For each map station, check the feed's calendar (with its exceptions):
+   - **Served:** trains call there in the next seven days. Its lines are the
+     rail routes that call there in that window.
+   - **Returning:** no trains this week, but the feed has trains there on a
+     later date. The map says "Trains return Nov 23".
+   - **No current service:** no trains anywhere in the feed.
+
+When RTD's feed brings trains back downtown, those stations draw as normal
+stations on the next build, with no code or data change. The build reports
+GTFS rail stops that match no map station, and fails if fewer than half of the
+map's stations are served (a broken join, not a network change).
+
+## Trains that aren't a line
+
+RTD's feed can list trips under a line that RTD doesn't advertise. Today it
+has five early-morning "D Line" trains a day, all southbound from Englewood
+to Mineral, stopping only at C Line stations: trains getting into position
+for their first runs. Drawn as a line, they put a D on the map that riders
+can't use.
+
+So a rail line whose trips all run in one direction, and which stops only
+where another line also stops, is not drawn, listed, or shown at stations.
+The build reports it ("not drawn, one-way trains on other lines' track: D").
+A line that runs both ways, or serves a station no other line does, is drawn
+as usual, so a real D Line returns to the map on its own.
+
+Routes are matched between ArcGIS and GTFS in this order:
+
+1. By route number or ID: ArcGIS `ROUTE` against GTFS `route_short_name` or
+   `route_id`. For example, the map's `FREE` is GTFS route ID `FREE`, whose
+   short name is `FreeRide`.
+2. As a family RTD draws as one line, such as `FF` for FF1 to FF5. Family
+   members share the map route's prefix and have exactly the same route name.
+   A route RTD's map draws on its own is never another's family member, so
+   225D and 225T stay their own lines while ATA, which has AT's name, joins
+   AT. A family's frequency is measured across all its members, as riders on
+   the shared trunk experience it.
+3. Map routes that share a code with a FlexRide zone (`BMFX` and so on) are
+   on-demand service with no timetable. The zone layer draws them, and they
+   are left out of the route lines and the match check.
+
+The build reports any map route that still doesn't match, and stops if more
+than 5% don't. It reports any GTFS route RTD's map doesn't draw (none today)
+without stopping.
+
+**Routes go by their timetable names.** ArcGIS `ROUTE` is RTD's own code
+for a route, and it is not always the name riders know: the map layer's
+`BOND` is the Bound, `FMR` the MetroRide, `FREE` the FreeRide, `LD` the LD1.
+Everything a rider reads (map labels, panels, the Lines list, stops,
+stations, search results) shows the name on the bus and the timetable, by
+this rule in the build (`riderNames`), with no list of routes:
+
+- A map route that matches exactly one GTFS route takes that route's
+  `route_short_name`.
+- A family drawn as one line keeps the map's code, which is the part its
+  members' names share (FF for FF1 to FF5).
+- A route keeps the map's code if the timetable name has a space (routes are
+  listed with spaces between them) or another route already goes by it.
+
+The map's code is kept only as `code` in the route's directory entry, so a
+search for "BOND" or "FMR" still finds the route. RTD's stop layer lists
+routes by the map's codes; the build translates those too. The build reports
+each change ("shown by their timetable name: BOND as Bound, ...") and
+`meta.json` lists them under `renamed`. Checked 2026-11-06: four routes
+change, and the other 113 already had the same code in both sources.
+
+## Live data: RTD's GTFS-realtime feeds
+
+`https://open-data.rtd-denver.com/files/gtfs-rt/rtd/VehiclePosition.pb`, plus
+`TripUpdate.pb` and `Alerts.pb` in the same folder. Keyless and updated about
+every 30 seconds. VehiclePosition is about 32 KB and covers about 380 vehicles
+with route, trip, position, heading, and occupancy. TripUpdate is about 340 KB.
+
+These feeds don't allow cross-site requests (no CORS headers, and the
+browser's preflight check gets a 403), so the page can't read them itself. The
+site relays them, and the relay pushes rather than being polled: one
+Cloudflare Durable Object (`live/`, class `LiveRoom`) fetches the feeds
+while anyone has Live on and sends each change to every open page over a
+WebSocket (`/live/stream`, a Pages Function that hands the socket to the
+object; same-origin only). The object polls RTD every 15 seconds, asks for
+alerts once a minute, stores the latest decoded state, and stops polling when
+the last page leaves, so RTD sees at most four requests a minute from the
+whole site, and nothing at all when nobody is watching. A page that connects
+gets the current state at once; one that sees nothing new gets a small tick
+so it knows the relay is alive. The object decodes the protobuf
+(`live/src/gtfsrt.mjs`, a hand-written reader of the few fields used, no
+dependencies) and sends compact JSON, so the page has no decoder to load.
+
+This replaced the first plan, a pull relay (a Pages Function per request with
+a 10-second edge cache). That costs a Pages Function invocation for every
+poll by every viewer, about 240 an hour per person with Live on, against a
+free allowance of 100,000 a day. A push relay costs about one request per
+page per visit plus a fixed four a minute, however many people are watching;
+the nextride departures board uses the same shape of relay.
+
+RTD's realtime feeds name some routes differently from its GTFS: its trains
+report as 101E, 103W, 107R and so on where GTFS says E, W and R, and some
+bus variants (83L, FF1, AB3) report under names GTFS folds into one route.
+The build reads the vehicle and trip-update feeds and learns the table from
+the trips both feeds name (`scripts/lib/realtime.mjs`), writing it to
+`meta.json` as `live.routes`; nothing is listed by hand, and a feed that's
+down at build time teaches nothing that day without failing the build. The
+page puts a vehicle on its route by that table, and for an id the build never
+saw, tries the pattern the table shows (the leading number removed) if that
+names a route on the map; otherwise the vehicle isn't drawn.
+
+What each feed is used for:
+
+| Feed | Used for |
+|---|---|
+| VehiclePosition | Vehicles on the map, with heading and occupancy |
+| TripUpdate | Predicted departures in stop and station panels, and how late a vehicle is |
+| Alerts | Alert marks on the map, and alert text in panels |
+
+The page listens only while Live is on and the tab is visible; a hidden tab
+closes its socket and reconnects, getting the current state at once, when it's
+looked at again. A dropped connection is reopened with a growing wait, up to
+half a minute, spread so a relay restart isn't met by every page at once.
+Predictions (TripUpdate) are not relayed yet; they will be asked for per stop
+over the same socket while a stop or station panel is open. Vehicles glide
+between updates unless the user prefers reduced motion. A vehicle whose own
+report is more than two minutes old is not drawn, and when the newest feed the
+relay has is that old, Live says positions aren't loading and shows the map
+without them. A departure is called live only when it comes from a prediction.
+Otherwise it's scheduled, and looks it.
+
+## Addresses
+
+Street-address search uses Photon (`photon.komoot.io`), an OpenStreetMap
+geocoder that allows cross-site requests, limited to the Denver region. RTD's
+own address layer covers only RTD facilities.
+
+---
+
+This page is the "Data" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#data).

@@ -1,0 +1,296 @@
+**Clean, at the quality of the best product design,** in this site's own
+look rather than anyone else's: nothing on screen without a job, a few
+controls all the same size (44 px), solid white with soft depth instead of
+borders, and one typeface. The map
+fills the screen; there is no title bar or tagline.
+
+The controls:
+
+- **Live** is the one labeled button, because it's the one that changes what
+  the map means. Off, it's white with the word "Live". On, it fills with the
+  live mark and the time ("Live, 9:41 pm").
+- **The key** is a button with an icon (a thick rail-colored line with a
+  white station circle over a shorter, thinner ink line), the word "Key" and
+  the time the map shows ("Weekdays, 9am to 3pm"). It opens on demand, and is
+  open by default only on wide screens. It folds to its button while a panel
+  is open.
+- **Zoom:** touch screens get no zoom buttons, because people pinch.
+- **Locate me** is an arrow that fills blue once it has found you, and you're
+  a blue dot with a white ring. If it finds you outside RTD's area, the map
+  stays where it was and says "You're outside RTD's area, so the map stayed
+  here."
+- **Whole network** is a button with the map controls, with the words on
+  it and four arrows pointing out, that zooms out to all of the network. On
+  a phone it is the way to Boulder and Longmont from the opening view, so
+  it is labelled, not an icon alone. It hides while the whole network is
+  on screen, where it would do nothing.
+- **North up, flat.** The map can't be rotated or tilted, by drag, touch or
+  keyboard, and a bearing or pitch in a link's hash is dropped. A rotated map
+  had no way back, because there is no compass.
+- **Bounds.** The map can't be panned far outside RTD's area: the routes'
+  bounds plus a margin.
+- **Map credits** sit in a small tab in the corner.
+
+## Layout
+
+Phone: full-screen map, with search at the top and the key under it, with
+Live at the right of the key's row. A bottom sheet appears only when
+something is open.
+
+```
+┌───────────────────────────┐
+│ [⌕ Search lines, places | Lines] │
+│ [key]            [● Live] │
+│                           │
+│           map             │
+│                           │
+│ (i)                  [➤]  │  credits, locate me
+└───────────────────────────┘
+
+after a tap:
+├───────────────────────────┤
+│ ───                       │  drag handle
+│ Colfax & Pearl  stop 12345│
+│ [15] Downtown     4 min ● │
+│ [15] Aurora      11 min ● │
+└───────────────────────────┘
+```
+
+The search bar is the top row, with a "Lines" button at its right end. The
+sheet has three heights: peek (120 px), half, and full, measured from below
+the search bar and key. It opens at a height that fits its content, up to
+half. Drag or tap the handle (a 44 px touch target) to move between them.
+
+Desktop (768 px and wider): search sits at the top left, 380 px wide, with
+the key's button under it. The sheet becomes a card on the left, 380 px
+wide, floating over the map under both.
+
+Tab order from page load: search, Lines, the key, the map, then the map
+controls. The map's accessible name says how to open things without a
+pointer: "To open a route or place, use Search or Lines." Safari's Tab key
+skips buttons and links by default, so every button and link gets an
+explicit `tabindex="0"` as it's added to the page (`tabbable.js`); the order
+is then the same in Safari, Firefox and Chrome.
+
+One panel replaces popups. Esc closes it. Focus moves to the panel's title
+when it opens and returns to where it was when it closes. Motion is reduced
+when the user prefers it.
+
+## Opening state
+
+Live is off. Where the map opens is the first of these that applies:
+
+1. **A shared link** opens on what it shares, and nothing moves it.
+2. **Your location, if the browser already allows it.** The map opens on
+   you at zoom 13.5 (every route number around you, and about a 20-minute
+   walk each way), with your blue dot. The page never asks for your location
+   on load: it checks the permission, and only an existing "allowed" counts.
+   If you've started using the map before the position arrives, or you're
+   outside RTD's area, the map stays where it is and says nothing. Safari on
+   iPhone mostly answers "ask" unless the site is set to Allow, so most
+   iPhones get the next case.
+3. **Phones open on the middle of the service:** the box that holds the
+   middle 60% of weekday service (trips times distance) east to west and
+   north to south, worked out by the build from RTD's data
+   (`scripts/lib/core.mjs`, `meta.bounds.core`). Today that is central
+   Denver and west Aurora, about Wadsworth to Peoria, at about zoom 10: close
+   enough to tell stations apart and read their names. It is framed between
+   the search bar and key above and the buttons below.
+4. **Wider screens open on the whole network** drawn at full strength (rail
+   and buses every 30 minutes or better), beside the open key, at about zoom
+   9.4, where stations and signs already read.
+
+**Whole network** is one tap from any of these. On a phone it frames the
+full-strength network with 36 px of room each side for the names of the
+places at its ends (Boulder), at about zoom 8.5, which is the overview: lines
+and letters, no station marks (see ["By zoom level"](Map-design#by-zoom-level)).
+
+Short screens (under 500 px tall) are framed like phones; on a phone held
+sideways the map is framed beside the search bar and key, not under them.
+
+Why not the whole network on a phone: at zoom 8.4 it put every station,
+ten line-end signs and the Union Station sign in a strip a third of the
+screen tall. Stations were a
+few pixels apart, the signs and city names covered the lines, and nothing
+could be read or tapped accurately. The whole-network overview answers "what
+shape is the system"; someone on a phone is more often asking about a place.
+
+Known limits: the service-weighted box reaches north to Thornton, so the top
+third of a phone's opening view is the N line alone. Union Station has no
+name in a phone's opening view: its name has nowhere clear of the lines
+that meet there until about zoom 12.
+
+- **Returning visitors** open where they left off, with Live as they left it.
+  Someone who rides with Live on gets it back.
+
+## What the opening view tells you
+
+Without a card or a caption, the first screen answers:
+
+- **What the network is:** every line in view, drawn by how often it comes.
+- **What each line is:** rail letters along the lines, and frequent bus
+  numbers.
+- **Where the stations are, and what they're called.**
+- **Where things are:** city and town names, kept quiet and off the lines.
+- **That there's more:** the "Whole network" button.
+- **How to see right now:** the Live button.
+
+## One tap model
+
+- Tap a vehicle (Live): vehicle details.
+- Tap a station: the station, trains first. When it's closed, "Closed: no
+  trains this week" (or the return date) comes first. Then buses, then
+  parking.
+- Tap a stop: the stop ("Stop 17731 · Southbound"), then only the routes that
+  stop there.
+- Tap a Park-n-Ride or transit center: the station if one is within 300 m;
+  otherwise its own panel, with the spaces and the routes at stops within
+  400 m.
+- Tap an alert mark (Live): the alert.
+- Tap a rail letter or a line-end sign: that line.
+- Tap on or near lines: "Routes here", strongest first.
+- Tap a FlexRide zone: a FlexRide panel, or the last row of a list when lines
+  are there too.
+- Tap anywhere else: "From here" for that spot (not built yet). A tap on
+  nothing closes the panel.
+
+Routes are opened from a list (Routes here, a station, search, Lines), from
+their tag or letter, or by tapping near the line.
+
+## Search
+
+Search finds routes (by number, letter or name), rail stations, Park-n-Rides
+and transit centers, and bus stops (by name or stop number). It does not find
+addresses or landmarks yet. Results are a short list, at most eight, grouped
+as Routes, Stations, Park-n-Rides and transit centers, and Bus stops. An
+exact route number comes first; trains come before buses on a tie. A route
+shown by its timetable name is also found by RTD's map code for it ("BOND"
+finds the Bound). When the
+words typed are a station's or Park-n-Ride's whole name, that group leads,
+so "Union Station" is the station, then the lines that go there. Choosing a
+result moves the map there and opens its panel. An empty result says so in
+plain words.
+
+It works by keyboard: the arrow keys move through results, Enter opens one,
+Esc closes the list, and a screen reader hears how many results there are.
+The stops file (1.5 MB) loads when the search box is first used, never at
+page load.
+
+## Highlight, don't list
+
+Opening a route draws it over a white casing, fades everything else to about
+20% (with MapLibre global state), and labels its two ends. The end labels
+claim their space, so a city name beneath one gives way. Each stretch keeps
+its own tier's color and dash. The panel shows one route at a time; a list of
+20 routes in a popup is never the answer. On phones the panel is the bottom
+sheet; on desktop it is the left panel. The map's opening view and every
+"fit to route" leaves room for the panel, so the panel never covers what it
+describes.
+
+## Route panel wording
+
+The headline is the midday figure with "weekdays, 9am to 3pm" beside it.
+Under it are Weekdays, Saturday and Sunday rows. First and last trip go on a
+separate line, never beside the midday figure: the old popup read "Every 10
+min midday on weekdays, 3:12am to 1:19am", which looked like a span of
+frequency. When a route's stretches differ, a note lists them and the rows
+say "here" for the stretch under the finger. A stretch with no weekday
+service reads "No weekday service here; runs Saturday and Sunday". The panel
+ends with a link to RTD's timetable.
+
+Where a bus goes is read from its signs (GTFS `trip_headsign`), most common
+first, without the route's number, "free" and any "via ...", and with RTD's
+short forms spelled out (Stn, Ctr, PnR). An end at a rail station takes the
+station's name. Words every direction's sign begins with that are not part
+of any RTD station or facility name are the service's name, not a place, and
+are dropped: the FreeRide's signs read "Free MallRide Civic Center" and
+"Free MallRide Union Station" (RTD's old name for it), so it goes to Civic
+Center and Union Station. Route 37's "40th & Airport" and "40th & Colorado"
+share "40th &", which names places, so both stay whole.
+
+## Stations lead with trains
+
+A station's panel starts with its rail lines (bullet, where each goes, how
+often), then the buses that stop there, then parking. An unserved station
+says so first ("No train service right now" or "Trains return Nov 23").
+
+## Lines list
+
+A "Lines" button at the right of the search bar opens every rail line and
+bus route in the panel, grouped as in the key (trains, then each bus tier),
+so any route can be opened without finding it on the map. Each row opens
+that route, and Back returns to the same row in the list. The search box
+finds a route by number or name, so the list has no filter of its own. It is
+also the keyboard path to every route.
+
+## Shareable links
+
+The URL reflects what's open (`#route=15`, `#station=…`, `#here=lat,lon`) and
+when (`#at=sunday`, `#at=2026-11-27T18:00`, `#live`), so any view can be
+shared or bookmarked.
+
+## The key
+
+Always one tap away. The closed key is a button: its icon, the word "Key",
+and the time the lines show ("Weekdays, 9am to 3pm"; later "Sunday, 9am to
+3pm" or "Live, next 90 minutes"). The time is worded from `window` in
+`meta.json`. Open, it lists:
+
+- A one-line "An unofficial map of RTD buses and trains."
+- **Buses:** the frequency tiers, each a swatch of the line itself. The two
+  slowest share one row, "Every 31 min or more". There is no row for tier
+  `none`.
+- **Trains:** each rail line with its bullet, where it goes ("A to Airport"),
+  and a "How often" column.
+- **On the map:** Rail station; the hub ("Union Station, where the most
+  lines meet", its name from the data) while its ring is drawn; "Closed: no
+  trains this week"; Park-n-Ride; Transit center; Bus stop, when zoomed in
+  close; "FlexRide: book a ride in this area".
+- **Live**, only while Live is on: a train (the first rail line's arrow) and
+  a bus, each "zoom in to see them" below the zoom their layer starts at,
+  and the dot on the Live pill in words: fresh (pulsing, positions up to
+  `STALE_S` old, 2 min), stale (dimmed and still, nothing newer), off
+  (gray). The words are `dotStates` in `public/js/age.js`. The alert mark
+  joins this list when alerts are drawn.
+
+**The key draws nothing of its own.** Every mark in it is the map's: a
+station, sign or vehicle is the map's image (`addSymbol`, by the same id the
+layer asks for), shown at the size its layer draws it at the map's zoom now
+(the layer's `icon-size`, worked out for that zoom by `public/js/evaluate.js`
+from the layer definition itself, so no size is typed twice). A closed
+station and a bus stop are drawn from their circle layer's paint, FlexRide
+from its fill's hatch and its edge's dash, and
+each bus tier's swatch is its bus layer's own width, color, dash and cap at
+zoom 13. The station row follows the zoom: below 9, "Rail stations: zoom in
+to see them"; from 9 to 11 the tick or dot for a one-line station and for
+one across the most lines (both picked from the data); from where the
+capsule is at least half crossfaded in (10.625), the capsules. The hub's
+row is there only while its ring is at least half drawn (9.8 to 10.625).
+Marks that arrive only closer in (closed stations, signs, stops, FlexRide)
+are shown as they first look once faded in, since the row says what they
+are. The key's marks are drawn again
+when it opens, when the zoom settles while it is open, on a theme change,
+and when Live turns on or off. Each image has an alt naming the mark ("Small
+tick across the lines", "Train arrow"). The key's button icon and the rail
+bullets in the Trains list are the interface's own, not marks on the map.
+- A note: not affiliated with RTD, and when the data was updated.
+
+Once the other times (Weekday evening, Saturday, Sunday, Pick a day and
+time) are built, they go under the title.
+
+It shows what a symbol means, not statistics about it: no route counts.
+Rows appear only when the data has that thing (the closed-station row only
+when a station is closed). It has no layer toggles: Live is the one switch
+that changes what the map shows. When it scrolls, the title stays put and a
+"More below" hint shows.
+
+## While it loads
+
+The page shows the map's frame, the key, and a quiet "Loading the
+network…" line at once; transit lines draw as soon as they arrive, even
+before every basemap tile is in. The attribution is a small "i" button on
+phones, not a full-width bar.
+
+---
+
+This page is the "Interface" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#interface).

@@ -1,0 +1,95 @@
+*RTD's changes flow through automatically*
+
+When RTD edits its map or publishes a new schedule, the site picks it up on
+its own within about an hour. Nobody should have to touch the code, the data,
+or a deploy button for routine changes: new or retired routes, a new rail
+line, recolored lines, moved stops, new Park-n-Rides, a new runboard, or RTD
+pointing its map at different services.
+
+## Rule 1: nothing about the network is hardcoded
+
+The code knows how to draw *kinds* of things, never *specific* things.
+
+- **Sources are discovered, not listed.** The build starts from the one ID
+  that defines RTD's official map, the Experience Builder item
+  `4a812ebf793646be945b7d58dcfbb794`. It follows that item to its current web
+  map, then to the feature layers the web map uses, identifying each layer by
+  its role (routes, stations, facilities, stops, FlexRide, boundary) from the
+  service's own metadata. If RTD points its map at a new web map or new
+  services, the build follows.
+- **Rail lines, their letters, and their colors come from the data:** the
+  route layer plus GTFS `route_color`. A new line appears with its official
+  color and bullet without a code change.
+- **Side-by-side rail is computed, not assigned.** The build finds where lines
+  share track and works out each line's position in the bundle from the
+  geometry. Nothing lists which lines share which corridor.
+- **Categories come from attributes.** Bus styling is driven by computed
+  frequency and by ArcGIS `TYPE`/`SERVICE` values. An unfamiliar value falls
+  back to the plain local-bus style and is reported in the build log; it
+  never breaks the map.
+- **Prominence follows rules, not lists.** For example, "stations served by
+  rail show at low zoom." Never a list of station IDs (RTD's own web map
+  hardcodes one; we don't copy that).
+- **Frequency is recomputed on every build** from whatever schedule RTD
+  currently publishes. Representative dates (a typical weekday, Saturday, and
+  Sunday) are chosen from the feed's own calendar, skipping holidays and
+  one-off exceptions, so a new runboard needs no configuration. Live is
+  worked out in the page from the published schedule and calendar, so the
+  time of day, holidays, and service changes need no configuration either.
+
+Tables of current values in this document (layer URLs, rail colors, counts)
+are a snapshot for reference only. The code must not depend on them.
+
+## Rule 2: the site refreshes itself
+
+```
+every hour   Cloudflare Worker (cron)
+               │  ask RTD: has anything changed?
+               │  (Experience, web map and layer edit dates; GTFS file hash)
+               │  compare with /data/meta.json on the live site
+               ▼
+   changed?  ──yes──> Cloudflare Pages deploy hook
+                         └─> fresh build: npm run build, checks, deploy
+```
+
+- ArcGIS reports change dates directly: the Experience and web map items have
+  `modified`, and each feature service has `editingInfo.lastEditDate`.
+- RTD's GTFS download sends no `Last-Modified` or `ETag` header, but its bytes
+  are identical between downloads. The checker downloads the file (about
+  11 MB) and compares its SHA-256 hash with the last build's.
+- A full build runs only when something has actually changed.
+- `meta.json`, published with each build, records the version of every source
+  the build used. The checker compares against it, so it needs no stored
+  state of its own.
+- This runs on Cloudflare, not as a scheduled GitHub Action, because GitHub
+  turns off scheduled workflows in public repos after 60 days without
+  commits. That would silently stop updates.
+- Live vehicle data needs none of this. It is always current.
+
+## Rule 3: a bad update never breaks the site
+
+The build checks the data before it deploys:
+
+- Every source downloaded and parsed.
+- Counts are plausible: routes, stops, and stations are within a reasonable
+  range of the live site's `meta.json`. A sudden drop to zero means a broken
+  download, not a network change.
+- At least 95% of ArcGIS routes match a GTFS route.
+- Every rail line has a color.
+- At least half of the map's stations have trains (see "Station service").
+
+If any check fails, the build fails, and Cloudflare keeps serving the last good
+version. The live `meta.json` still shows the old versions, so the next hourly
+check tries again. A temporary outage at RTD therefore fixes itself.
+
+Cloudflare's deployment-failure notification emails the owner. That email is
+the only time a person needs to look, and it should be rare: a failure that
+lasts means RTD changed something structural, such as renaming fields or
+retiring the map.
+
+The footer shows when the map data was last updated ("Map data from RTD,
+updated Oct 30"), so a stale map is visible to everyone.
+
+---
+
+This page is the "Zero maintenance: RTD's changes flow through automatically" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#zero-maintenance-rtds-changes-flow-through-automatically).
