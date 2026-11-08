@@ -3,6 +3,8 @@
   [Working paper](https://wagner.nyu.edu/files/faculty/publications/Mind_the_Map_Guo_Zhan_2010.pdf)
 - Grison, Leprévost & Morgagni (2022). Do you believe in transit schematic
   maps? [Listing](https://timetableworld.com/?p=29315)
+- Roberts, M. J. (2014). What's your theory of effective schematic map
+  design? [PDF](https://repository.essex.ac.uk/11368/1/Roberts-Theoretical.pdf)
 - Roberts & Rose (2016). Map-induced journey-planning biases for a simple
   network. [PDF](https://repository.essex.ac.uk/17832/1/Roberts_Rose_TRA_2017.pdf);
   Roberts, Gray & Lesnik (2017), preference versus performance.

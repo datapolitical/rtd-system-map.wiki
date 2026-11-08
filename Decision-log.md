@@ -518,6 +518,11 @@
   scoring: read-only, its own Chromium captures, blind to the builder's
   report. Chris asked whether a special-purpose reviewer should audit the
   work.
+- 2026-11-08: The rubric also scores Roberts' five criteria (simplicity,
+  coherence, balance, harmony, topographicity), 0 to 3 each and reported as
+  their own total, because liking a map and using it well are uncorrelated
+  (Roberts, 2014); score usefulness and looks separately. The reviewer agent
+  and the cards in `scorecards.md` follow.
 
 - 2026-11-08: No wash outside RTD's district: the basemap is the same
   everywhere inside the map's rectangular pan bounds. The wash hid towns,
