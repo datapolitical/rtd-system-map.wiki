@@ -595,6 +595,9 @@
   so its comments carry the hidden mark `<!-- agent -->`. Without it the
   worker read the evaluator's own pass note as the human's go-ahead and
   would have started the issue again.
+- 2026-11-08: Work is credited to who made it (free model, DeepSeek or
+  Claude) in the commit author, a "Made by" line on every comment, and a
+  `made by:` label on the issue, so it is clear which models did which work.
 
 ---
 
