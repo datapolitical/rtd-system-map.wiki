@@ -591,6 +591,10 @@
   work and writes the worker's next instructions. Either side can stop or
   restart without the other noticing; the satellite overlay
   (`qa/sat/render.py`) is how builders check their own work first.
+- 2026-11-08: The evaluator posts from the same GitHub account as the human,
+  so its comments carry the hidden mark `<!-- agent -->`. Without it the
+  worker read the evaluator's own pass note as the human's go-ahead and
+  would have started the issue again.
 
 ---
 

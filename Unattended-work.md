@@ -18,6 +18,11 @@ without the other noticing.
   check for a human), `revise` (instructions for the worker), or
   `escalate` (a decision only a human can make). After round 3 without a
   pass it escalates whatever the evaluation said.
+- A human's newest comment on a `needs Chris` issue is the worker's next
+  instruction. The evaluator posts from the same GitHub account as the
+  human, so every comment it posts ends with the hidden mark
+  `<!-- agent -->`, and the worker skips marked comments when it looks
+  for the human's.
 
 The satellite overlay (`qa/sat/render.py`) draws Esri satellite tiles
 with OpenStreetMap shapes and the map's own stops, rail lines,
