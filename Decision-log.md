@@ -606,6 +606,11 @@
   `daily-summary.txt` (until then it is told to carry on), and the
   workflow sets the labels after each run from what really happened on
   GitHub, so a finished or stuck issue is never picked again by itself.
+- 2026-11-08: The free models are no longer used; DeepSeek V4.1 Flash does
+  all the building, on GitHub and on the home machine, and Claude still
+  evaluates. On most jobs they were given they ended their turns within
+  minutes, wrote a plan instead of the change, or left edits uncommitted,
+  while DeepSeek finished its jobs and asked for evaluation.
 
 ---
 
