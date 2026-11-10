@@ -12,8 +12,8 @@
   - GeoJSON is passed to MapLibre by URL, so it downloads and parses in the
     map's worker, off the main thread.
   - Bus stops (the largest file) load only when the map first reaches zoom
-    14, and are drawn from 15. The shared-street labels (`busnames`) load
-    from zoom 10.8, a little before the zoom that shows them.
+    14, and are drawn from 15. The shared-street labels (`busnames`) are
+    built but have not been loaded by the page since 2026-11-06.
   - `directory.json` (every route's ends, hours and stations) loads after
     the first draw, since it's only needed once something is tapped.
   - The schedule summary loads after the map first draws, and a route's

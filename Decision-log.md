@@ -626,6 +626,49 @@
   change catches fewer. A report with few findings no longer counts as a good
   map on its own: the checks had been tuned until the report came out clean
   while most of the faults in #42 were still on the map.
+- 2026-11-10: Six principles, in priority order, at the top of this file
+  ("Principles"): nothing a rider acts on is wrong; everything can be read;
+  how often service comes is obvious; every label belongs to one thing; calm;
+  looks designed. Chris accepted the order after a review found the
+  principles spread over four sections with nothing to say which wins, so
+  each conflict (a city's name against a line, a clean drawing against the
+  survey) had been settled on its own.
+- 2026-11-10: The map must show which bus route is which without a tap, at
+  the appropriate zoom (reverses "buses carry no number" of 2026-11-06 as a
+  principle; the bar it set stays). Chris chose this over "weight says how
+  often, a tap says which": the Nov 8 bus cards had marked main down because
+  a rider can't say where a bus goes, a question this file had never
+  claimed. No number is drawn yet. The scheme and its zoom are #7, and until
+  one ties every number to one line or one street the map carries none.
+- 2026-11-10: Facts are never set by hand, but a visual fix for one named
+  place may be, in a file the build reads, tied to RTD's own ids and a
+  fingerprint of the geometry so it drops out when RTD changes the place
+  (narrows "always a rule in the build, never a hand edit of one spot" of
+  2026-11-06). Chris chose it because a general algorithm was being written
+  for single places: only Union Station has platform groups. Not built
+  (#64).
+- 2026-11-10: The rubric's Accurate and Legible are gates that pass or fail,
+  by the measured checks where they exist, and Roberts' five criteria are no
+  longer a second total: simplicity, balance and harmony join Drawn on
+  purpose, Calm and Gorgeous, and coherence and topographicity are rows. Ten
+  judged rows, out of 30. Chris agreed after two reviewers scored the same
+  main 24 and 21 and round two's accuracy 2 and 0, and because "poster
+  quality" means nothing for accuracy. The Nov 8 cards keep their old form.
+- 2026-11-10: No panel of people. The six validation tasks are run by an
+  automated task test (not built, #66), and Chris reviews the map himself
+  when he chooses. Replaces the five-person test of milestone 5 and V3 step
+  11.
+- 2026-11-10: Frequency stays a weekday 9am to 3pm measure (#35). A reviewer
+  found the 120 drawn hourly though it comes about every 30 minutes in rush
+  hours; ten routes are hourly at midday and about every 30 in rush hours,
+  and four go from every 30 to every 15 or better. The lines keep the
+  midday measure the key names, and the route panel gains weekday morning
+  and afternoon rush-hour rows in RTD's own periods, 6 to 9am and 3 to 6pm
+  (#22). A longer measuring day (6am to 7pm) was not adopted: the 120 would
+  still draw hourly, and the 8, 88 and 92 would drop from every 30 to
+  hourly. A time-of-day choice is looked at again once streets are drawn as
+  one line. Chris left the choice to the review; it took the research's
+  recommendation.
 
 ---
 

@@ -1,68 +1,77 @@
-Every change to what the map draws is scored on this card before it is
+Every change to what the map draws is checked on this card before it is
 called done, and the card goes with it (Chris, 2026-11-08: "it has to be
 useful and look gorgeous"; "you should have clear design evaluation
-principles by now"). The rows are this document's own principles, so a
-score is a claim about a section above, not taste.
+principles by now"). The gates and rows are this document's own principles
+(the number beside each is its place in "Principles"), so a result is a
+claim about a section above, not taste.
 
-**The views.** Scored from phone captures (390 x 844), light and dark,
+**The views.** Judged from phone captures (390 x 844), light and dark,
 before and after, at the same fixed views every time: the metro at 10.5
 over downtown, the west side at 10.7, the south at 10.2, downtown at 12.5
 and 14.5 over the hub, and whatever the change is about (a corridor, a
 terminal). `qa/checks` takes them headless. A row is scored on the worst
 view, not the best.
 
-**The scores.** 0: broken or wrong. 1: works, but looks careless or
-accidental. 2: good; nothing a rider would notice as wrong. 3: poster
-quality; it would hold up printed beside the best hand-drawn transit maps.
+**The gates.** Two things are not scored. They pass or fail (Chris,
+2026-11-10: a score of "poster quality" means nothing for accuracy or
+contrast, and two reviewers gave the same build's accuracy 2 and 0).
+
+| Gate | Principle (section) | Fails when |
+|---|---|---|
+| Accurate | 1 (It looks designed, within reason; Data) | A measured check fails (a line on the wrong street or past a station, a data cross-check), or a reviewer cites a capture that says something false. |
+| Legible | 2 (Quality floor; Dark mode) | A measured check fails (text under 4.5:1, or an essential line under 3:1, on what it sits on, in either theme), or a reviewer cites a capture of a word or mark that can't be read. |
+
+Where a check doesn't exist yet, the cited capture decides.
+
+**The scores.** The ten rows below are judged, 0 to 3. 0: broken or wrong.
+1: works, but looks careless or accidental. 2: good; nothing a rider would
+notice as wrong. 3: poster quality; it would hold up printed beside the best
+hand-drawn transit maps.
 
 | Row | Principle (section) | Asks |
 |---|---|---|
-| Useful | Objective; Validation tasks | Can a rider answer the question this change is for from the view alone, without a tap? Name the question. |
-| Hierarchy | Hierarchy | Squint: rail first, then frequent buses, then stations, then the rest. Does anything new outrank what should be stronger? |
-| Association | Name what can be read as named; Imhof | Is every label and mark tied at a glance to one thing? Anything ambiguous is dropped, not nudged. |
-| Drawn on purpose | It looks designed; Shared track | Even packs, concentric corners, clean branches, flush ends. No stubs, knots, jogs, beads, wobble. |
-| Calm | Imhof's density rule; Hierarchy 8 | Room to breathe: nothing crowded, nothing repeated nearby, no wall of lines or words. |
-| Legible | Quality floor; Dark mode | Text 4.5:1 and essential lines 3:1 on what they sit on; both themes equally good. |
-| Accurate | It looks designed (within reason) | Nothing on the wrong street, past a station, or saying something false. |
-| Across zooms | By zoom level; The key | Changes between zooms are calm, not a jump; the same thing looks the same everywhere, and as the Key draws it. |
-| Phone | Phones first; Layout | Nothing a rider needs is under the cards or buttons; works in one hand. |
-| Gorgeous | It looks designed | Would Chris screenshot it to show someone? Side by side with the Denver poster, does it hold its own? |
+| Useful | 3 (Objective; Validation tasks) | Can a rider answer the question this change is for from the view alone, without a tap? Name the question. |
+| Hierarchy | 3 (Hierarchy) | Squint: rail first, then frequent buses, then stations, then the rest. Does anything new outrank what should be stronger? |
+| Association | 4 (Name what can be read as named; Imhof) | Is every label and mark tied at a glance to one thing? Anything ambiguous is dropped, not nudged. |
+| Calm | 5 (Imhof's density rule; Hierarchy 8) | Room to breathe: nothing crowded, nothing repeated nearby, no wall of lines or words, no crowded areas next to empty ones. |
+| Across zooms | 5 (By zoom level; The key) | Changes between zooms are calm, not a jump; the same thing looks the same everywhere, and as the Key draws it. |
+| Phone | 2 (Phones first; Layout) | Nothing a rider needs is under the cards or buttons; works in one hand. |
+| Drawn on purpose | 6 (It looks designed; Shared track) | Even packs, concentric corners, clean branches, flush ends; line paths straight and calm, not zigzag. No stubs, knots, jogs, beads, wobble. |
+| Coherence | 6 (1. See the whole network) | Do the overall shape and organization of the network read clearly? |
+| Topographicity | 6 (A sense of place) | Is the map faithful enough to geography to orient by? |
+| Gorgeous | 6 (It looks designed) | Is it appealing to look at? Would Chris screenshot it to show someone? Side by side with the Denver poster, does it hold its own? |
 
-**The five criteria.** Roberts (2014) scores schematic maps on five
-criteria, and found that how much people like a map has no correlation with
-how well they use it. The card scores these too, 0 to 3 on the same fixed
-views, and reports their total (out of 15) beside the ten rows rather than
-folding it into them:
+**Why usefulness and looks are both on the card.** Roberts (2014) scores
+schematic maps on five criteria (simplicity, coherence, balance, harmony,
+topographicity) and found that how much people like a map has no
+correlation with how well they use it. So usefulness (the Useful row and the
+Validation tasks) and looks are scored separately, and a version that is
+useful but ugly, or lovely but wrong, cannot pass on the strength of the
+other. Until 2026-11-10 the five were a second total out of 15 beside the
+rows. Three of them measured what a row already did, so simplicity is now
+part of Drawn on purpose, balance part of Calm and harmony part of Gorgeous;
+coherence and topographicity are rows of their own.
 
-- **Simplicity:** line paths straight and calm, not zigzag.
-- **Coherence:** the overall shape and organization of the network read
-  clearly.
-- **Balance:** no crowded areas next to empty ones.
-- **Harmony:** the map is appealing to look at.
-- **Topographicity:** faithful enough to geography to orient by.
+**The test.** A version passes when both gates pass, no row is below 2, and
+Gorgeous is at least 2 (aimed at 3). A pass is not a finish: the lowest row
+is named as the next work.
 
-Usefulness is the Useful row and the Validation tasks; looks are these five.
-A version that is useful but ugly, or lovely but wrong, cannot pass on the
-strength of the other.
-
-**The test.** A version passes when Accurate and Legible score 3, no row
-is below 2, and Gorgeous is at least 2 (aimed at 3). A pass is not a
-finish: the lowest row is named as the next work.
-
-**Better than the last version.** A change is better only if no row goes
-down and at least one goes up. The total (out of 30) is reported but never
-traded: a gain in Useful does not buy a loss in Calm. A change that lowers
-a row ships only if Chris accepts that trade, and the decision log says
-so. Every card is kept, dated, in `scorecards.md`, so each version is
-scored against the one before it.
+**Better than the last version.** A change is better only if no gate that
+passed now fails, no row goes down, and at least one row goes up or a failed
+gate now passes. The total (out of 30) is reported but never traded: a gain
+in Useful does not buy a loss in Calm. A change that lowers a row ships only
+if Chris accepts that trade, and the decision log says so. Every card is
+kept, dated, in `scorecards.md`, so each version is scored against the one
+before it.
 
 **Who scores.** Not whoever did the work. The orchestrator scores from the
 captures; for anything large (a new kind of mark, a roadmap step) a second
 reviewer who did not build it scores independently, and the two cards are
 shown side by side. Each score cites the capture that earns it. The measured
-checks (`npm run check`, the sweep) back the rows they can (Drawn on
-purpose, Association, Legible, Phone), and a failing check caps its row at
-1. Chris's verdict on the screenshots overrides the card.
+checks (`npm run check`, the sweep) decide the gates where they exist and
+back the rows they can (Drawn on purpose, Association, Phone), and a failing
+check caps its row at 1. Chris's verdict on the screenshots overrides the
+card.
 The second reviewer is the project's `design-reviewer` agent
 (`.claude/agents/design-reviewer.md`): it takes its own captures from a
 running server, never sees the builder's report, judges against the

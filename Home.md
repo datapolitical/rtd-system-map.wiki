@@ -11,6 +11,7 @@ decision log at the bottom.
 
 **What the map is for**
 
+- [Principles](Principles)
 - [Objective](Objective)
 - [Who it is for](Who-it-is-for)
 - [Why](Why) — The research behind these choices

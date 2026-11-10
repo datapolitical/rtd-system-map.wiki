@@ -1,3 +1,10 @@
+Four rules shape the drawing, and each serves one of the numbered principles
+at the top of this document (see ["Principles"](Principles)): trains in color, buses in ink
+serves 3, so frequency and mode read at a glance; name what can be read as
+named serves 4; every mark earns its place serves 5; and no name covers a
+line serves 3, since the lines carry how often service comes and a name can
+move where a line can't.
+
 The V2 principle: **trains in color, buses in ink.** Rail is the only color
 on the map, so a rail line can be found at a glance. Buses are drawn in a
 single dark ink, and how often they come is shown by weight and darkness.
@@ -13,10 +20,13 @@ below):
   yet, the letter sits at each end instead: both at once said the same thing
   twice. The letter is the whole label: where a line goes is in the key, the
   Lines list and the line's panel, not on the map.
-- Buses carry no number. On a shared street a number beside the line can't
-  be tied to one of the lines there, and a tap says which route it is (see
-  ["Bus routes"](Map-design#bus-routes), "Numbers"). The lines' weight says how often a bus comes,
-  which is what the map is for.
+- Buses carry no number today, and must carry one from the zoom where a
+  rider is choosing a bus (Chris, 2026-11-10). On a shared street a number
+  beside the line can't be tied to one of the lines there, which is why the
+  three schemes tried so far came off the map (see ["Bus routes"](Map-design#bus-routes), "Numbers").
+  Until a scheme ties each number to one line or one street (#7), a tap says
+  which route it is: no number is better than one that can't be read as
+  named. The lines' weight says how often a bus comes at every zoom.
 - A station's name sits within about two ems of its mark, or isn't drawn at
   that zoom. The one exception is the hub where most lines end (Union
   Station), whose name may go further out until every station is named.
@@ -144,8 +154,9 @@ what it leaves to us:
   when each number has its own line; a 2021 study (MDPI, IJGI 11(6):338)
   found map-style bus layouts impose more cognitive load than linear ones.
   Our pills sat on streets shared by two to four routes of different tiers,
-  the known-bad case. So: no numbers on the map; if they come back it is
-  Halifax-style, one line and one box per street.
+  the known-bad case. So: no numbers on the map until each can be tied to
+  one line or one street; Halifax's one line and one box per street is the
+  form the sources support.
 - **Density by zoom** is an industry convention, not a measured rule: Mapbox
   tiers its data by zoom and shows transit stops from 11; the Google and
   Apple transit patents keep line colors at every zoom and hold station
@@ -253,7 +264,7 @@ reference:
 
 Some lines are close in color (B and D, E and N). Rail is never identified by
 color alone: every line carries its letter in a round bullet, along the line
-and at each end (see ["Symbols"](Map-design#symbols)).
+from zoom 9.75 and at each end below it (see ["Symbols"](Map-design#symbols)).
 
 ## Rail frequency
 
@@ -329,8 +340,10 @@ meters or so. Drawn exactly, that looks wrong, and a rider reads the look.
 So the build may nudge a line a little (tens of meters, never to another
 street or past a station) where that makes the picture say what is true:
 lines on the same track are one pack, lines that end at one station end
-together, and track curves. Always by a rule in the build, never by editing
-one place by hand. (Chris, 2026-11-06: "It's more important that it visually
+together, and track curves. By a rule in the build wherever the place is one
+case of a pattern; a fix for one named place goes in the fixes file "Rule 1"
+describes, never into the data. (Chris, 2026-11-06: "It's more important
+that it visually
 makes sense. And if that means nudging things a little bit so that they line
 up properly, that's actually better (within reason).")
 
@@ -395,9 +408,12 @@ mark on them. RTD's data has one point for Union Station, and it sits on the
 light rail end, 250 m away.
 
 A new line, a rerouted line, or a new shared corridor is handled with no
-changes. Never fix a corridor by hand-editing data or hiding a line; improve
-the algorithm instead. (This is a studied problem; see LOOM by Bast, Brosi
-and Storandt.)
+changes. Never fix a corridor by hand-editing data or hiding a line, and
+which lines share which track is a fact, never listed: improve the algorithm
+first. (This is a studied problem; see LOOM by Bast, Brosi and Storandt.)
+Where one place still draws badly, a visual fix for it may go in the fixes
+file "Rule 1" describes, tied to RTD's data so it drops out when RTD changes
+the place (not built yet, #64).
 
 ## Bus routes
 
@@ -426,10 +442,12 @@ share one look and one key row, "Every 31 min or more".
 Each stretch of a route takes the tier measured for it (see "Bus routes are
 measured by stretch"), so one route can change weight where its service does.
 
-**Numbers.** The map carries no bus route numbers. The lines' weight says
-how often a bus comes, which is the question the map is for; a tap on a line
-says which route it is and where it goes, and from zoom 16 each stop names
-the routes that serve it. Numbers on the lines were tried three ways over a
+**Numbers.** The map must show which route is which without a tap, at the
+appropriate zoom (Chris, 2026-11-10; see "What the bus lines say" under
+"Objective"). It doesn't yet: the map carries no bus route numbers today.
+The lines' weight says how often a bus comes; a tap on a line says which
+route it is and where it goes, and from zoom 16 each stop names the routes
+that serve it. Numbers on the lines were tried three ways over a
 week and pulled on 2026-11-06, when Chris's phone screenshots of downtown
 showed that even the best of them could be read but not understood: a
 reader could see "0 0L 83 +" and not know what it was telling them.
@@ -451,10 +469,13 @@ reader could see "0 0L 83 +" and not know what it was telling them.
   apart; and on the dark map a frequent pill and an every-30 pill were both
   near white, so the fill said nothing.
 
-The rule from here: the map starts bare, and a number is added back only
-for a question a reader has at that zoom that nothing else on the map
-answers, placed clear of every line, with the screenshot that shows the
-need. Where routes share a street the build still reads the street as one
+The rule from here: numbers come back, at the zoom where a rider is choosing
+a bus, with a scheme in which a reader can tie every number to one line or
+one street, placed clear of every line, and shown to pass on the rubric's
+fixed views. Which scheme and which zoom are not decided; #7 researches how
+other maps place route numbers and proposes schemes for Chris to choose
+from. Until one passes, the map carries no number, not an ambiguous one.
+Where routes share a street the build still reads the street as one
 (`scripts/lib/busnames.mjs`: routes within 35 m and 25 degrees of each other
 are one run, named strongest tier first, a route's per-tier stretches joined
 end to end, neighbouring stretches with the same names merged), so a shared

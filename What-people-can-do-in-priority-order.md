@@ -9,7 +9,9 @@ route RTD runs, drawn by how often it comes on a typical weekday, 9am to 3pm:
 - Rush-hour and few-trip routes are dashed or dotted and faint.
 - Rail lines are the strongest element, in their official colors.
 
-Every line is named at the zoom where it appears (see "Name what you draw").
+Rail lines carry their letter, and stations their name, where it can be read
+as theirs (see ["Map design"](Map-design)). Bus lines carry no number yet (see ["Bus
+routes"](Map-design#bus-routes), "Numbers").
 Stations without trains for now are drawn gray (see "Station service").
 
 *Done when:* someone who has never seen the map can point to the frequent

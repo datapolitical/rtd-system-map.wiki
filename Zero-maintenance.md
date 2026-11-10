@@ -40,6 +40,26 @@ The code knows how to draw *kinds* of things, never *specific* things.
 Tables of current values in this document (layer URLs, rail colors, counts)
 are a snapshot for reference only. The code must not depend on them.
 
+**Facts are never set by hand. A visual fix for one named place may be**
+(Chris, 2026-11-10; until then every cleanup had to be a general rule, which
+meant writing an algorithm for any network to tidy a single station).
+
+- *Facts* are routes, stations, frequencies, colors, names and what stops
+  where. They come from RTD's data on every build, as above, with no
+  exceptions.
+- *A visual fix* moves or reshapes what is drawn at one place, within the
+  limits "It looks designed" sets: some meters, never onto another street or
+  past a station. It cannot add, remove or rename anything.
+- Fixes live in one small file the build reads. Each names its place by
+  RTD's own ids and records a fingerprint of the geometry it was written
+  for. When RTD changes that place the fingerprint no longer matches, the
+  fix is skipped, and the build log says so. A stale fix can never draw, so
+  RTD's changes still flow through with nobody involved.
+- A general rule is still preferred where one place is a case of a pattern.
+
+Not built yet: neither the file nor the build's reading of it exists (#64).
+Until it does, every cleanup is still a rule in the build.
+
 ## Rule 2: the site refreshes itself
 
 ```

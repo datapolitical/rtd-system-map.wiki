@@ -1,6 +1,7 @@
-Before calling a version done, five people who don't know the system each try
-these tasks on a phone. Measure completion, time, and wrong answers, not
-whether they like it.
+Before a version is called done, these six tasks are tried on a phone and
+measured: whether each was completed, how long it took, and wrong answers.
+Not whether anyone likes the map (see "Preference is not performance" under
+"Why").
 
 1. You're at a given address. What's the most frequent bus within a 5-minute
    walk, and when does the next one leave?
@@ -14,6 +15,24 @@ whether they like it.
 
 Tasks 1, 5 and 6 need Live or the key's other times; tasks 2 to 4 should work
 from the opening view without either.
+
+**Who tries them.** No panel of people (Chris, 2026-11-10: validation is
+automated, apart from his own review, which he does when he chooses).
+Before that the plan was five people who don't know the system. The tasks
+are run by an automated task test, which is not built yet (#66). As
+proposed there:
+
+- Each task's place or route is picked from the data at run time, never
+  written down.
+- A model that has seen neither the code nor this document is given only a
+  headless phone browser on the site and one task at a time, as a new rider
+  would be.
+- Its answers are graded against answers worked out from RTD's GTFS by a
+  script that does not import the build's code.
+- The report gives, for each task: answered or not, right or wrong, and how
+  many taps and seconds it took. A wrong answer given with confidence is the
+  worst result and is listed first.
+- One command runs it against any preview.
 
 ---
 

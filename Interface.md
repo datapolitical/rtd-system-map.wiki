@@ -8,7 +8,8 @@ The controls:
 
 - **Live** is the one labeled button, because it's the one that changes what
   the map means. Off, it's white with the word "Live". On, it fills with the
-  live mark and the time ("Live, 9:41 pm").
+  live mark and the age of the positions ("Live, just now"), never a clock
+  time (see "2. Live").
 - **The key** is a button with an icon (a thick rail-colored line with a
   white station circle over a shorter, thinner ink line), the word "Key" and
   the time the map shows ("Weekdays, 9am to 3pm"). It opens on demand, and is
@@ -82,8 +83,9 @@ Live is off. Where the map opens is the first of these that applies:
 
 1. **A shared link** opens on what it shares, and nothing moves it.
 2. **Your location, if the browser already allows it.** The map opens on
-   you at zoom 13.5 (every route number around you, and about a 20-minute
-   walk each way), with your blue dot. The page never asks for your location
+   you at zoom 13.5 (about a 20-minute walk each way), with your blue dot.
+   The bus lines around you carry no numbers yet (see ["Bus routes"](Map-design#bus-routes),
+   "Numbers"). The page never asks for your location
    on load: it checks the permission, and only an existing "allowed" counts.
    If you've started using the map before the position arrives, or you're
    outside RTD's area, the map stays where it is and says nothing. Safari on
@@ -128,8 +130,8 @@ that meet there until about zoom 12.
 Without a card or a caption, the first screen answers:
 
 - **What the network is:** every line in view, drawn by how often it comes.
-- **What each line is:** rail letters along the lines, and frequent bus
-  numbers.
+- **What each line is:** rail letters along the lines. Bus lines are not
+  numbered yet (see ["Bus routes"](Map-design#bus-routes), "Numbers").
 - **Where the stations are, and what they're called.**
 - **Where things are:** city and town names, kept quiet and off the lines.
 - **That there's more:** the "Whole network" button.

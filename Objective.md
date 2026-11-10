@@ -24,12 +24,22 @@ fix. Instead, the map reads well at every zoom, and tapping anything (a
 line, a station, a stop, a FlexRide zone, a spot on the map) explains it. We
 specialize only after seeing what people actually do.
 
+**What the bus lines say.** Two things. How often a bus comes along a
+street, at every zoom, by the line's weight. And which routes run on it,
+without a tap, from the zoom where a rider is choosing a bus (Chris,
+2026-11-10: the map must show which route is which, at the appropriate zoom
+level). The first is drawn. The second is not yet: three ways of numbering
+the lines failed (see ["Bus routes"](Map-design#bus-routes), "Numbers"), and the scheme and its zoom
+are still to be found (#7).
+
 **Name what can be read as named.** A train line carries its letter along
 it, so any line on screen can be told from the others; a station is named
-where its name can sit beside it; a bus is named by a tap. A label goes on
-the map only where a reader can tell at a glance what it belongs to. Bus
-numbers along shared streets were tried three ways and failed that test, so
-the map carries none (see ["Map design"](Map-design)). Comparing V2 with other agencies'
+where its name can sit beside it; a bus route is named where its number can
+be tied to one line or one street, and until a way of doing that passes
+review it is named by a tap. A label goes on the map only where a reader can
+tell at a glance what it belongs to. Bus numbers along shared streets were
+tried three ways and failed that test, so the map carries none today, not an
+ambiguous one (see ["Map design"](Map-design)). Comparing V2 with other agencies'
 maps had found unnamed lines its biggest gap (see ["Why"](Why)); a week of
 screenshots found labels that couldn't be tied to their lines a worse one.
 
@@ -44,9 +54,11 @@ things it gets right. So where the exact geometry and a clean drawing
 disagree, the clean drawing wins, within reason: a line may sit some meters
 from its track, never on another street, past a station, or anywhere that
 would send a rider to the wrong place. Everything a rider acts on (which
-lines, which stations, how often, where they go) stays exact. And the
-cleaning is always a rule in the build that works on any network, never a
-hand edit of one spot. (Chris, 2026-11-06: "we want this to look intentional
+lines, which stations, how often, where they go) stays exact and is never
+set by hand. The cleaning is a rule in the build that works on any network
+wherever a place is one case of a pattern; a visual fix for one named place
+is allowed only in the way "Rule 1" sets out. (Chris, 2026-11-06: "we want
+this to look intentional
 and clean, like it was designed by a person ... the goal of this is to look
 designed while also being technically accurate as much as possible.")
 

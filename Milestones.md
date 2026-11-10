@@ -166,11 +166,11 @@
        leaves a working map that says it's showing the schedule.
    11. **Close the version.** Shareable links; a real screen reader pass;
        the headless captures from steps 1 to 7 re-run; then milestone 5's
-       five people on V3. Publishing (milestone 6) continues beside all of
+       task test on V3. Publishing (milestone 6) continues beside all of
        this: the failure email, the public repository, offline caching, a
        domain.
-       *Done when:* the five tasks are measured and what failed is listed
-       under a V3 review.
+       *Done when:* the six tasks are measured by the automated task test
+       (see ["Validation"](Validation)) and what failed is listed under a V3 review.
    Started 2026-11-07: the relay (a Durable Object, see "Live data"), the
    Live button, and vehicles on the map: trains from zoom 9.75 (at first 11) in their line's
    color with the letter from 12.5, buses from 13 with the number from 16
@@ -181,7 +181,8 @@
    the map (the relay carries them, the page doesn't draw them yet),
    predictions and vehicle panels.
 4. **From here, search, near me, shareable links, Directions.**
-5. **Task testing** with five people; fix what fails.
+5. **Task testing:** the six tasks, run by the automated task test (see
+   ["Validation"](Validation)); fix what fails.
 6. **Publish** to Cloudflare Pages from a public GitHub repo, with the hourly
    refresh Worker, deploy hook, failure notification, and offline caching set
    up. After this one-time setup, routine RTD changes need no human.

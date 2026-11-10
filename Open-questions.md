@@ -1,5 +1,6 @@
-- **Shared corridors by combined frequency (open):** shared streets are
-  named together ("30 · 31"), but each route is still drawn by its own
+- **Shared corridors by combined frequency (open):** the build reads a
+  shared street as one (`busnames`, not drawn since 2026-11-06), but each
+  route is still drawn by its own
   frequency, so two routes every 30 minutes that run evenly spaced on one
   street don't draw as a frequent corridor. Whether to draw them that way,
   and how evenly two routes must be spaced to count (two routes every 30
@@ -38,15 +39,16 @@
 - **Vehicles at region zoom:** about 600 buses at once would cover the map,
   which is why buses start at neighborhood zoom. Whether trains should show
   from the opening zoom is settled on screen.
-- **Remembering Live:** returning visitors get Live as they left it. If that
-  surprises people in testing (opening at night to a mostly faint map), open
+- **Remembering Live:** returning visitors get Live as they left it. If the
+  task test or Chris's review shows it misleads (opening at night to a mostly
+  faint map), open
   on the full map and remember only where they were.
 - **Push notifications (deferred):** RTD's alerts could be pushed to
   installed web apps (iOS 16.4 and later), with a badge count, and with no
   Apple Developer membership. The Live relay Worker is somewhere to send
   them from, but they still need stored per-user subscriptions, something
   that decides what is worth sending, and a privacy policy. Deferred until
-  "Alert noise" is settled and V3's five people have been watched: push is
+  "Alert noise" is settled and V3's task test has run: push is
   the least forgiving place to get alert selection wrong. If it is adopted,
   scope it to the lines someone has chosen rather than the whole network.
 - **Points of interest for V3:** which database, where it lives, how it's
