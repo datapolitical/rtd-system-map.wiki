@@ -23,8 +23,8 @@
    2. **Build-step geometry and color.** Contrast-adjusted rail colors and
       bullet letter colors; computed shared track with per-line offsets
       (including one-way couplets); bus corridors with combined frequency.
-      Partly done: shared streets are named together, but lines are drawn per
-      route, not by combined frequency (see ["Open questions"](Open-questions)).
+      Done 2026-11-08: bus streets by combined (rider's) frequency,
+      `scripts/lib/streets.mjs` (see ["Bus routes"](Map-design#bus-routes)).
       *Done when:* no line overlaps another on shared track anywhere in the
       network, and every line and bullet meets its contrast target, all
       computed with nothing listed by hand.

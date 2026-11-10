@@ -184,8 +184,8 @@ publishes:
   tiers and one look for every slower tier, so a route's hourly and
   rush-hour stretches share a row), `text_main` (the routes every 30 minutes
   or better, as text), `more` (1 when the row doesn't name every route),
-  `routes`, `tier` and `n`. This is naming only: lines are still drawn per
-  route, not by combined frequency (see ["Open questions"](Open-questions)).
+  `routes`, `tier` and `n`. This is naming only: the drawn lines are the
+  streets of `streets.geojson` (see ["Bus routes"](Map-design#bus-routes)).
 - **Stops** with `lines`, the drawn map routes that actually stop there
   (families mapped to the drawn code, so FF1 is FF), and `heading`
   ("Northbound", "Southeast-bound", and so on). Stop popups used to list

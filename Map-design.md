@@ -178,10 +178,13 @@ change gets a decision-log line that says what the views showed.
 
 1. Rail lines, in their official hues, always heavier than any bus, with a
    white casing
-2. Frequent bus routes, in full ink
+2. Bus streets, by how often a bus comes along them with every route
+   counted: the busiest (every 10 minutes or better) in full ink, as wide
+   as or wider than rail close in, but under it and in no hue
 3. Stations and Park-n-Rides
 4. In Live, vehicles and alert marks
-5. Less frequent bus routes, lighter and thinner by tier
+5. Quieter bus streets, lighter and thinner by class, and part-time routes
+   dashed or dotted
 6. FlexRide zones, as a light hatch with a dashed edge
 7. Lines not running at the time shown, as faint hairlines
 8. Basemap: streets, water, parks, labels, the same inside RTD's district
@@ -417,30 +420,138 @@ the place (not built yet, #64).
 
 ## Bus routes
 
-Frequency is the main visual variable for buses: line weight and ink
-darkness follow the tier table above. Frequent buses are nearly as dark as
-text; each tier below is thinner and lighter, and dashed (rush hours) or
-dotted (a few trips) where service is part-time. Every tier stays visible
-against the land, so even the lightest bus line meets 3:1. Frequent buses are
-a deep navy ink (`#1D3044`) rather than black, so a dense downtown grid
-doesn't read as a solid block.
+**Each street a bus runs on is one line, and its width says how often a bus
+comes along it, every route on it counted together.** Chris, 2026-11-08: "the
+trunks are not gonna work... show the frequency of the section of road and
+just have it scale up, so it's a single line but very thick". A downtown
+street with twelve routes is one very thick line; a street with one hourly
+route is a hairline; a route's own weight no longer exists on the map. The
+build (`scripts/lib/streets.mjs`, from the per-stretch departures
+`stretches.mjs` measures) does this:
 
-As drawn, on the land color (`#F4F5F6`), with widths at zoom 9, 11, 13 and 16:
+- **One street graph from RTD's own lines** (#80). RTD draws its bus routes
+  on one street network: routes that share a street share its line (on
+  2026-11-10, where another route ran within 50 m of a route it was within
+  1 m for 86% of the length; most of the rest is the two carriageways of a
+  divided road, 12 to 24 m apart, each carrying every route on that road).
+  So the build doesn't guess which routes run together: it joins RTD's
+  lines where they meet. Vertices within 1.5 m are one node, a node lying
+  on another line's segment splits it, and each edge between two nodes
+  carries the route stretches drawn along it (`streetGraph`). A street is a
+  run of edges with one set of stretches (route, tier and headway), through
+  every node where that set goes straight on, so a crossing street doesn't
+  cut it, and cut where a route joins or leaves (`runsOf`). Each street is
+  drawn once, on RTD's line, so nothing overlaps and nothing darkens. Until
+  stage 2 (#81) a divided road is drawn as its two carriageways, as main
+  draws its routes.
+- A street's buses per hour are the rider's rate, not a sum: the weekday
+  9am–3pm departures of every all-day route on it, merged each way along
+  the street, the busier way counting (a one-way street has one). The gaps
+  between the merged departures are the waits a rider can get, and the
+  street is as fast as the gap that nine in ten gaps are at or under — the
+  90th percentile, an hour over it (`rate`). So the wait the map promises
+  is a wait it keeps: evenly spaced buses give their plain headway, two
+  every-30 routes that leave a minute apart stay "every 30" (nine waits in
+  ten are the long gap), two that interleave are "every 15", and a bunch of
+  four buses is one bunch, not four times the speed. Summing routes, and
+  the interleaving rule of the corridor prototype (`feat/v2-finish`,
+  `corridors.mjs`: routes add up only where the longest wait is at most 1.5
+  times the combined median gap), were rejected because both credit a
+  street with buses a rider cannot catch. The cost is honest: the top class
+  is now rare, because a downtown street with 25 buses an hour over nine
+  routes whose timetables leave holes of more than three minutes reads
+  "every 4 to 5", which is what a rider there waits nine times in ten. A run has one set of routes, so its rate is read once, from each
+  all-day route's measured cell nearest the run's middle on its own line
+  (`stretches.mjs`), and a width can't flicker along a street.
+- Part-time routes (rush hours, a few trips) are listed on the street but
+  add nothing to its rate, and keep their own dashed and dotted lines.
+- Six classes, each a width and a key row (`public/js/frequency.js`,
+  `STREET_CLASSES`); discrete rather than continuous because the key must
+  be able to name every width, and six steps of about 1.4 times are the
+  most a reader can tell apart. Width grows about with the square root of
+  frequency at the overview and faster close in, so the busiest downtown
+  streets are unmistakable at 14 and up without swallowing the overview. A
+  class that holds for under 200 m with the same routes, or one step from
+  its neighbour where routes join one after another, takes its neighbour's
+  class (`CLASS_MIN`), so a width doesn't flicker along a block.
+- Each shared run carries its routes (`routes`, `n`, `bph`, `hw`, `cls`),
+  so a tap on a street names every route along it and the highlight follows
+  the open route through every street it uses.
+- Streets meet at the graph's nodes: a branch starts on the trunk's own
+  line where its route leaves it, at the same point the trunk's run ends,
+  and street lines have round ends, so a turn shows no notch at its corner.
+  A loose end whose own route has another line within 30 m ahead of it
+  (within 60 degrees of the way it came in), or within 15 m in any
+  direction (where the bus turns round), stops short of where its buses
+  go: a gap in RTD's lines, or a terminal loop drawn open. A short edge
+  joins it to that line (`closeGaps`). The build reports the loose ends
+  left, and those within 30 m of their own route's line (`streetGraph` in
+  meta.json); on 2026-11-10, 4 and 2.
+- **Strands.** From zoom 13.5, a hairline a shade off the ink runs along
+  the inside of a shared street between each pair of routes, like the
+  strands of a cable, so a reader can see that several routes run there
+  without the street breaking into separate lines (Chris: "you can draw a
+  very thin dividing line inside the line or something... you can indicate
+  the fact that there are multiple lines without having to have like
+  visibly separate lines"). No land shows between strands. A seam is drawn
+  only where each strand would be at least 2.6 px wide at that zoom, so a
+  four-route every-10 street gets its seams at 17, a two-route one at 14.
+  Every route on the street has a strand, part-time ones too (`pt`, after
+  the all-day ones), and a seam that bounds a part-time strand is dashed.
+  Until the strands have room, a part-time route rides beside the street
+  from 14, a dashed hairline a shade off the ink with 2.2 px of land between
+  it and the street's edge (so it reads as a second line beside the first,
+  not as the first line's edge); the gap is measured from the street's edge
+  at that zoom and grows with the strand, so the two never touch. Chris, on
+  round three: "the dashed part-time strand rides the edge of the solid line
+  instead of sitting beside it."
+  Streets with more than six routes don't get strands (Chris: "something
+  special on the places where there's just like too many lines to have a
+  divider"): a core line a third of the width, in the strand color, runs
+  down the middle instead, which says "many" without counting.
 
-| Look | Color | Width | Style |
-|---|---|---|---|
-| Every 15 min or better | `#1D3044` | 1.2 / 1.9 / 3 / 5.2 | solid |
-| Every 16–30 min | `#3F5266` | 0.85 / 1.4 / 2.1 / 3.7 | solid |
-| Every 31 min or more (hourly, less than hourly) | `#78848F` | 0.45 / 0.6 / 1 / 2 | solid |
-| Rush hours only | `#78848F` | 0.5 / 0.7 / 1.1 / 2.1 | dashed |
-| A few trips | `#78848F` | 0.6 / 0.9 / 1.4 / 2.5 | dotted |
+*One-way arrows*: the build marks a street `oneway` where departures one
+way are no more than 15% of the other's, read once for the whole run, and
+draws it the way its buses go (`streets.mjs`). Each carriageway of a
+divided road reads one way, but the road is two way: a one-way run with a
+twin (a one-way run of one of its routes the other way, parallel and
+within 60 m, the widest median the build treats as one road) carries no
+arrows. The page draws chevrons from
+zoom 14 (`street-oneway` in `network.js`), about 300 px apart: one glyph at
+one size on every street, a light chevron in the arrow tint cased in the
+darkest street ink, so it reads inside a wide line and over a hairline
+alike and two arrows never differ (round two's chevron-in-the-line and
+arrowhead-on-a-hairline came in pairs of two sizes on 15th). None on a
+one-way piece under 250 m, where it would sit at a junction. Two-way
+streets have no arrows. The Key has a row for them.
 
-The 30-minute, hourly and less-than-hourly looks could not be told apart,
-and the key's swatches were in the wrong order, so the two slowest tiers now
-share one look and one key row, "Every 31 min or more".
+As drawn on the land (`#F4F5F6`), widths at zoom 9, 11, 13 and 16; dark
+mode uses the periwinkles under ["Dark mode"](Map-design#dark-mode):
 
-Each stretch of a route takes the tier measured for it (see "Bus routes are
-measured by stretch"), so one route can change weight where its service does.
+| Key row | Buses an hour | Color | Width | From zoom |
+|---|---|---|---|---|
+| Every 3 min or better | 20 or more | `#1D3044` | 2.8 / 4.4 / 7 / 14 | 0 |
+| Every 4 to 5 min | 12 to 20 | `#1D3044` | 2.1 / 3.3 / 5 / 10 | 0 |
+| Every 6 to 10 min | 6 to 12 | `#1D3044` | 1.6 / 2.5 / 3.6 / 7.2 | 0 |
+| Every 11 to 15 min | 4 to 6 | `#2A3D52` | 1.2 / 1.8 / 2.6 / 5.2 | 0 |
+| Every 16 to 30 min | 2 to 4 | `#3F5266` | 0.8 / 1.2 / 1.7 / 3.4 | 9 |
+| Every 31 min or more | under 2 | `#78848F` | 0.45 / 0.6 / 1 / 2 | 10.5 |
+| Rush hours only (a route) | | `#78848F` | 0.5 / 0.7 / 1.1 / 2.1 | dashed, 11 |
+| A few trips (a route) | | `#78848F` | 0.6 / 0.9 / 1.4 / 2.5 | dotted, 11 |
+
+Hierarchy against rail: a street with a bus every three minutes moves more
+buses than a line with a train every fifteen, and close in it is drawn
+wider than the rail line (14 px against 9 at zoom 16; 7 against 5.6 at 13).
+Rail still leads, by what width can't give: its saturated hue against the
+buses' one navy, its white casing, and its place above every bus layer. At
+the overview the busiest streets and rail are about the same width (2.8–4.4
+against 3–4), and the squint test holds: color first, then the heavy navy
+grid, then everything else. Only about 16 km of street (classes 3 and 5,
+downtown and the station approaches) is wider than rail at all.
+
+The route tiers in the table above (frequent, every 30, hourly...) remain
+what a route *is*, for its panel, its tag, its part-time line and the Lines
+list; the map's bus lines are streets.
 
 **Numbers.** The map must show which route is which without a tap, at the
 appropriate zoom (Chris, 2026-11-10; see "What the bus lines say" under
@@ -480,14 +591,12 @@ Where routes share a street the build still reads the street as one
 are one run, named strongest tier first, a route's per-tier stretches joined
 end to end, neighbouring stretches with the same names merged), so a shared
 street can be named once when a reason to name it is shown; the file it
-writes is not loaded by the page.
+writes is not loaded by the page. The drawn streets come from
+`streets.mjs`, which uses the same alongside rule.
 
-**Corridors by combined frequency are not built.** Where several routes share
-a street and its stops, riders can take whichever comes first, so two routes
-every 30 minutes, evenly spaced, are a frequent corridor to a rider. The
-plan was to draw the shared stretch once, weighted by combined frequency,
-counting only stops both routes serve. That is still open (see ["Open
-questions"](Open-questions)); today the map draws each route by its own frequency.
+**Streets by combined frequency are built** (above); the earlier plan to
+count only stops both routes serve was dropped in favour of the rider's
+rate, which asks only whether the buses interleave.
 
 ## By zoom level
 
@@ -495,8 +604,8 @@ Each bus tier fades in over about a zoom level rather than popping on.
 
 | Zoom | Shows | Also in Live |
 |---|---|---|
-| Below 9 (the overview: a phone's "Whole network") | Relief. Rail, with each line's letter at both ends and nothing else on it. Frequent buses as lines, with no numbers. City names where they clear the lines. Main Interstate shields. No station marks, no FlexRide zones. | Alert marks on rail |
-| 9–11.5 (phones open at about 10, laptops at about 9.4) | Station ticks from 9. The letter at each rail line's end stays until 9.75. Every-30 buses from 9, drawn lighter until their tags arrive. From 9.75: rail letters along the lines, in place of the ones at the ends, and the names of the stations where lines end. Hourly and less from 10.5. Stations are small ticks (or dots, where lines part) to 10.25, one per cluster; capsules from 11. The hub's ring from 9.75 to 11. From 11: every station's name, town names, FlexRide zones, Interstate spur and US highway shields, and part-time buses. | Train positions from 9.75, closed stations |
+| Below 9 (the overview: a phone's "Whole network") | Relief. Rail, with each line's letter at both ends and nothing else on it. Bus streets with a bus every 15 minutes or better, with no numbers. City names where they clear the lines. Main Interstate shields. No station marks, no FlexRide zones. | Alert marks on rail |
+| 9–11.5 (phones open at about 10, laptops at about 9.4) | Station ticks from 9. The letter at each rail line's end stays until 9.75. Every-16-to-30 streets from 9, fading in. From 9.75: rail letters along the lines, in place of the ones at the ends, and the names of the stations where lines end. Streets with a bus every 31 minutes or more from 10.5. Stations are small ticks (or dots, where lines part) to 10.25, one per cluster; capsules from 11. The hub's ring from 9.75 to 11. From 11: every station's name, town names, FlexRide zones, Interstate spur and US highway shields, and part-time buses. | Train positions from 9.75, closed stations |
 | 11.5–13 | Names keep off every bus line, not only the frequent ones. Main street names from 12, beside the street, where no line crosses them. Park-n-Rides and transit centers from 12.5. No bus numbers (see "Numbers"). | |
 | 13–14.5 | Most main streets named from about 13.5. Closed stations, ring and name together, from 13. Landmarks from 14. City names are gone by 13.5, towns by 14.5. | Bus positions, alert marks on bus routes |
 | 14.5 and up | Smaller streets. Bus stops are loaded from zoom 14, when first needed, and drawn from 15. | Buses' route numbers, closed stops crossed out |

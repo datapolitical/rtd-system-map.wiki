@@ -1,11 +1,8 @@
-- **Shared corridors by combined frequency (open):** the build reads a
-  shared street as one (`busnames`, not drawn since 2026-11-06), but each
-  route is still drawn by its own
-  frequency, so two routes every 30 minutes that run evenly spaced on one
-  street don't draw as a frequent corridor. Whether to draw them that way,
-  and how evenly two routes must be spaced to count (two routes every 30
-  minutes that leave a minute apart are not "every 15" to a rider), are
-  unsettled.
+- **Shared streets by combined frequency (decided 2026-11-08):** each
+  street is drawn once at the rider's combined rate (see ["Bus routes"](Map-design#bus-routes)). Still
+  open: whether the busiest streets should be capped at rail's width rather
+  than drawn wider, and the right threshold for strands against a core line
+  (six routes today).
 - **Span (decided 2026-11-08):** "Frequent" does not also require all-day
   service. A strict test (4 or more departures in every hour from 6am to 8pm)
   leaves only 4 routes: FreeRide, 15, 31, and SKIP, and even 15-minute rail

@@ -541,6 +541,28 @@
   roads and terrain past the boundary and gave the map a ragged edge; Chris:
   "there's no reason to limit it to the RTD service area and it looks weird."
   The page no longer loads the boundary layer.
+- 2026-11-08: Buses are drawn as streets by combined frequency, one line
+  per street, its width the rider's rate of every route on it, replacing
+  per-route lines and the trunk idea. Chris: "the trunks are not gonna
+  work... show the frequency of the section of road and just have it scale
+  up, so it's a single line but very thick", and on showing how many routes
+  share a street: "up to a certain point, you can draw a very thin dividing
+  line inside the line or something, or just make it doubly thick or
+  something, but like you can indicate the fact that there are multiple
+  lines without having to have like visibly separate lines and then maybe
+  we use something special on the places where there's just like too many
+  lines to have a divider or something." Hence `scripts/lib/streets.mjs`,
+  six width classes (`public/js/frequency.js`), hairline strands inside a
+  shared street from 13.5 where each strand has 2.6 px, and a core line on
+  streets with more than six routes. The rate is evenness-adjusted (the
+  expected wait of a rider arriving at random, not a count of buses), the
+  continuous form of the `feat/v2-finish` corridor prototype's interleaving
+  test; raw counts were rejected because a bunched pair would be drawn
+  twice as frequent as it is to a rider. Rail keeps the lead by hue, casing
+  and draw order; the busiest streets are allowed to be wider than rail
+  close in, since they carry more buses than a 15-minute line carries
+  trains (open whether to cap them). Part-time routes keep their own dashed
+  and dotted lines and add no width.
 
 - 2026-11-07: No native iOS app. A native build needs a Mac, 99 USD a year and
   App Review for every change, and it trades away the shareable links the
@@ -680,6 +702,16 @@
   hourly. A time-of-day choice is looked at again once streets are drawn as
   one line. Chris left the choice to the review; it took the research's
   recommendation.
+- 2026-11-10: Bus streets are built on one street graph from RTD's own
+  lines (#80). RTD's routes share their streets' centrelines, so the build
+  joins the lines where they meet instead of finding shared streets by
+  proximity (35 m, 25 degrees), moving each to the middle of its routes and
+  stitching the pieces back together. On the union-building batch that
+  stitching broke bus lines in 346 places at z14 to z17 (#77); drawn from
+  the graph, a break can only come from RTD's lines, and the few there are
+  joined. Built in stages from main: the graph and widths with divided
+  roads as two lines (#80), divided roads as one line (#81), then the
+  batch's readable-geometry rules as graph operations (#82).
 
 ---
 

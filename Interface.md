@@ -239,9 +239,11 @@ and the time the lines show ("Weekdays, 9am to 3pm"; later "Sunday, 9am to
 `meta.json`. Open, it lists:
 
 - A one-line "An unofficial map of RTD buses and trains."
-- **Buses:** the frequency tiers, each a swatch of the line itself. The two
-  slowest share one row, "Every 31 min or more". There is no row for tier
-  `none`.
+- **Buses:** how often a bus comes along a street, every route counted
+  (`meta.classes`: only the classes the network has), each row a swatch of
+  the street layer itself at its width, the busiest first; then "Rush hours
+  only" and "A few trips", the part-time route lines. There is no row for
+  tier `none`.
 - **Trains:** each rail line with its bullet, where it goes ("A to Airport"),
   and a "How often" column.
 - **On the map:** Rail station; the hub ("Union Station, where the most
@@ -262,8 +264,8 @@ layer asks for), shown at the size its layer draws it at the map's zoom now
 from the layer definition itself, so no size is typed twice). A closed
 station and a bus stop are drawn from their circle layer's paint, FlexRide
 from its fill's hatch and its edge's dash, and
-each bus tier's swatch is its bus layer's own width, color, dash and cap at
-zoom 13. The station row follows the zoom: below 9, "Rail stations: zoom in
+each bus row's swatch is its layer's own width, color, dash and cap at zoom
+13 (the street layer for the classes, the part-time layers for the rest). The station row follows the zoom: below 9, "Rail stations: zoom in
 to see them"; from 9 to 11 the tick or dot for a one-line station and for
 one across the most lines (both picked from the data); from where the
 capsule is at least half crossfaded in (10.625), the capsules. The hub's
