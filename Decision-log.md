@@ -712,6 +712,15 @@
   joined. Built in stages from main: the graph and widths with divided
   roads as two lines (#80), divided roads as one line (#81), then the
   batch's readable-geometry rules as graph operations (#82).
+- 2026-11-11: Bus terminals are RTD's bus-station facilities (class `BUS`
+  or `STN`), drawn as their halls from OpenStreetMap, with the lines that
+  board inside ending at the hall's edge, as round four drew them, now on
+  the street graph (#82). Round four found terminals from where streets
+  dangled, which counted breaks in the lines (#78); RTD's own class for its
+  bus stations names them instead. A divided road is one line out to z16
+  and its two carriageways from there in (#81, Chris's choice), and ramp
+  circles, small loops and terminal loops are drawn as the turn the bus
+  makes or a short end to the place it serves, on the graph (#82).
 
 ---
 
