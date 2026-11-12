@@ -811,6 +811,11 @@
   the lines end there: every point beside the mark is on a track, and a
   haloed name on its own station's tracks reads where no name at all does
   not.
+- 2026-11-12: Links to the map get a preview: Open Graph and Twitter tags
+  titled "RTD system map", with a picture of central Denver made from the
+  live site by `scripts/og-image.mjs` (see ["Link preview"](Interface#link-preview)). The picture is a
+  committed file, so it shows the map as it was when made; the route letters
+  are hidden because they stack at Union Station at that size (#114).
 
 ---
 
