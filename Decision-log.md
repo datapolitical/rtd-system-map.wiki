@@ -748,6 +748,17 @@
   happen to fall on (see "The station's real shape"). This is the rail half
   of that round; its bus-hall changes are not ported, since the street graph
   draws the halls and the lines that end at them.
+- 2026-11-11: Chris's review of the stations the evening they went out.
+  The light rail had no mark at its end at Union Station at zoom 13: a
+  platform group its lines end at is now marked from zoom 11 without waiting
+  to clear the station's own mark, by a filter on a whole zoom. The two
+  marks at Union Station are parallel, both along the walk. The gap between
+  T and E at Lincoln was wider than between E and R: lines sharing track are
+  put on one path and written to 0.1 m (["Shared track"](Map-design#shared-track), step 9). Where a
+  line of a pack ends, the others take their places under its end mark
+  instead of easing afterwards (step 8). A line runs on parallel to its
+  platform, and ends under a hall's roof where there is one (the airport);
+  hall roofs are drawn like station buildings.
 - 2026-11-11: Stations, after looking at each terminus at a phone's size
   (#83). A station a line ends at is marked at the line's end, and the line
   runs straight along its platform to it; this replaces the cut at the stops
