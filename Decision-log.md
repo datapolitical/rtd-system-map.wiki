@@ -1035,6 +1035,10 @@
   `<base>` tag would have sent it to the root. The checks still read the
   classic map and find it on each site, so they also run on builds from
   before the move.
+- 2026-11-12: The row of letters under a station's name lists each side's
+  lines by letter. Reason: Chris: "The order of the lines should be ABGNCEW
+  when you list them at Union Station like that". The row read G B N A W C E,
+  the order the lines lie across the bar, which reads as no order at all.
 - 2026-11-12: Sheets ring only stops a bus street serves: not a bus
   station's gates, nor stops only trains call at. Reason: Union Station's
   bus gates and rail tracks were scattered as rings over its hall and round

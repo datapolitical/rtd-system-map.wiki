@@ -68,8 +68,9 @@ How it is built:
   with a thin divider down its middle, so the sets read as one station's two
   platforms and not as lines running through. Where two or more lines end
   together at a bar, no letter can sit on a line near it, so the station's
-  name carries their letters in a small row beneath it, in the order the
-  lines meet the bar; a bar far from the station's first is named again with
+  name carries their letters in a small row beneath it: each side's lines
+  together, by letter, the side with the first letter leading (a list, read
+  as one, not the order the lines lie across the bar); a bar far from the station's first is named again with
   its own lines, and a near one puts its letters on the first name. A hall
   long enough is lettered down its length with what it is ("Bus concourse"
   where the data says underground, "Bus station" otherwise), and street
