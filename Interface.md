@@ -235,12 +235,16 @@ shared or bookmarked.
 
 ## Link preview
 
-A link to the map shows the title "RTD system map", the page's description
-and a picture (`public/og.png`, 1200x630): central Denver at zoom 11 in the
+A link to the site shows the title "RTD system map", the page's description
+and a picture (`public/og.png`, 1200x630): central Denver on sheet 2 in the
+light theme, with the buttons and credit hidden. A link to the classic map
+shows its own (`public/classic/og.png`): central Denver at zoom 11 in the
 light theme, with the interface and route letters hidden.
-`node scripts/og-image.mjs` makes it again from the live site; run it when
-the map's look changes. The browser tab says "RTD system map" too; the key
-still says the map is unofficial.
+`node scripts/og-image.mjs` makes either again from the live site (`sheets`
+or `classic`); run it when that map's look changes. The browser tab says
+"RTD system map" on the front page and "RTD system map: classic" on the
+classic map; the classic map's key still says the map is unofficial, and so
+does the sheets' credit line.
 
 ## The key
 

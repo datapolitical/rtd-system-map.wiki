@@ -7,6 +7,10 @@ should look and behave. Read it before changing the map, the interface, or the
 data pipeline. When a decision changes, update this file and add a line to the
 decision log at the bottom.
 
+The site has two pages. The front page is the four sheets (["Four sheets"](Four-sheets)).
+The continuous map the rest of this document describes is the Classic map, at
+`/classic/`, one link from the front page.
+
 ## Contents
 
 **What the map is for**
@@ -23,6 +27,7 @@ decision log at the bottom.
 - [Zero maintenance](Zero-maintenance) — RTD's changes flow through automatically
 - [Data](Data)
 - [Map design](Map-design)
+- [Four sheets](Four-sheets)
 - [Interface](Interface)
 - [Installed on a phone](Installed-on-a-phone)
 - [Voice](Voice)

@@ -824,6 +824,223 @@
 - 2026-11-12: The browser tab says "RTD system map", as the link preview
   does (was "Denver transit map (unofficial)"). The key's first line still
   says the map is unofficial.
+- 2026-11-12: Four sheets (#117). Alongside the continuous map, the same data
+  is drawn as four finished phone maps at zooms 10, 12, 14 and 16, served at
+  `/sheets/`. Each sheet shows every route. The build places lines, station
+  marks, letters and names for each sheet's scale; the page holds only
+  colours and widths. Reason: the continuous map kept gaining per-zoom special
+  cases and was never finished at any one zoom. Continuous zoom comes back
+  later as drawing between sheets.
+- 2026-11-12: Sheets are drawn, not traced (#117). Station bars are squared
+  and the platforms of one terminal made parallel, ending lines curve into
+  their bar, divided roads and streets too close to tell apart are one
+  midline, short breaks in bus streets are bridged, and a bus line's weight
+  holds for a few blocks. Stops show only on sheet 4, and sheet 3 names only
+  main streets. Reason: Chris's phone review found each view had things that
+  were true to the ground and not beautiful; he asked for small fudges of
+  place and shape where they make the drawing clean.
+- 2026-11-12: Sheets draw bus stations' halls, and four more "drawn, not
+  traced" rules (#117). A hall wide enough to see on a sheet is a quiet room
+  that its buses' streets end on, square to the wall. A turnaround whose data
+  stops short of the street it leaves from is closed. Two ways round a strip
+  too thin to see into are one street. Along one street only blocks well
+  apart carry the route list, and a long list is three routes and a count.
+  A short stretch takes the weight of the busier street it runs into. Where
+  a rail line joins or leaves a pack, the others slide over about three times
+  as far as before. Reason: at Union Station and Civic Center bus streets
+  ended in mid-air where buses go indoors, turnarounds read as scraps, the
+  same long list repeated block after block downtown, and lines beside one
+  that ended jogged at its last station.
+- 2026-11-12: Sheets give bus streets real corners, and halls are squared
+  rooms. Streets are cut and joined wherever they meet before rings, strips
+  and stubs are judged; a stub is measured from its loose end to the first
+  corner where streets part; a slim turnaround loop is one street; two
+  streets tied by short links are one; a gathered turnaround never bends a
+  street running through it; a hall is the squared room over its outline
+  and no street is drawn inside one unless it crosses straight above.
+  Reason: stray spurs, the Decatur-Federal tangle, teardrop loops, ladder
+  cells and the torn outline of Civic Center's hall all came from streets
+  that touched without a shared corner, or from a surveyed shape drawn
+  true. The stub rule's old bound (half a percent of route length) is no
+  longer claimed; it was measured for single pieces.
+- 2026-11-12: Sheets set route numbers beside their street, not on it.
+  Reason: in the dark theme especially, the street showed through the
+  gaps between figures, so "0, 6, 10" read as "0-6-10".
+- 2026-11-12: Sheets' halls are a shade off the buildings in both themes.
+  Reason: in the dark theme a hall was the same tone as the blocks round
+  it, and in the light theme nearly so; only its edge showed.
+- 2026-11-12: Sheets draw a street straight across a cross street it met at
+  two corners a little apart. Reason: the two corners drew as a step in
+  the street with a break in its weight where the quieter link showed
+  between them.
+- 2026-11-12: Sheets keep one weight along a street where nothing else
+  meets it. Reason: pieces weighed apart left a short dark tick on the end
+  of a pale street at the downtown hub on sheet 1.
+- 2026-11-12: Sheets pair a slim loop's two sides by nearness. Reason: long
+  out-and-back loops whose way back ran a little longer were left as a
+  doubled line two pixels apart (on sheets 3 and 4).
+- 2026-11-12: Sheets draw the quietest bus streets brighter in the dark and a
+  shade darker in the light, each class still well above the one below.
+  Reason: on dark ground the hairline streets with a bus an hour faded out.
+- 2026-11-12: Sheets draw a street straight where it strays only a pixel or
+  two from a straight line. Reason: Colfax kept two gentle bends either side
+  of Lincoln on sheet 3, left by the divided road's middle found block by block.
+- 2026-11-12: Sheets cut a street that runs through a hall at both walls.
+  Reason: a quiet street across Union Station's hall read as a notch in the
+  room; streets crossing a hall had been left whole.
+- 2026-11-12: Sheets lead a street's loose end on to a rail station a short
+  walk ahead. Reason: the routes that turn round at Peoria ended in the open
+  south of the station on sheet 4; their loop is drawn as one street out to
+  its far end, after the rules that join loose ends to other streets run,
+  and those rules only look for streets, never stations.
+- 2026-11-12: Sheets set a street's numbers on the side with room, and only on
+  blocks long enough for them. Reason: south of downtown on sheet 2 the
+  numbers of one half of a one-way pair sat on the other half, and a
+  number on the short rung between them overran both.
+- 2026-11-12: Sheets end a line at its last station's bar, whatever tail
+  track runs on past it. Reason: on sheet 4 three light rail lines ran about
+  100 px past Union Station's bar to a ragged cut; a line counted as ending
+  only when its track stopped within three pitches of the station, which at
+  zoom 16 is a few yards.
+- 2026-11-12: Sheets set lines that end at one bar from either side beside
+  each other along it. Reason: on sheet 1 light rail and commuter rail met
+  head to head at Union Station's bar, so E read as running on into N.
+- 2026-11-12: Sheets draw lines that end back to back at one bar on a fat bar
+  with a divider down it, in place of two bars joined by a link. Reason:
+  Chris asked for Union Station on sheet 1 to be one marker, slightly fat,
+  with a divider through it, and found the angled link on sheet 2 confusing
+  and not beautiful.
+- 2026-11-12: Sheets round a street's turns and smooth its curves. Reason:
+  the FreeRide loop beside Union Station's light rail on sheet 4 turned in
+  sharp angles where its pieces met and was faceted between them; Chris
+  said it did not look hand drawn.
+- 2026-11-12: Sheets draw a turnaround's bow in one sweep. Reason: rounding
+  corners left the FreeRide loop by Union Station with a bulge and a pinch
+  from the route data; Chris saw a bend that made no sense.
+- 2026-11-12: Sheets don't lead a street that ends at a bus station's hall
+  on to a rail station. Reason: route 15's few trips out of Union Station's
+  hall were drawn back across to the light rail bar, a line that isn't
+  there, beside the FreeRide loop on sheet 4.
+- 2026-11-12: Sheets say which trains end where, and what a hall is. Where
+  two or more lines end together at a bar, the station's name carries their
+  letters in a row; a station's bar far from its first is named too; a long
+  hall is lettered "Bus concourse" (underground) or "Bus station" down its
+  length; a place that shares a station's name is not lettered by the ground
+  map; the closest sheet lists up to seven routes on a street before "+N";
+  street names sit beside their street on the closest sheet, where the bus
+  street's own marks had kept them off. Reason: Chris's red-team of Union
+  Station on sheet 4: no line letters in view, no name at the light rail
+  end, the hall read as a road, no street names, routes hidden behind "+N".
+- 2026-11-12: Sheets end rail at a hall's wall, set corners beside a wall on
+  it, keep a street no lighter than a street whose routes it all carries, and
+  leave out a stop ring half under a rail line. Reason: on sheet 4 at Union
+  Station the commuter lines ended inside the bus hall, the FreeRide loop
+  stopped five pixels short of it, a street carrying eleven routes was drawn
+  lighter than one of the two that fed it, the same "15, 19" was heavy on
+  one side of the hall and faint on the other, and a sliver of a stop ring
+  showed from under the light rail.
+- 2026-11-12: Sheets list every route on a street's label, or leave the
+  stretch unlabelled: no "+N". Reason: Chris, "it's absurd to have that on a
+  map". This replaces the three-routes-and-a-count rule and the seven-route
+  limit on sheet 4 from earlier the same day. Labels became their own
+  features along a run of blocks with one list, and the sheets' tiles are
+  drawn one zoom out with a wide margin so a label's stretch is whole in
+  the tile that places it.
+- 2026-11-12: Sheets put stop rings on their streets, keep a turnaround's
+  bow clear of rail, start a line's lead-in from its station, draw halls
+  over street ends, and give route lists one order. Reason: Chris's
+  red-team of Union Station on sheet 4: rings floated beside or between
+  streets; the FreeRide bow ran against the light rail and its bar; the
+  light rail wiggled just before its bar, because the lead-in was measured
+  from the tail track's end; streets ended in round blobs across the hall's
+  wall; one loop read "FreeRide, 15" and "15, FreeRide". A tapped stop or
+  street on the sheets also showed "undefined": the tap now reads what the
+  sheet holds.
+- 2026-11-12: Sheets: bus street weights follow the buses. Chris: "the
+  street grid lines in downtown don't make sense in terms of how thick they
+  are and where". Three rules handed a weight from one street to another
+  whatever routes each carried: an hourly street north of Colfax and
+  Broadway was drawn at the heaviest weight, and one short heavy piece of
+  route 28 made hundreds of pixels of it heavy. On sheet 2, streets drawn
+  heavier than their own measured service fell from 3,143 px to 270 px; on
+  sheet 4 from 223,931 px to 990 px.
+- 2026-11-12: Sheets: a scroll goes to the next sheet. Chris: "scrolling
+  just bounces you back out ... unless you scroll wheel in quite a lot".
+  The page judged a zoom against the sheet shown and needed a third of the
+  way; and MapLibre does not mark a single wheel notch as the reader's, so
+  one notch left the map between sheets. Checked in Chromium with real
+  wheel notches and pinches.
+- 2026-11-12: Sheets: two rows of route numbers where one does not fit
+  (Chris: "you can stack routes into two rows above a street").
+- 2026-11-12: Sheets: a line does not end at a station while another of its
+  stations lies beyond, and a name is never nearer another station's bar
+  than its own. On sheet 1 the E line was said to end at Lone Tree City
+  Center, and "RidgeGate Parkway" and "Lone Tree City Center" each sat
+  beside the other's bar (Chris: "this looks ugly and inaccurate").
+- 2026-11-12: Sheets: bars at the last stations of a line sit on their
+  lines, and a crowded last station is named beyond the line's end. Chris,
+  of the south end of E and R on sheet 1 after the fix above: "this still
+  looks ugly". The curve into RidgeGate reached fourteen pitches back, 70 px
+  on sheet 1, through Sky Ridge and Lone Tree City Center, and pulled the
+  lines up to 6 px off those stations' bars; and the large two-row
+  "RidgeGate Parkway" stood beside the small names of the stations before.
+- 2026-11-12: Sheets: a bend smaller than a line is wide is drawn straight.
+  Chris, of the south end of E and R on sheet 1: "So how do we fix it?" The
+  track there swings 10 px side to side within 17 px, which the rounding over
+  three line widths left as a 6 px kink between Sky Ridge and Lone Tree City
+  Center. The track is now also rounded over nine line widths each way, and
+  that straighter course is the one drawn wherever it stays within 0.7 of a
+  line's width of the first; no line moves further than that on any sheet.
+  The slide where a line ends at Lincoln, about 1 px, no longer shows on the
+  straight line and is unchanged. Names step out from a bar in smaller steps
+  (1, 1.4, 1.8, 2.8) so one beside a leaning line stays close.
+- 2026-11-12: Sheets: where a line at the side of a pack ends, the others
+  carry straight on. Chris, of E and R past Lincoln: "just have the E and R
+  continue. Don't have it bend inward to cover the T line. Just have the T
+  line stop". The data steps E and R half a place over where T ends, to
+  centre them on the track; the sheet slid them across over 26 px each side,
+  which read as the pack bending in over the line that had stopped. The
+  sheet now tells that step from a slide (the data slides in thirty-seconds
+  of a place), and where another line's track ends within a walk of it and
+  every line stepping there moves the same way, each keeps the place it had.
+  The main map is unchanged.
+- 2026-11-12: Sheets: a name does not line up with another station's bar.
+  On sheet 1 "Arapahoe at Village Center" stood up and to the right of its
+  bar, level with Orchard's, and read as Orchard's name; it was nearer its
+  own bar, so the nearness rule let it by. A name off on the diagonal, level
+  with neither its own bar nor in line with it, now gives way when another
+  bar within twice the distance is. Six names moved on sheets 1 and 2
+  (I-25 / Broadway on sheet 2 came in from far off to beside its bar) and
+  Arvada Ridge is left off sheet 1.
+- 2026-11-12: A branch preview named after a page opens on that page.
+  Reason: the `sheets` preview's root opened the main map, and Chris was
+  sent there for the sheets.
+- 2026-11-12: Only a page of the preview's own name moves its root, and
+  the checks open each build's own address. Reason: the site has no 404
+  page, so Cloudflare answers every path with the main map and "the page
+  exists" was true of any name: each build's own address
+  (`<hash>.rtd-system-map.pages.dev`) was sent to `/<hash>/`, a broken copy
+  of the main map. And the checks opened the `sheets` alias, were sent to
+  the sheets, and timed out waiting for the main map (the first finished run
+  on the branch, on 1688fd1). The page must now differ from the main map,
+  and `qa/checks/preview.mjs` reads the build's own address from
+  Cloudflare's summary.
+- 2026-11-12: The four sheets are the front page and the map they replace
+  is the Classic map at `/classic/`. Reason: Chris: "I want to migrate the
+  current main and rename it and make this the main"; asked which, he chose
+  the sheets as the front page and "Classic map at /classic/". The preview
+  redirect (`functions/index.js`) is gone, since every preview's root is now
+  the sheets. The classic map's scripts ask for their files from where the
+  scripts are, because MapLibre writes the address relative to the page and a
+  `<base>` tag would have sent it to the root. The checks still read the
+  classic map and find it on each site, so they also run on builds from
+  before the move.
+- 2026-11-12: Sheets ring only stops a bus street serves: not a bus
+  station's gates, nor stops only trains call at. Reason: Union Station's
+  bus gates and rail tracks were scattered as rings over its hall and round
+  its bars on sheet 4.
+- 2026-11-12: Sheets keep route numbers off bus stops. Reason: a stop's ring
+  takes no part in placing lettering, so numbers landed on stops on sheet 4.
 
 ---
 
