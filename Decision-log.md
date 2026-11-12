@@ -721,6 +721,67 @@
   and its two carriageways from there in (#81, Chris's choice), and ramp
   circles, small loops and terminal loops are drawn as the turn the bus
   makes or a short end to the place it serves, on the graph (#82).
+- 2026-11-08: A station whose lines stop at platforms too far apart for one
+  mark gets a mark at each platform group, joined to the station's own mark by
+  a thin line (see "Platform groups"). The groups come from the GTFS child
+  stops, clustered by distance and by shared lines, so nothing knows a station
+  or a line, and the rule covers any station RTD splits this way, not the one
+  place it happens today. It replaces the known limit where Union Station's
+  four commuter lines ended with no mark, 273 m from the station's point.
+- 2026-11-08: A rail station draws its real shape from OpenStreetMap at build
+  time: its platforms, the canopy over them and its station building, matched
+  by tag and by the station's own platform stops, never by name (see "The
+  station's real shape"). Lines run along the platform they stop at to the
+  platform's real end, and a station with a station building takes the
+  platform group nearest it as its point, so Union Station's one name and
+  ring stand on the train hall and the historic building, not at the
+  light-rail tip RTD's single point falls on. A platform group's mark now
+  stands on the track at the platform's stops, where riders board, because a
+  line no longer ends there. The station building is drawn as the bus halls
+  are, a faint fill with no outline. (Ported onto the street-graph bus work
+  from the union-building batch, #83; that batch's bus terminal text is not
+  carried over.)
+- 2026-11-08: Round four, Union Station. A train runs the whole platform it
+  stops at, so a line ends at the platform's far end from the side it came in
+  on, and the lines of a terminal end together in one row with the station's
+  mark drawn across it, not fanned out at whichever end RTD's own route ends
+  happen to fall on (see "The station's real shape"). This is the rail half
+  of that round; its bus-hall changes are not ported, since the street graph
+  draws the halls and the lines that end at them.
+- 2026-11-11: Stations, after looking at each terminus at a phone's size
+  (#83). A station a line ends at is marked at the line's end, and the line
+  runs straight along its platform to it; this replaces the cut at the stops
+  of 2026-11-10 below wherever the mark can stand at the end. Where a hall
+  lies between a station's platform groups, their marks stand in line with
+  it and the walk between them runs along it (Union Station), because a walk
+  at an angle across the hall is not how anyone would draw it; there the
+  lines are cut at the marks, and the platforms and roofs past the marks are
+  not drawn. The walk is a row of dots, not a hairline. Lines on tracks more
+  than 20 m apart are separate groups, so A has a mark at Peoria. A stop only
+  trains call at is not drawn as a bus stop. The hub's name stays off lines
+  from zoom 15. Lines ease between slots in thirty-seconds of a width.
+- 2026-11-10: A rail line ends at the mark of the station it ends at, not
+  past it. Running each line along its platform to the platform's far end
+  while the mark stays at the stops, where riders board, left lines running
+  on past the station they end at: on the map-fixes branch's build that was
+  41 to 53 px at zoom 16 at Union Station's light rail (C, E, W), 51 at
+  Golden, 47 at Lincoln and 64 at the airport, and 16 overshoots in the route
+  check (#74, #75). The line is now cut where its
+  end station's mark, or its platform group's mark, crosses it (see "The
+  station's real shape").
+- 2026-11-08: Round three on the sketch evaluation. A place whose name is a
+  served station's label (the Union Station neighbourhood) is no longer named
+  by the basemap: the served stations' labels are read from stations.geojson
+  when the page loads and passed to the place layer, so the station has the
+  one name it deserves (see ["Basemap"](Map-design#basemap)). On an approach where branches bunch at
+  one place, a line's letter shows once: the third-of-a-screen guard gains a
+  200 m floor in metres, and a place is only added for a full spacing of extra
+  track, which had rounded a half-over into a second letter on Union
+  Station's platform-short tails (see "Rail bullets"). The hub's name is now
+  placed before rail's keep-out as well as the buses', because at a station
+  the lines end there: every point beside the mark is on a track, and a
+  haloed name on its own station's tracks reads where no name at all does
+  not.
 
 ---
 

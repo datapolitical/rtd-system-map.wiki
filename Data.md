@@ -189,7 +189,10 @@ publishes:
 - **Stops** with `lines`, the drawn map routes that actually stop there
   (families mapped to the drawn code, so FF1 is FF), and `heading`
   ("Northbound", "Southeast-bound", and so on). Stop popups used to list
-  routes that pass a stop but do not stop at it, with no direction.
+  routes that pass a stop but do not stop at it, with no direction. A stop
+  only trains call at carries `platform`: it is a platform of its station,
+  which the station's mark stands for, and is not drawn as a stop (the small
+  dot is a bus stop, and these stood on the rail line beside the mark).
 - **`meta.json`:** besides source versions and bounds, `window` (`{"from":
   "09:00","to":"15:00"}`, from which the page words "Weekdays, 9am to 3pm"),
   `rail[].ends` (each line's two end names, from what trains there say
@@ -225,7 +228,9 @@ and the return on its own.
 On every build:
 
 1. Find GTFS stops served by rail trips and group platforms by their
-   `parent_station`.
+   `parent_station`. Each group keeps its child stops and the lines that call
+   at each, so the map can mark a station at more than one platform (see
+   "Platform groups" under "Stations").
 2. Match each group to the nearest station on RTD's map within 300 m.
 3. For each map station, check the feed's calendar (with its exceptions):
    - **Served:** trains call there in the next seven days. Its lines are the
