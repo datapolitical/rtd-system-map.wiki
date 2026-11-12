@@ -20,11 +20,13 @@ The controls:
   a blue dot with a white ring. If it finds you outside RTD's area, the map
   stays where it was and says "You're outside RTD's area, so the map stayed
   here."
-- **Whole network** is a button with the map controls, with the words on
-  it and four arrows pointing out, that zooms out to all of the network. On
-  a phone it is the way to Boulder and Longmont from the opening view, so
-  it is labelled, not an icon alone. It hides while the whole network is
-  on screen, where it would do nothing.
+- **Whole network** is a button on the bottom row, to the left of Locate
+  me, with four arrows pointing out, that zooms out to all of the network.
+  On a phone it is the way to Boulder and Longmont from the opening view, so
+  it opens with its words beside the arrows, then after five seconds folds
+  to the arrows alone (its name stays for screen readers), leaving the
+  corner clear. It hides while the whole network is on screen, where it
+  would do nothing.
 - **North up, flat.** The map can't be rotated or tilted, by drag, touch or
   keyboard, and a bearing or pitch in a link's hash is dropped. A rotated map
   had no way back, because there is no compass.

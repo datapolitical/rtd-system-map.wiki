@@ -564,6 +564,11 @@
   trains (open whether to cap them). Part-time routes keep their own dashed
   and dotted lines and add no width.
 
+- 2026-11-08: "Whole network" moves to the bottom row, left of Locate me,
+  and folds from words to its icon after five seconds. Chris: "let's move
+  that to the bottom row to the left of the arrow rather than above it. and
+  let's have it start out with the label and then shrink after like five
+  seconds down to the icon."
 - 2026-11-07: No native iOS app. A native build needs a Mac, 99 USD a year and
   App Review for every change, and it trades away the shareable links the
   secondary audience needs. WebKit already draws the whole network in 1.6 to
