@@ -21,6 +21,10 @@
     Live is on (or a stop panel is open) and the tab is visible.
   - MapLibre and the Overpass font are served from the site itself: no extra
     connections to a CDN or Google before the map can start.
+  - Symbols are drawn on canvases kept in memory, not on the GPU
+    (`willReadFrequently`), because each is read back as pixels for the map
+    and the key, and a read off a GPU canvas waits for the GPU. That wait
+    was over half the page's opening main-thread time (#105).
 - **Offline:** after the first visit, a service worker keeps the page, the
   map data, and the schedule, so the full map, other times, and scheduled
   departures work with no signal (underground at Union Station, say). Live
