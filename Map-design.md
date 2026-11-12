@@ -555,8 +555,12 @@ The build works this out from the geometry every time
    thirty-second of a line's width (a sixteenth until 2026-11-11: at a phone's
    pixel density each step showed as a notch in the line's edge), over up to
    1.5 km, finishing before the next
-   station. Only the piece with fewer lines moves; lines still together stay
-   put. So a line never steps sideways at a junction, and isn't drawn over
+   station, and over all of that room: the move used to finish as soon as
+   the other lines were 250 m away, which at a junction where they turn
+   sharply aside is within 300 m, and a slot sideways in 300 m is a kink at
+   zoom 11 (10 px along, 6 across) that read as the line breaking (C south
+   of I-25 / Broadway, where E and T turn east). Only the piece with fewer
+   lines moves; lines still together stay put. So a line never steps sideways at a junction, and isn't drawn over
    another while their tracks are still close. The one exception is where
    the line that leaves does so by ending: a station's mark lies across the
    pack at that very place, so the lines that run on take their own places

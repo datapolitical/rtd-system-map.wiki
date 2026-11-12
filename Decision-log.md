@@ -748,6 +748,14 @@
   happen to fall on (see "The station's real shape"). This is the rail half
   of that round; its bus-hall changes are not ported, since the street graph
   draws the halls and the lines that end at them.
+- 2026-11-11: "The rail line breaks at I-25 and Broadway" (a screenshot at
+  zoom 11). A line that leaves a pack eases to its own track over all the
+  room it has, up to 1.5 km, not within the 300 m it takes the other lines
+  to be 250 m away (["Shared track"](Map-design#shared-track), step 8). And the two marks at Union
+  Station were still 12 degrees apart on the live map: once the lines were
+  cut at their marks they ended on the walk's line instead of crossing it,
+  and the mark was not turned; a track that ends within 2 m of the walk's
+  line now counts as crossing it.
 - 2026-11-11: Chris's review of the stations the evening they went out.
   The light rail had no mark at its end at Union Station at zoom 13: a
   platform group its lines end at is now marked from zoom 11 without waiting
