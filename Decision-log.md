@@ -816,6 +816,9 @@
   live site by `scripts/og-image.mjs` (see ["Link preview"](Interface#link-preview)). The picture is a
   committed file, so it shows the map as it was when made; the route letters
   are hidden because they stack at Union Station at that size (#114).
+- 2026-11-12: The browser tab says "RTD system map", as the link preview
+  does (was "Denver transit map (unofficial)"). The key's first line still
+  says the map is unofficial.
 
 ---
 

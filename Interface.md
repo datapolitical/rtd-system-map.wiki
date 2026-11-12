@@ -237,8 +237,8 @@ A link to the map shows the title "RTD system map", the page's description
 and a picture (`public/og.png`, 1200x630): central Denver at zoom 11 in the
 light theme, with the interface and route letters hidden.
 `node scripts/og-image.mjs` makes it again from the live site; run it when
-the map's look changes. The page's own title stays "Denver transit map
-(unofficial)".
+the map's look changes. The browser tab says "RTD system map" too; the key
+still says the map is unofficial.
 
 ## The key
 
