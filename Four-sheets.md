@@ -11,8 +11,8 @@ its way to a sheet carries on to that sheet and never sends it back. Issue
 #117 holds the work.
 
 The sheets are `public/index.html`. The map they took the front page from is
-the Classic map, `public/classic/index.html`, and the sheets' credit line
-links to it. Each page finds its files wherever it is served from: the front
+the Classic map, `public/classic/index.html`; the sheets do not link to it.
+Each page finds its files wherever it is served from: the front
 page asks for them from the site's root, so it also works at any address
 Cloudflare answers with it (the site has no 404 page, so that is every address
 with no page of its own, the old `/sheets/` among them), and the classic

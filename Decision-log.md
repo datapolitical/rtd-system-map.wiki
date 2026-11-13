@@ -1035,6 +1035,9 @@
   `<base>` tag would have sent it to the root. The checks still read the
   classic map and find it on each site, so they also run on builds from
   before the move.
+- 2026-11-12: The sheets' credit line no longer links to the Classic map.
+  Reason: Chris: "Remove the classic map from the credit line". The classic
+  map stays at `/classic/`, reached by its address.
 - 2026-11-12: The row of letters under a station's name lists each side's
   lines by letter. Reason: Chris: "The order of the lines should be ABGNCEW
   when you list them at Union Station like that". The row read G B N A W C E,

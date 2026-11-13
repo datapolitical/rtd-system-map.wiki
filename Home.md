@@ -9,7 +9,7 @@ decision log at the bottom.
 
 The site has two pages. The front page is the four sheets (["Four sheets"](Four-sheets)).
 The continuous map the rest of this document describes is the Classic map, at
-`/classic/`, one link from the front page.
+`/classic/`. The front page does not link to it: it is reached by its address.
 
 ## Contents
 
