@@ -197,6 +197,23 @@
    the deployment-failure email (Cloudflare dashboard, Notifications),
    offline caching, a domain.
 
+## Launch and versions
+
+Decided 2026-11-13. The site is called launched at **v1.0**, when the
+"Launch (v1.0)" milestone closes: Chris has signed off the four sheets on
+his phone in both themes, the sheets can highlight one route, and the
+version is closed (#14: domain, share links, screen reader, offline). V1 to
+V3 above are the names of the design stages that led there, not releases.
+What is planned but not needed to launch (other times, Live tiers, alerts
+and departures, route numbers, Classic map fixes) is in "After launch
+(v1.1+)".
+
+A release is a tag on `main` (`v1.0`, `v1.1`, ...) with a GitHub Release
+listing the milestone's closed issues, made only after Chris's sign-off.
+Each group of new features that ships is a minor version; fixes between
+releases are not tagged. Cloudflare Pages still deploys every commit to
+`main`; a tag names a build worth going back to.
+
 ---
 
 This page is the "Milestones" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#milestones).

@@ -1103,6 +1103,12 @@
   its `gh` wrapper and the instruction to run it are gone. Reason: Chris
   no longer uses DeepSeek here (the Agent workflow is switched off), and the
   step made every commit and comment ask for permission.
+- 2026-11-13: Launch is v1.0, set by a "Launch (v1.0)" milestone: the four
+  sheets signed off, route highlight on the sheets, and #14. V3's remaining
+  steps (other times, Live tiers, alerts) move after launch. Releases are
+  tags on `main` after Chris's sign-off. Reason: the V3 milestone no longer
+  matched the work after the four-sheets decision, and nothing said what
+  launch meant.
 
 ---
 
