@@ -1109,6 +1109,11 @@
   tags on `main` after Chris's sign-off. Reason: the V3 milestone no longer
   matched the work after the four-sheets decision, and nothing said what
   launch meant.
+- 2026-11-13: A street's class is read from its wait rounded to whole
+  minutes, not its exact buses per hour. Reason: Chris saw route 83 west of
+  University drawn every 16 to 30 between stretches drawn every 15. Its wait
+  came out at 15 minutes and a few seconds (stop times filled in between
+  RTD's timepoints), so the line said every 30 while the panel said 15.
 
 ---
 

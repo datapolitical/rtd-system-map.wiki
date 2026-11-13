@@ -635,7 +635,10 @@ build (`scripts/lib/streets.mjs`, from the per-stretch departures
   the street, the busier way counting (a one-way street has one). The gaps
   between the merged departures are the waits a rider can get, and the
   street is as fast as the gap that nine in ten gaps are at or under — the
-  90th percentile, an hour over it (`rate`). So the wait the map promises
+  90th percentile, an hour over it (`rate`). The class is read from that
+  wait rounded to whole minutes, the number the street's panel shows
+  (`classOf`), so a 15-minute route whose stop times come out a few seconds
+  over 15 is still "every 11 to 15". So the wait the map promises
   is a wait it keeps: evenly spaced buses give their plain headway, two
   every-30 routes that leave a minute apart stay "every 30" (nine waits in
   ten are the long gap), two that interleave are "every 15", and a bunch of
