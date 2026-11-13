@@ -1072,6 +1072,14 @@
   the old floor (6.1:1) is still red, so T lifted to salmon #fe6156 and E
   and N to lavender and orchid. Now T is #fb4b43, E #a673e3, N #d84af3, all
   over a 5.4:1 floor.
+- 2026-11-12: The sheets page loads only the sheet it opens on first, and
+  asks for the opening view's files from its HTML (#125). Reason: on slow 4G
+  the page was blank for about 9 s, waiting on sheets that don't show at the
+  opening zoom.
+- 2026-11-12: While the sheets page loads it shows a picture of its opening
+  view with "Loading…" over it, then fades to the map (#125). Reason: Chris:
+  "have a loading thing show up in front of it, so it shows the map as a
+  static, and then it says loading…and then it goes to the actual thing".
 
 ---
 
