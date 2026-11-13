@@ -1086,10 +1086,12 @@
   sheet 1 named Thornton and Niwot but not Denver, Aurora, Lakewood or
   Boulder, sheet 2 named no town at all, and sheet 3 named "Quality Hill
   Historic District" instead of Capitol Hill.
-- 2026-11-12: The front page's link preview moves in from sheet 2 to sheet
-  3 at Union Station. Reason: Chris: "do something a little zoomed in to show
-  off a little bit more detail in the preview"; sheet 2 showed the lines but
-  not the route numbers and neighbourhood names that set the map apart.
+- 2026-11-12: The front page's link preview is sheet 2 in the dark theme,
+  framed so every station name on the lines is whole. Reason: Chris asked
+  for "whichever one you think is the most captivating"; against the dark
+  ground the coloured lines are what the eye goes to, and the stadiums and
+  station names make it recognisably Denver. Sheet 3 at Union Station, the
+  first try at more detail, was mostly grey bus streets.
 
 ---
 

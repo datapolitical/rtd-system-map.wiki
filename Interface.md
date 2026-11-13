@@ -236,10 +236,9 @@ shared or bookmarked.
 ## Link preview
 
 A link to the site shows the title "RTD system map", the page's description
-and a picture (`public/og.png`, 1200x630): downtown Denver around Union
-Station on sheet 3, close enough to show each rail line's letter, the bus
-streets' route numbers and the neighbourhood names, in the light theme with
-the buttons and credit hidden. A link to the classic map
+and a picture (`public/og.png`, 1200x630): central Denver on sheet 2 in the
+dark theme, the rail lines fanning out from Union Station past Ball Arena and
+Empower Field, with the buttons and credit hidden. A link to the classic map
 shows its own (`public/classic/og.png`): central Denver at zoom 11 in the
 light theme, with the interface and route letters hidden.
 `node scripts/og-image.mjs` makes either again from the live site (`sheets`
