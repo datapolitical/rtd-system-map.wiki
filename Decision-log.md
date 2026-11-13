@@ -1114,6 +1114,12 @@
   University drawn every 16 to 30 between stretches drawn every 15. Its wait
   came out at 15 minutes and a few seconds (stop times filled in between
   RTD's timepoints), so the line said every 30 while the panel said 15.
+- 2026-11-13: The roadmap after launch is v1.1 (sheets polish), v2 (one
+  zoomable map built from the sheets, carrying the classic map's
+  features), v2.x (other times and Live), then Later. The classic map is
+  paused until the sheets launch. Reason: Chris: the classic map waits
+  "until we get the sheets version working", and the goal is to make the
+  sheets infinitely zoomable and merge in the classic map's features.
 
 ---
 
