@@ -1080,6 +1080,12 @@
   view with "Loading…" over it, then fades to the map (#125). Reason: Chris:
   "have a loading thing show up in front of it, so it shows the map as a
   static, and then it says loading…and then it goes to the actual thing".
+- 2026-11-12: Sheets place town and neighbourhood names by rank, before
+  route numbers and over bus streets (#117). Reason: placed last, behind the
+  marks that keep lettering off bus streets, they lost every busy area:
+  sheet 1 named Thornton and Niwot but not Denver, Aurora, Lakewood or
+  Boulder, sheet 2 named no town at all, and sheet 3 named "Quality Hill
+  Historic District" instead of Capitol Hill.
 
 ---
 
