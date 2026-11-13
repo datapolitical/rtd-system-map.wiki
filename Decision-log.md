@@ -1099,6 +1099,11 @@
   Broadway; set on a bus street's centreline they cut its line and read
   muddy, and set ahead of the route lists they took 8 of 18 downtown.
 
+- 2026-11-13: Work is no longer credited by model: the `made_by` script,
+  its `gh` wrapper and the instruction to run it are gone. Reason: Chris
+  no longer uses DeepSeek here (the Agent workflow is switched off), and the
+  step made every commit and comment ask for permission.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

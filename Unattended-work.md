@@ -41,15 +41,9 @@ without the other noticing.
   human, so every comment it posts ends with the hidden mark
   `<!-- agent -->`, and the worker skips marked comments when it looks
   for the human's.
-- All work says who made it: DeepSeek or Claude. Only DeepSeek V4.1
-  Flash builds, on GitHub and on the home machine; Claude evaluates.
-  `.github/daily/madeby/madeby.sh` (`made_by <model>`) sets the git
-  author to the model, and its `gh` wrapper ends every comment, issue and
-  pull request with "Made by: ..." and labels the issue `made by: DeepSeek` or
-  `made by: Claude` (`made by: free model` marks earlier work by the free
-  models). The worker sets it for
-  its model, the home lanes the same, and the evaluator always runs as
-  Claude.
+- Only DeepSeek V4.1 Flash builds, on GitHub and on the home machine;
+  Claude evaluates. (Work was credited by model until 2026-11-13; see the
+  decision log.)
 
 The satellite overlay (`qa/sat/render.py`) draws Esri satellite tiles
 with OpenStreetMap shapes and the map's own stops, rail lines,
