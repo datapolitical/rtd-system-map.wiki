@@ -939,6 +939,13 @@
   lighter than one of the two that fed it, the same "15, 19" was heavy on
   one side of the hall and faint on the other, and a sliver of a stop ring
   showed from under the light rail.
+- 2026-11-12: Sheets label a street across runs where no run of one list
+  holds it, listing every route on the lettered stretch. Reason: Chris saw
+  15th and 17th downtown unlabelled on sheet 3. Their lists change by a
+  route or two at almost every cross street, so no run of one list was
+  long enough for its sixteen or so routes. One row is preferred to two
+  stacked: a stack turned with the street claims a square around itself
+  on the page, and pushed the FreeRide and nearby labels off.
 - 2026-11-12: Sheets list every route on a street's label, or leave the
   stretch unlabelled: no "+N". Reason: Chris, "it's absurd to have that on a
   map". This replaces the three-routes-and-a-count rule and the seven-route
