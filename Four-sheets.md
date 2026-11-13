@@ -123,9 +123,24 @@ How it is built:
   the line was heading: beside the bar it would stand beside that station
   too.
   `public/js/sheets/style.js` is a table of colours and widths per sheet.
-  The quietest bus street reads clearly in both themes (in the dark, where
-  a hairline of light reads faint, more so), and each busier class stands a
-  clear step above it.
+  The build's six bus classes are drawn as three steps: a bus every 10
+  minutes or better, every 15, and every 30 or less often (more steps than
+  three don't read as steps). Each step is 1.6 times as wide as the one
+  below, the busiest as wide as the sheet's rail, none under a pixel; their
+  greys are evenly spaced in lightness, and the quietest reads clearly in
+  both themes (in the dark, where a thin line of light reads faint, more
+  so). The opening sheet steps more steeply (1.9), so its quiet step is a
+  one-pixel hairline, half a lightness step nearer the ground: there it is
+  the whole outer street grid, and the sheet's job is where service is
+  frequent, so the frequent streets read first and the grid sits back. Rail reads first by its colour: in each theme the busiest bus grey
+  has less contrast with the ground than any rail line, by at least 15%.
+  The page takes each line's colour from RTD's data (the build lists them
+  in `sheets.json`) and, where one is too dim for that, lifts it in the dark
+  (lighter, same hue, keeping its share of the most chroma that hue can
+  have, so deep red lifts to a bright red, not salmon) or, in the light, darkens it by at most a shade; a
+  colour that would need more (lime, gold, orange, sky blue on cream) keeps
+  RTD's colour and gets a thin casing of itself, darker. Pure white is for
+  station marks. A stop's ring on sheet 4 is wider than the busiest street.
 - **Every route is drawn.** A bus street too short to read at a sheet's scale
   takes the weight of the street it joins; none is dropped for tidiness.
   Streets too close to tell apart at a sheet's scale are drawn as one street

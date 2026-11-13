@@ -1055,6 +1055,23 @@
   its bars on sheet 4.
 - 2026-11-12: Sheets keep route numbers off bus stops. Reason: a stop's ring
   takes no part in placing lettering, so numbers landed on stops on sheet 4.
+- 2026-11-12: Sheets draw bus streets in three steps, the busiest as wide
+  as rail and below every rail line's contrast, with dim rail colours lifted
+  in the dark and pale ones cased in the light (#117, review items 1 to 3;
+  #114). Reason: in the dark the busiest streets were nearly white and the
+  downtown grid outshone the purple and red lines; five classes at 0.9 to
+  3.1 px in close greys read as gridlines, not steps; in the light lime,
+  gold and sky blue faded into the cream. Sheet 4's stop rings grow to stay
+  wider than the busiest street. The dark street grid is left as it was: at
+  1.09:1 against the ground it is well under the quietest bus step (2.27:1).
+- 2026-11-12: The opening sheet steps its bus streets more steeply (1.9, the
+  quiet step a 1 px hairline in a fainter grey), and in the dark the busiest
+  bus grey drops from OKLab L 0.63 to 0.60 and dim rail lifts keep their
+  chroma (#117). Reason: at 1.41 px the quiet step made the opening view's
+  outer grid read like chart gridlines; and no red bright enough to clear
+  the old floor (6.1:1) is still red, so T lifted to salmon #fe6156 and E
+  and N to lavender and orchid. Now T is #fb4b43, E #a673e3, N #d84af3, all
+  over a 5.4:1 floor.
 
 ---
 
