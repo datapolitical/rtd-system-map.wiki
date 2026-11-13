@@ -43,7 +43,8 @@ How it is built:
   runs alone, or among its neighbours where it shares track for a long way;
   each station's name goes on the clearest side of its mark. A second track
   of the same line is not drawn, the shared track is rounded before lines are
-  set beside it so a pack turns as one, and a line ends square at its last
+  set beside it so a pack turns as one (lines on one track share one rounded
+  track, and a line leaves it at the fork, not before), and a line ends square at its last
   station. A bend that moves the track less than about two thirds of a
   line's width (a line and its gap) is too small to draw on that sheet: the
   track is drawn straight through it, the station bars with it, and it

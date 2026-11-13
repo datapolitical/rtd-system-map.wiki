@@ -1120,6 +1120,18 @@
   paused until the sheets launch. Reason: Chris: the classic map waits
   "until we get the sheets version working", and the goal is to make the
   sheets infinitely zoomable and merge in the classic map's features.
+- 2026-11-13: Sheets: lines that share track are set beside one rounded
+  track (#128). Chris, of sheet 2: "the alignment for the C line at I-25 and
+  Broadway looks wrong". Each line's track was rounded on its own over up to
+  nine line widths, so past a fork its rounding leaned its own way early: C
+  pulled away from T and E between Alameda and I-25 / Broadway, 1.1 to 2.6
+  pitches from T where the data has them on one track. Where the data has
+  lines on one track, each now takes the mean of their rounded tracks, and
+  past the shared track a line eases back to its own over at least eight
+  line widths (slowly at both ends, so a straight line shows no corner). On
+  sheets 2 to 4, C, T and E stay a pitch apart (0.94 to 1.03) to the fork;
+  the other forks (Union Station, the B/G split, W at Decatur, Nine Mile)
+  also leave the pack at the fork, moving lines by at most 10 px on sheet 4.
 
 ---
 
