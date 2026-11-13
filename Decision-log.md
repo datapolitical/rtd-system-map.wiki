@@ -1092,6 +1092,12 @@
   ground the coloured lines are what the eye goes to, and the stadiums and
   station names make it recognisably Denver. Sheet 3 at Union Station, the
   first try at more detail, was mostly grey bus streets.
+- 2026-11-12: Sheets name bus streets from their stops' names, beside the
+  street after its route numbers, and shorten the ground map's street
+  names (#117). Reason: the ground map's names were kept off bus streets,
+  so sheet 3 named West 14th Avenue and Pine Street but not Colfax or
+  Broadway; set on a bus street's centreline they cut its line and read
+  muddy, and set ahead of the route lists they took 8 of 18 downtown.
 
 ---
 

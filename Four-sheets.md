@@ -82,7 +82,14 @@ How it is built:
   streets: it sits over them on its halo, and route numbers give way to it.
   The largest cities (Denver, Boulder, Aurora by the tiles' rank) are set a
   size up and a step clearer than the busiest bus street. A register entry
-  ("... Historic District") is not a place name and is not set. Lines that end over a bus station's hall end at the
+  ("... Historic District") is not a place name and is not set.
+  From sheet 3 a bus street is named from its stops: the street most of
+  the stops its routes serve along it give (RTD names a stop "Colfax Ave &
+  Hudson St"), set beside the street like its route list, in a quieter
+  grey, on a stretch no list is on, about once a screen. Route lists are
+  placed first, so a name never costs one. The streets between bus streets
+  keep the ground map's names, shortened ("W 13th Ave"), on the centreline,
+  at about 3:1. Lines that end over a bus station's hall end at the
   wall they come in through, with their bar on it, not at a point inside the
   room. A corner of bus streets beside a hall's wall sits on the wall. A
   street's weight is its own buses'. Where streets gather into one (a
