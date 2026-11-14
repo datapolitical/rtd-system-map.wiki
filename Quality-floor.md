@@ -27,6 +27,10 @@
     with; the glyphs are served as protobuf so Cloudflare compresses them
     (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
     CPU): drawn at 5.9 s, was 8.9 s; opening view settled at 6.5 s, was 12 s.
+  - Once a sheets view is at rest, the page loads every other sheet's tiles
+    for that view, and the tiles of each whole zoom between the sheets, into
+    MapLibre's cache (nearest zoom first, again after each move), so the
+    first step to a sheet draws at once instead of showing bare ground.
   - While it loads, the sheets page shows a picture of the view it opens on,
     with a "Loading…" line over it, and fades to the map once the map has
     drawn that view (or at once, if a button is pressed first). The pictures

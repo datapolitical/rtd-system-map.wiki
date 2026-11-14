@@ -1132,6 +1132,14 @@
   sheets 2 to 4, C, T and E stay a pitch apart (0.94 to 1.03) to the fork;
   the other forks (Union Station, the B/G split, W at Decatur, Nine Mile)
   also leave the pack at the fork, moving lines by at most 10 px on sheet 4.
+- 2026-11-13: Sheets: the tiles of every sheet around the view load while
+  the map rests. Chris: the first zoom to each sheet flashed black, and later
+  ones were fine. MapLibre makes a sheet's tiles only once the zoom reaches
+  it, so the first step drew bare ground until they came: 120 to 190 ms on a
+  desktop, 300 to 460 ms at the ["Quality floor"](Quality-floor) phone profile. The page now
+  loads them ahead (MapLibre has no public way to, so it uses its tile
+  managers) and keeps room for them in a larger tile cache. Measured on the
+  live data, every first step in and out drew with no blank frame on both.
 
 ---
 
