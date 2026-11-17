@@ -1,3 +1,16 @@
+- **Stable names:** a sheet keeps the station-name positions chosen by the
+  build while it is panned. Screen edges and controls crop the drawing;
+  they do not trigger alternate positions or abbreviations. Place names
+  have a fixed centre anchor. `qa/labels.mjs` compares label pixels at the
+  same world positions before and after pans on all four sheets.
+- **A picked route looks right:** `qa/pickcheck.mjs` picks every bus and
+  rail route on every sheet and counts gaps in the picked line, stubs under
+  a stub's length, self-overlap, turns sharper than a set angle over a
+  short run, station names over the picked line, and a pick link that does
+  not frame the whole route. Each fault count is 0, or each remaining case
+  is explained in #117. The browser report also records cropped names as
+  information; cropping at screen edges and controls is expected while
+  panning a fixed drawing.
 - **Speed:** a usable map in under 2 seconds on a mid-range phone over
   typical 4G (170 ms latency, 9 Mbps, a 4x slower CPU), with slow 4G (150 ms,
   1.6 Mbps) as a stretch. Measured 2026-11-05 on a 390 px phone: line-end
@@ -37,8 +50,11 @@
     (`public/poster/`, one per theme for a phone and for a wider screen, about
     60 to 150 KB each) are taken from the live site by `scripts/poster.mjs`,
     after each change to how the sheets look and daily
-    (`.github/workflows/poster.yml`), so they are the map the page then draws.
-    The page centres the picture as the map is centred, and shifts it as the
+    (`.github/workflows/poster.yml`). A fingerprint of the opening drawing
+    and its rendering code is captured with the pictures, along with the
+    basemap tile version. The picture stays
+    hidden unless its fingerprint matches the current `sheets.json`; a stale
+    picture cannot jump to a different drawing. The page centres the picture as the map is centred, and shifts it as the
     map's bounds shift the view on a very wide screen. A link to another view,
     or an address forcing a theme, gets the line on plain ground instead.
   - MapLibre and the Overpass font are served from the site itself: no extra
@@ -54,9 +70,41 @@
   This is dependable only once the site is on the Home Screen, where
   Safari's seven-day deletion of a site's storage does not apply (see
   ["Installed on a phone"](Installed-on-a-phone)).
+  The sheets page has this from v1.0 (`public/sw.js`, #14): its page,
+  scripts, styles, font, glyphs, route directory and the four sheets' data go
+  to the network first. A failure or 2.5-second stall uses a saved copy;
+  a slow successful response still refreshes it for the next visit. A new deploy
+  reaches everyone online on their next load and nobody is held on an old
+  version (a cache-first copy with versioned names would need a build step to
+  name every file, and would show the old version once after each deploy).
+  Basemap tiles are cache-first, since their addresses name the tile build,
+  up to 3000 tiles, oldest dropped first. The worker is registered only after
+  the opening view is drawn, so it never slows the first load; the files that
+  load fetched are handed to it then. Navigation preload keeps it from
+  delaying later loads. The Live relay and other pages are never touched.
 - **Accessibility:** WCAG AA contrast for text, visible keyboard focus, every
   action reachable by keyboard, motion reduced when the user prefers it, and
-  nothing identified by color alone.
+  nothing identified by color alone. On the sheets page (#14) a screen reader
+  hears it all: the map's canvas is labelled and Tab moves on from it; the
+  − / + buttons are named, and the dots between them say "Sheet 2 of 4";
+  each route button on the card is "Route 15" or "W Line", pressed or not,
+  and each stop letter is "Stop A" before its routes. The card is a region
+  with a heading, next after the map, and a polite live region says what
+  changed: the card's title and how many routes it offers when it opens, the
+  sheet on a step, "Route 15 shown, the rest faded" or "Cleared". A × in the
+  card's corner (or Esc) closes it as a tap on empty ground does, and
+  returns focus to the map. The card's quieter text (`--note`) and a route
+  button's ring (`--rim`) meet AA (4.5:1 and 3:1) in both themes; a line's
+  label on the card takes whichever of near-black and white reads better on
+  its colour. Nobody can tap a chosen spot on the canvas without seeing it,
+  so next after the map a button, "List what's in view", lists what the
+  sheet draws on screen (#135): its stations and stops, each opening its own
+  card, and its rail lines and bus routes, each picked as on a card. It is
+  out of sight until a keyboard reaches it, like a skip link, so the map
+  shows no extra control; the canvas's label names it, and closing a card
+  opened from it returns focus to it. `qa/a11y.mjs` checks the tree,
+  axe-core, the live region and that keyboard path in headless Chromium; a
+  real VoiceOver pass on a phone is a person's check.
 - **Resilience:** if the live feed fails, the map still works and says live
   data is unavailable. If ArcGIS is down, the site uses the last built
   snapshot.

@@ -202,7 +202,8 @@
 Decided 2026-11-13. The site is called launched at **v1.0**, when the
 "Launch (v1.0)" milestone closes: Chris has signed off the four sheets on
 his phone in both themes, the sheets can highlight one route, and the
-version is closed (#14: domain, share links, screen reader, offline). V1 to
+version is closed (#14: view URLs, screen reader, offline). The page address
+is its share link; a custom domain is not a launch requirement. V1 to
 V3 above are the names of the design stages that led there, not releases.
 What comes after launch is in four milestones, in this order (decided
 2026-11-13):

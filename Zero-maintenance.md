@@ -98,6 +98,22 @@ The build checks the data before it deploys:
 - Every rail line has a color.
 - At least half of the map's stations have trains (see "Station service").
 
+OpenStreetMap's shapes are checked the same way (#69). A station or hall whose
+box OSM doesn't answer for (an error or a timeout) keeps the last good build's
+shapes, roofs included: this folder's, or on a fresh checkout (every
+Cloudflare build) the published site's. The count checks compare with the
+same last good build. So OSM being down costs nothing, and a build fails when:
+
+- OSM answers with much less than before: the stations' shapes (platforms,
+  canopies, buildings, hall roofs) or the bus halls, above or below ground,
+  fall by more than 30% or to none.
+- OSM is down and there is no last build to fall back on either.
+
+A smaller change, such as one station's platforms redrawn or removed in OSM,
+is taken as a change in the place and drawn. The drills are in
+`qa/drills/mock-fetch.mjs` (`DRILL=osm-down`, `osm-empty`, `osm-half`,
+`osm-down-cold`).
+
 If any check fails, the build fails, and Cloudflare keeps serving the last good
 version. The live `meta.json` still shows the old versions, so the next hourly
 check tries again. A temporary outage at RTD therefore fixes itself.

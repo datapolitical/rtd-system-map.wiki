@@ -1,7 +1,7 @@
 - **Shared streets by combined frequency (decided 2026-11-08):** each
-  street is drawn once at the rider's combined rate (see ["Bus routes"](Map-design#bus-routes)). Still
-  open: whether the busiest streets should be capped at rail's width rather
-  than drawn wider, and the right threshold for strands against a core line
+  street is drawn once at the rider's combined rate (see ["Bus routes"](Map-design#bus-routes)). The
+  busiest are no longer capped at rail's width on sheets 1 to 3 (decided
+  2026-11-15, decision log). Still open: the right threshold for strands against a core line
   (six routes today).
 - **Span (decided 2026-11-08):** "Frequent" does not also require all-day
   service. A strict test (4 or more departures in every hour from 6am to 8pm)

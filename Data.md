@@ -1,5 +1,18 @@
-All data is public and comes from RTD. Nothing depends on a private key, a
-private server, or the departures project on mini.
+All data is public. The network, its schedules and its live trains come from
+RTD. Two things come from OpenStreetMap:
+
+- **The basemap** (streets, water, parks, place names), as OpenFreeMap's
+  vector tiles, read by the page ("Basemap").
+- **The shapes of stations**, read by the build from OpenStreetMap's map API
+  (`api.openstreetmap.org/api/0.6/map`, a box around each station): rail
+  platforms, the canopies over them and station buildings
+  (`scripts/lib/structures.mjs`, "Stations"), and the halls of RTD's bus
+  stations with their roofs (`scripts/lib/footprints.mjs`, "Terminals").
+  Nothing about a station's shape is written down here: a station draws what
+  OSM has, and one with nothing in OSM is drawn from RTD's data alone.
+
+Nothing depends on a private key, a private server, or the departures project
+on mini. The credit names both sources.
 
 ## Map geometry: RTD's own system map
 

@@ -772,6 +772,35 @@ streets that no longer met):
   dashed or dotted line (`n: 0`, `tier`), so it meets the streets it joins
   and moves with a divided road.
 
+*Route accuracy* (`qa/accuracy.mjs`, `npm run check:accuracy`; #117): every
+sheet's bus lines are checked against both of RTD's sources, its route layer
+(the lines the sheets are drawn from) and its GTFS trip shapes. The two agree
+to a metre (p99) for every route, so a difference between the map and either
+is the map's. For each sheet the check reports pieces carrying a route on a
+street it doesn't take, stretches of a route with no line carrying it, and how
+far lines sit from their route, and fails on any fault. "Near" on a sheet is
+what it draws as one street: the fold distance (`busMerge`) plus a street's
+width plus 30 m. What a sheet may leave off or draw simpler, by design:
+- a loop, ramp or divided road the street graph draws simpler (above), within
+  250 m of the route's own street, on every sheet;
+- a short end that leads nowhere, with a terminal loop too small to read as a
+  ring drawn as the point where it meets its street, only while it is both
+  under 25 px (a loop under 24 px across) and under 250 m on the ground
+  (`busEndKeep`): a rider must see where the bus goes, so on sheets 1 and 2
+  an end of 250 m or more is drawn however few pixels it is, and a ring is
+  gathered to a point only while half round it is under 250 m. An end whose
+  loop was drawn simpler is kept when a stop of its routes is within 320 m
+  plus 250 m of it;
+- a route's end led to its station's mark (within 110 m);
+- two ways round a strip drawn as one street only where the way not drawn
+  lies within the street drawn (the fold distance plus a street's width): a
+  route is never drawn on another real street, even if keeping it on its
+  own adds a small jog;
+- a divided road drawn down its middle, and corners rounded within the fold
+  distance. On sheet 4, 67% of drawn route lies on its street (within half
+  its drawn width), 31% down the middle of a divided road and 2% rounded.
+Anything else is a fault and is fixed at its cause, not allowed for here.
+
 *Terminals* (`footprints.mjs`; `scripts/build-data.mjs`, `shortenAtHall`;
 #82): each of RTD's bus-station facilities (class `BUS` or `STN` in RTD's
 facilities layer) is drawn as the hall its bus gates stand in, from
@@ -1082,9 +1111,14 @@ the only strongly colored elements in the interface itself.
 
 ## Dark mode
 
-The site follows the system setting (`prefers-color-scheme`). There is no
-toggle and nothing is stored. If the setting changes while the page is open,
-the map and interface re-color in place and the map stays where it was.
+The Classic map follows the system setting (`prefers-color-scheme`). The
+sheets start with that setting too, and have a 44 px circular sun/moon button
+in the lower-right corner. It switches the map and interface together and
+remembers the reader's choice locally. Until a choice is made, system changes
+recolour the open map. Theme changes preserve the view, card and picked route.
+A saved choice is applied before paint, including to the loading picture.
+The button has a stable accessible name, [“Dark mode”](Map-design#dark-mode), and reports its pressed
+state; its icon and tooltip show the mode a tap will choose.
 
 - **One palette, two themes.** Every map color, including the symbols drawn
   on canvas (tags, shields, station capsules, signs, key swatches), comes

@@ -8,7 +8,10 @@ do not change it); carried more than a third of the way past that sheet it
 goes on to the one after. The move is counted from where the reader's zoom
 began, not from the sheet shown, so a second scroll that catches the map on
 its way to a sheet carries on to that sheet and never sends it back. Issue
-#117 holds the work.
+#117 holds the work. At a fixed sheet zoom, panning moves the drawing without
+repositioning, shortening or hiding its labels to fit the screen. Names may
+be cropped by the viewport, as on a printed map. Zooming selects another
+built drawing; choosing a route may select its built name alternatives.
 
 The sheets are `public/index.html`. The map they took the front page from is
 the Classic map, `public/classic/index.html`; the sheets do not link to it.
@@ -29,6 +32,42 @@ holds these rules.
 | 2 | 12 | Every station named, route numbers along bus streets. |
 | 3 | 14 | One-way pairs on their own streets, names of the main streets. |
 | 4 | 16 | Every stop, buildings, platforms apart from each other. |
+
+**Tap a route to highlight it** (#118). A tap on a street, its route numbers,
+a line letter, a rail line, a station or a stop opens the card, which lists
+each route there as a button. Picking one draws that route whole and every
+other street and line faded; the same button, or a tap on empty ground,
+clears it. A picked bus route is one ink and one weight from end to end (the
+sheet's rail width, near-black in the light, near-white in the dark, no rail
+line's hue) on a rim of ground, so it reads as one line however many streets
+it takes; its stops are ringed over it on sheet 4, and place names step off
+it rather than cut it. It is drawn from the route's own line on each sheet,
+which the build composes from the street pieces the route takes
+(`scripts/lib/routeline.mjs`): pieces whose ends meet are joined, gaps up to
+`SIZES.pickBridge` closed, the main path taken end to end, a second street
+kept only where it stands more than `SIZES.pickApart` off the main path (so a
+one-way pair the sheet can't tell apart is one line, and an end loop stays),
+dead ends shorter than `SIZES.pickStub` dropped, and every path smoothed over
+`SIZES.pickSmooth` px, so a jog between near streets is a bend, not a stair
+step, with round ends. The smoothing moves the line off its street by under
+a line's width; check:accuracy measures the street pieces, which stay true,
+and the smoothing is the only tolerance the picked line gets. No station
+name sits on a picked bus route: where a route runs under a name, the build
+gives the name (and its row of line letters) a second place off that route,
+which shows only while that route is picked; where there is no such place
+that reads as its own station's, the picked line runs on under a tight halo
+round the lettering, and the name's row of line letters steps aside while
+that route is picked, so the line reads unbroken and the name printed over
+it. A picked route's card is two short lines: its number's chip and RTD's
+name for it, then its two ends and how often it runs, all from the directory
+(`pickCard`). A picked rail line keeps its
+own colour and its stations' bars; the other stations fade, and only half as
+far while a bus is picked, so the places a bus passes still read. What is
+faded is inked nearer the ground, not made see-through, so overlapping
+pieces show no darker knots. Ground, streets' names and place names stay as
+they are. The pick is MapLibre global state (`bus`, `rail`) that each sheet's
+layers read, so it holds on every sheet and through zooms with no tile made
+again (`public/js/sheets/style.js`, `pick.js`).
 
 How it is built:
 
@@ -87,8 +126,15 @@ How it is built:
   From sheet 3 a bus street is named from its stops: the street most of
   the stops its routes serve along it give (RTD names a stop "Colfax Ave &
   Hudson St"), set beside the street like its route list, in a quieter
-  grey, on a stretch no list is on, about once a screen. Route lists are
-  placed first, so a name never costs one. The streets between bus streets
+  grey, on a stretch no list is on, about once a screen (on sheet 4 a little
+  more often than a phone is wide, so a street across the screen is named
+  on it). Where a list's block holds both, the street's name leads the list
+  ("Colfax  15, 15L"), the name in the names' grey; otherwise the name takes
+  a stretch of its own, half a line of type clear of any list, sliding along
+  its street to the nearest stretch between stop rings (which keep lettering
+  off them) and inside one of the page's tiles (MapLibre may drop a label
+  across a tile's edge). Route lists are placed first, and a list a name
+  leads stays in its block, so a name never costs one. The streets between bus streets
   keep the ground map's names, shortened ("W 13th Ave"), on the centreline,
   at about 3:1. Lines that end over a bus station's hall end at the
   wall they come in through, with their bar on it, not at a point inside the
@@ -108,9 +154,14 @@ How it is built:
   its own buses by a street of other routes: a heavy street does not run on
   past the corner its routes turn at. (A tick a few pixels long may lose
   its weight to the pale street it ends, and a blip between two stretches
-  that agree takes theirs.) A short end that leads nowhere (under 25 px from its
+  that agree takes theirs.) A run a tick long (under 14 px) that leaves a
+  street at least as wide and ends at a fork of streets all drawn at most
+  half its width takes the weight of the widest of them: on the opening
+  sheet, where the quiet step is a hairline, a frequent piece between a
+  corridor's corner and a fork of hourly streets read as a stub ending in
+  nothing; now the corner reads as the fork it is. A short end that leads nowhere (under 25 px from its
   loose end to the first corner where streets part, however many pieces it
-  is in) is left off; this is the one thing not drawn.
+  is in, and under 250 m) is left off; this is the one thing not drawn.
   A turnaround loop too small to read as a ring is drawn as the point where
   its streets meet, and a street that runs straight through that point
   stays straight: the point is on it, not beside it. A turnaround drawn as
@@ -140,15 +191,39 @@ How it is built:
   `public/js/sheets/style.js` is a table of colours and widths per sheet.
   The build's six bus classes are drawn as three steps: a bus every 10
   minutes or better, every 15, and every 30 or less often (more steps than
-  three don't read as steps). Each step is 1.6 times as wide as the one
-  below, the busiest as wide as the sheet's rail, none under a pixel; their
-  greys are evenly spaced in lightness, and the quietest reads clearly in
-  both themes (in the dark, where a thin line of light reads faint, more
-  so). The opening sheet steps more steeply (1.9), so its quiet step is a
-  one-pixel hairline, half a lightness step nearer the ground: there it is
-  the whole outer street grid, and the sheet's job is where service is
-  frequent, so the frequent streets read first and the grid sits back. Rail reads first by its colour: in each theme the busiest bus grey
-  has less contrast with the ground than any rail line, by at least 15%.
+  three don't read as steps). A street with a bus every 10 minutes is as
+  wide as the sheet's rail, never wider: wider bands made downtown, where
+  every street is frequent, a heavy mat. The very busiest, a bus every
+  5 minutes or better (the build's two top classes: Colfax, the 16th Street
+  shuttle, and a few downtown blocks where many routes share a street), are
+  a size up on sheets 1 to 3: 1.3 times rail's width, band and spine with
+  them. They are a few streets, not a district (about an eighth of the bus
+  ink downtown on sheet 3), so they read as the spine without making the
+  mat. Sheet 4 keeps them at rail's width, under a stop's ring.
+  Bus streets are one blue, in the hue RTD's rail colours leave free: the
+  middle of the widest gap their hues leave round the OKLCh colour wheel
+  (greys don't count), worked out by the page from the line colours in
+  `sheets.json`, so a new line colour moves the blue with no change here.
+  Today it is about 265°, at least 38° from every line. The steps are
+  lighter and a little stronger in the dark, darker in the light (OKLCh
+  lightness and chroma per step in `PALETTES`). A frequent street (a bus
+  every 15 minutes or better) is a tint: a pale band of the blue at the
+  street's width, laid over the ground as a mixed colour (not see-through,
+  so crossings show no knot), with a spine of the step's ink down the
+  middle, 0.42 of the band's width (0.45 for a bus every 15 minutes, whose
+  band is paler). A quiet street is a plain line in its ink. Each step
+  stands at least a quarter again above the one below in contrast with the
+  ground, so 15, 10 and 5 minutes read in order. The quiet step is the
+  sheet's rail width over 1.6 twice, and on the opening sheet a one-pixel
+  hairline, nearer the ground: there it is the whole outer street grid, and
+  the sheet's job is where service is frequent, so the grid sits back. The
+  middle step is rail's width over 1.4. The quietest reads clearly in both
+  themes (in the dark, where a thin line of light reads faint, more so).
+  Rail reads first by its colour and width: every rail line has at least
+  10% more contrast with the ground than the busiest band, and the spine
+  is under half a band, thinner than any rail line. Rail's own inks are
+  set as before, at least 15% above the contrast the busiest bus street
+  had when bus streets were grey (`railFloor`).
   The page takes each line's colour from RTD's data (the build lists them
   in `sheets.json`) and, where one is too dim for that, lifts it in the dark
   (lighter, same hue, keeping its share of the most chroma that hue can
@@ -156,10 +231,58 @@ How it is built:
   colour that would need more (lime, gold, orange, sky blue on cream) keeps
   RTD's colour and gets a thin casing of itself, darker. Pure white is for
   station marks. A stop's ring on sheet 4 is wider than the busiest street.
+  A bus line never ends in the open. Where it ends (no other street, rail
+  station or bus station's hall meets it) and a stop of one of its routes is
+  within 320 m, it is led on to that stop and ends on a ring there: ground
+  inside, in the line's own ink, a little wider than the line. Lines that
+  end at one stop, or at stops a ring's width apart (gates either side of a
+  highway), share one ring. An end with none of its stops that near is a
+  spur in the data, and the run back to the street it leaves is not drawn
+  when it is shorter than 1.6 km. Sheet 4 draws every stop, so its lines
+  already end on one.
+- **The express** (the Flatiron Flyer, FF) is drawn in rose. Which routes
+  get it follows RTD's route category: the routes in the service category
+  RTD files the FF under in its routes layer, read by the build
+  (`expressRoutes` and `EXPRESS_CATEGORY` in `scripts/lib/sheets.mjs`),
+  never a list of routes. Today that is the FF alone; the 15 and 15L and
+  RTD's regional routes stay regular buses. The map calls it an express
+  (Chris), never by RTD's category name. A street the FF runs on is marked
+  `express` and drawn exactly as any bus street of its frequency (the same
+  band and spine, or plain line on a quieter stretch, the same widths,
+  steps and order among the buses, the same end ring), with only the hue
+  changed: rose (OKLCh hue 355°) in place of the blue, at the same
+  lightness and chroma. No casing and no station dots: it is a bus, not a
+  rail line (Chris: a rail-like drawing "looks too much like a rail line,
+  and not like the 15"). The rose is at least 30° from every rail hue
+  (clear of the purple N and E lines and the red T line, never red), and
+  rail stands above its band as above the blue's. It fades with the bus
+  streets when another route is picked; a tap says "Express" on the card.
+  Two marks say it is special: where it runs often, a thin pale dashed line
+  down its spine, highway style; and along it, every 160 to 320 px by
+  sheet, a small slanted shield (a lozenge) in its rose on a rim of ground,
+  carrying the route's name from RTD's data ("FF"). A quiet stretch keeps
+  the plain line, so it never looks more frequent than it is.
+- **Airport buses** are drawn the same way in indigo, with a plane. Which
+  routes follows RTD's route category for its airport buses (SkyRide, read
+  by the build: `airportRoutes` and `AIRPORT_CATEGORY` in
+  `scripts/lib/sheets.mjs`), never a list; today that is the AB and AT.
+  Their streets are marked `airport` and drawn as any bus street of their
+  frequency in indigo (OKLCh hue 278°, `AIRPORT` in `style.js`): between the
+  bus blue and the E Line's purple, a little stronger than the blue so the
+  colour shows on a quiet line, and lifted a little lighter so it tells
+  from the E Line in the light theme. Never light blue: that is the A Line,
+  the airport train. Where it runs often it gets the same dashed spine as
+  the express; along it, a small plane seen from above, nose along the line,
+  on a disc of ground. Where an airport bus shares a street with the
+  express, the street stays rose. A tap says "Airport bus", never RTD's
+  category name. The shields and planes are placed before the labels, so
+  labels and stop names keep clear of them, and they never stack.
 - **Every route is drawn.** A bus street too short to read at a sheet's scale
   takes the weight of the street it joins; none is dropped for tidiness.
   Streets too close to tell apart at a sheet's scale are drawn as one street
-  that carries the routes of both.
+  that carries the routes of both, only along the stretch where they run
+  together: where one turns away, the other goes on with its own routes
+  alone (Chris saw the AT drawn far down a street it never takes).
   `test/sheets.test.mjs` holds the rules.
 - **Bus stations are rooms.** Where buses go indoors (the halls in
   `terminals.geojson`) RTD's route lines stop at the door. A hall at least
@@ -180,9 +303,11 @@ How it is built:
 - **More fudges for a clean bus drawing.** A loose end with a street of the
   same route a short walk away (110 m) is led to it, so a turnaround is a
   closed shape. Where two ways between the same corners enclose a strip
-  under six pixels wide, the quietest side is not drawn and the others carry
-  its routes: a route that leaves a street and rejoins it a block later is
-  no longer a notch. A short stretch takes the weight of the busier longer
+  under six pixels wide, the quietest side is not drawn and the sides drawn
+  beside it carry its routes: a route that leaves a street and rejoins it a
+  block later is no longer a notch. A short side that only crosses the strip
+  runs beside none, so its routes go on from its corners and are never drawn
+  round the strip. A short stretch takes the weight of the busier longer
   street it runs into, not merely the longer one.
 - **Streets meet at corners.** Before any of those rules run, every place
   two streets meet is made a corner both share: where one ends on the
@@ -220,7 +345,9 @@ How it is built:
   and reaches as far out as it did: the route data along it bulges and
   pinches. The bow gives way to rail: where it would run against a line or a
   station's bar it is drawn tighter, down to half its reach, until it stands
-  a line's width clear.
+  a line's width clear. The curve only smooths the street: it is drawn only
+  where it stays within a street's width of it all the way, both ways. A
+  loop round blocks is not a bow and keeps its own path.
 - **A stop's ring sits on its street.** The streets are drawn, not traced,
   so a stop at its true place can sit beside its line or between two. Each
   ring is moved to the nearest point of the nearest street, within two
@@ -241,13 +368,38 @@ How it is built:
   holds it and runs on across cross streets only where none does. A run too
   short for its list in one row has it in two, stacked beside the street
   and turned the way it runs, where the street is straight for their
-  length. Where routes join and leave a street block by block (15th and
-  17th downtown), no run of one list holds it: there the label runs on
-  across runs and lists every route on the stretch it is lettered along,
-  grown from the longest unlabelled run one run at a time, taking the
-  neighbour that adds the fewest routes, in one row where the street can
-  hold it and two stacked only where it can't. A street too short even for
-  that is not labelled on that sheet, and a tap gives the list anywhere.
+  length. Where routes join and leave a street block by block and no run
+  of one list holds it, the label runs on across runs and lists every
+  route on the stretch it is lettered along, grown from the longest
+  unlabelled run one run at a time, taking the neighbour that adds the
+  fewest routes, in one row where the street can hold it and two stacked
+  only where it can't. A street too short even for that is not labelled on
+  that sheet, and a tap gives the list anywhere.
+  Where RTD letters a street's stops ("... [ X Stop ]", 15th and 17th
+  downtown), a bus stops only at its letter's stops, so a stop serves one
+  group, not the whole list. There the routes are said once in a table, not
+  along the street. Streets whose lettered stops share a letter and a route
+  are one table (a one-way pair), titled with their names ("15th & 17th
+  St"), with a row for each letter: the letter in a small dark square, then
+  its routes, spaced, no commas. The table is a level plate in the ground's
+  colour with a hairline edge, which the build places on open ground
+  nearest the middle of the lettered stops, clear of rail, bus streets,
+  station names, route lists and the letters on the streets; place and
+  street names give way to it. No bracket or leader ties it to the
+  streets: the letters on them, in the table's squares, do that. On sheet 3
+  the table replaces the lists along those streets, and each lettered stop
+  shows its letter on its street, in the table's small dark square with a
+  thin rim of ground, centred on the line at the stop's place as a rail
+  line's letter sits on its line, so the street reads X Y Z block by block
+  and matches the table. A square keeps off cross streets, rail, route
+  numbers and names, moving along its street within its block as little as
+  it must, and two that would touch both stay, moved apart: none is
+  dropped. On sheet 2 the table is set where it fits, and the streets
+  carry no numbers where it doesn't. On sheet 4 each lettered stop shows
+  its letter in a small square in the stops' grey in place of its ring,
+  and the table is set once where it fits. A tap on these streets, a
+  lettered stop or the table lists the routes by letter. Routes on those
+  streets that stop at no lettered stop are still listed along the street.
   The numbers are set just beside their street, a pixel and a half clear of
   its ink, never on it: on the line, the street shows between the figures
   and a comma reads as a dash.

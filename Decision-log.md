@@ -1,3 +1,46 @@
+- 2026-11-17: Chris requested a light/dark toggle in the lower-right corner
+  of the sheets. Use a 44 px sun/moon button aligned with the zoom controls,
+  clear of the credit and safe areas. Save a manual choice, apply it before
+  paint, and keep the map's view and route selection through a theme change.
+
+- 2026-11-17: Chris clarified that panning at a given zoom must leave the
+  drawing static. This supersedes #147's earlier screen-fit alternatives:
+  station names keep their built positions and are cropped at the screen
+  edge. Remove viewport-driven name flips and suppression, and use a fixed
+  centre anchor for place names. The first-load picture must match the
+  current drawing fingerprint before it is shown; refreshing an old picture
+  alone cannot prevent a later data rebuild from bringing the jump back.
+
+- 2026-11-17: A rail line left without a letter may use the configured
+  minimum air around a station bar instead of the preferred extra air
+  (#145). Measure that minimum from the whole bar. The fresh deployment
+  had no T letter: its clearest point was 20.6 px from a station, just under
+  the preferred 21 px, while the configured minimum is 15 px. The fallback
+  keeps the line identified without touching station marks or other discs.
+
+- 2026-11-16: Launch cleanup combines the signoff drawing and the keyboard
+  list / first-visit offline fixes in one candidate. A picked route keeps
+  its name while the map is dragged, Escape clears it, and an invalid route
+  in an updated address is dropped. Route hints promise highlighting.
+  Stop-group tables keep their full ink while a route is picked, with the
+  matching row emphasized. Rail cards name the line; visual separators are
+  left out of speech. A tapped place is moved clear of its card, including
+  in landscape. Zoom buttons from the opening view keep the hub in view.
+  Station names use measured font widths and can use a build-approved
+  alternative that fits inside the screen and clears other names and
+  controls. A short rail line sharing all its track still gets its letter;
+  a bus stop with no served bus route is omitted. Branch smoothing holds
+  shared junctions so the picked route stays connected. The directory is
+  saved on the first visit, and a network request stalled for 2.5 seconds
+  falls back to a saved copy while its refresh continues. These changes
+  address the audited launch and sheets-polish faults; phone signoff and
+  a real screen reader pass remain release requirements.
+- 2026-11-16: Capture scripts preserve the map's `main` landmark and fail
+  if it is hidden, so loading and sharing images contain the drawing after
+  the accessibility changes. Recall fixtures freeze their original planting
+  exclusions: adding a fault seen on a newer build must not move an older
+  fixture's planted faults or change what its baseline compares.
+
 - 2026-11-01: Objective set: frequency map answering "what can I take from
   here, and how often?" Live vehicles are a bonus layer.
 - 2026-11-01: Fully public and independent: RTD ArcGIS + GTFS + GTFS-realtime,
@@ -1098,6 +1141,57 @@
   so sheet 3 named West 14th Avenue and Pine Street but not Colfax or
   Broadway; set on a bus street's centreline they cut its line and read
   muddy, and set ahead of the route lists they took 8 of 18 downtown.
+- 2026-11-12: On the sheets a street with a bus every 10 minutes is a band
+  at least 7 pixels wide, wider than rail on sheets 1 to 3, and the middle
+  step sits evenly between it and the quiet step (#117). Reason: Chris
+  asked why the Flatiron Flyer was "so insubstantial" and for the very
+  frequent lines to be more significant; at rail's width in a grey kept
+  under rail's contrast the frequent streets read as no more than the
+  grid. The pieces of the Flatiron Flyer still drawn as a hairline (to
+  Anschutz along I-70 and I-225, and through downtown to Civic Center) are
+  its peak-only legs, 4 to 17 trips a weekday with none at midday, so they
+  stay quiet.
+- 2026-11-13: The busiest bus step is back to rail's width, never wider,
+  and the two frequent steps read by a lit core down their middle instead
+  (#117). Reason: Chris found the 7 px band too heavy downtown, where
+  every street is frequent, and asked for a better way than width. A core
+  adds contrast without width, so Colfax and US 36 stand out on the
+  opening sheet while downtown weighs about what it did before the band.
+- 2026-11-13: Bus lines end on a mark: the ring of the stop their route
+  ends at, or, for a short spur near none of its stops, not drawn (#117).
+  Reason: Chris found line ends around US 36 and Interlocken that "don't
+  make any sense": AB and 228 stopped short of the US 36 & Flatiron
+  station, AB with a hook. Ends in the open went from 25 to 2 on sheet 1
+  and from 27 to 1 on sheet 2. The three left (the airport, Evergreen and
+  Parker) are where RTD's route data stops 400 m to 1 km short of the
+  stop, too far to lead on to by rule.
+- 2026-11-12: Sheet 4 names its bus streets: a name leads its street's
+  route list where the block holds both, and a name of its own slides along
+  its street to a stretch between stops and within one of the page's tiles
+  (#117). Reason: on sheet 4 a stop's ring every half block keeps lettering
+  off the street, so almost no name was set (none at Colfax and Broadway).
+  Over eight sheet-4 views names went from 7 to 17 and over three sheet-3
+  views from 6 to 14, with no route list lost. Colfax between Broadway and
+  Lincoln still has no room: two stops and its list fill the block.
+- 2026-11-13: Where RTD letters a street's stops (15th and 17th downtown),
+  the sheets give the routes in one table by letter, tied to the streets by
+  a bracket, and on sheet 4 each lettered stop shows its letter (#126).
+  Reason: the long row of every route on those streets was hard to read
+  and misleading, since any one stop serves one group. Chris approved the
+  table after a mock.
+- 2026-11-13: The table's bracket crosses its streets mid-block, at least
+  8 px off any street it doesn't cross, or where it has the most room if no
+  block gives that; and sheet 3 shows each lettered stop's letter in a
+  square on its street (#126). Reason: on sheet 3 the bracket ran about
+  3 px beside a cross street and read as a doubled street; and Chris asked
+  for the letters along 15th and 17th so the streets read X Y Z block by
+  block, matching the table. With the letters in the blocks, the bracket
+  has about 5 px at its best place on sheet 3, and a version without it
+  went to Chris to choose between.
+- 2026-11-13: Bracket removed: the table has no bracket or leader on any
+  sheet, and stays where it was (#126). Reason: with each stop's letter on
+  its street, the matching squares tie the table to the streets, and the
+  bracket was too faint to see on a phone.
 
 - 2026-11-13: Work is no longer credited by model: the `made_by` script,
   its `gh` wrapper and the instruction to run it are gone. Reason: Chris
@@ -1140,6 +1234,143 @@
   loads them ahead (MapLibre has no public way to, so it uses its tile
   managers) and keeps room for them in a larger tile cache. Measured on the
   live data, every first step in and out drew with no blank frame on both.
+- 2026-11-14: Sheets: tap a route to highlight it, the rest faded (#118). A
+  picked bus route is drawn in one ink and weight end to end, not each
+  street's grey, so it reads as one line; fading mixes colours toward the
+  ground instead of using opacity, so overlaps leave no knots.
+- 2026-11-14: Sheets: the address is the share link, no share button (#14,
+  Chris). It holds the sheet, centre and picked route, rewritten in place as
+  the view settles; old and malformed addresses open the opening view.
+- 2026-11-14: Sheets work offline after one visit (#14): a service worker,
+  network-first for the page's own files so a deploy is never held back,
+  cache-first for basemap tiles (versioned addresses), registered after the
+  first draw so the first load is no slower.
+- 2026-11-14: OpenStreetMap is named as a data source (#69): the basemap
+  and the stations' shapes. Its shapes join the count checks, which now
+  compare with the published site's counts on a fresh checkout (before, a
+  Cloudflare build had nothing to compare with and skipped them), and a hall
+  kept from the last build keeps its roof. OSM down falls back; OSM
+  answering with less than 70% of last time, or nothing, fails the build.
+- 2026-11-14: Screen reader pass on the sheets page (#14): named controls,
+  "Sheet N of 4", "Route 15" buttons, "Stop A" letters, a live region for
+  the card, steps and picks, a close button on the card, and AA tokens for
+  the card's quieter text (`--note`) and route rings (`--rim`).
+- 2026-11-14: Sheets: a street folded into a nearby one adds its routes
+  only along the stretch where the two run together, not along the whole
+  kept street (#136). Before, a block of two streets side by side put
+  routes on kilometres of street they never use (route 1 on Colfax from
+  Federal to downtown).
+- 2026-11-14: Sheets offline after one visit, for real (#133). The map's
+  drawing worker starts before the service worker exists, so on a first
+  visit its fetches (every sheet's drawing, the basemap tiles) never reached
+  the cache and the page opened offline only after a second visit. The page
+  now names them to the service worker: all four sheets, and the basemap
+  tiles of every sheet around each view it rests at during that first visit.
+- 2026-11-14: Sheets: "List what's in view" for a keyboard or a screen
+  reader (#135). The cards could only be opened by tapping the map, which a
+  screen reader can't aim. A button next after the map lists the stations,
+  stops, lines and routes drawn on screen; it shows only with the keyboard's
+  focus, so the map gains no visible control.
+- 2026-11-15: Sheets: no bright tick into faint streets (#117, Chris's phone
+  check: a stub east of US 36 at I-25 on sheet 1). A run of bus street
+  shorter than 14 px from a corner, leaving a street at least as wide, that
+  ends at a fork where every street going on is drawn at most half its
+  width, takes the widest of those streets' weight. Judged by the page's
+  widths, so it acts where the quiet step is a hairline (sheet 1: 11
+  places) and almost nowhere else (sheet 3: 1, a stub into a transit
+  centre's loop; sheets 2 and 4: none).
+- 2026-11-15: Sheets: the busiest streets a size up (#117, Chris: "Colfax
+  should be thicker"). A bus every 5 minutes or better (classes `c5`, `c3`)
+  is drawn 1.3 times rail's width on sheets 1 to 3, core included; a bus
+  every 10 minutes stays at rail's width. Taken from the build's classes,
+  so it is whichever streets RTD runs that often. Downtown stays open:
+  those classes are about an eighth of its bus ink on sheet 3.
+- 2026-11-15: Sheets: bus streets in blue, frequent ones as a tint (#117,
+  Chris picked "Tint firmer" of eight options). The greys and lit core give
+  way to one blue in the hue the rail colours leave free; a frequent street
+  is a pale band with a spine of its step's ink. Teal was dropped: it sat
+  10° from the W line. Rail's inks are unchanged.
+- 2026-11-15: Sheets: the Flatiron Flyer in rose (#117, Chris picked "Rose"
+  over silver and none). First drawn as a cased line a step below rail with
+  station dots; Chris: it "looks too much like a rail line, and not like
+  the 15". Now drawn as any bus street of its frequency with only the hue
+  changed. Which routes are rose follows RTD's route category (the one RTD
+  files the FF under); RTD's regional routes stay regular buses ("the
+  flyer can stay a separate color"). Silver was dropped: near the white of
+  station marks in the dark.
+- 2026-11-15: FF drawn as an express in rose, not called BRT (Chris, 2026-11-15).
+- 2026-11-15: Express and airport marks (#117). Chris picked a dashed
+  centre plus shields for the FF over a shadow and chevrons (chevrons read
+  as stop marks at phone size), then a lozenge shield over a diamond and a
+  hexagon. Airport buses (RTD's SkyRide category) get their own colour, the
+  dashed centre and a plane; Chris picked indigo over jade. Slate was
+  dropped (looked like any street), amber can't fit between the C and G
+  lines, and light blue is the A Line's. The indigo was lifted a little
+  lighter after the pick so it tells from the E Line in the light theme.
+- 2026-11-15: Sheets: a street folded into one beside it adds its routes
+  only along the stretch they share (#117). Before, the kept street took
+  them along its whole length, so a route a block beside a long street was
+  drawn all down it (Chris: the AT east of County Line). Every sheet's bus
+  pieces checked against each route's own GTFS shape: 655 piece-routes off
+  their shape before, 3 after: on sheet 1 the 24 near Civic Center, where
+  a thin strip of two streets is drawn as one at that scale, and on sheet 4
+  the 59's end loop, drawn off its own shape (a shape fault, not a route on
+  the wrong street).
+- 2026-11-15: Sheets: a turnaround's sweep is drawn only where it stays
+  within a street's width of the street, and a side of a thin strip that is
+  not drawn hands its routes only to the sides drawn beside it (#117).
+  Reason: on sheet 4 the 59's end loop round blocks was swapped for one
+  curve about 450 m inside it (and loops of the PD, 73, 3 and 15 were bent
+  the same way on sheets 3 and 4); on sheet 1 the 24's short crossing of
+  the strip between Colfax and 14th handed it to the whole strip, so it was
+  drawn to Civic Center. Pieces carrying a route off its line (RTD's route
+  layer, which the sheets are drawn from; first written here as its GTFS
+  shape, which agrees with it to a metre): 3 to 0 on all four sheets.
+- 2026-11-15: Route accuracy is checked from data, every sheet, against
+  both of RTD's sources (`npm run check:accuracy`, "Route accuracy" under
+  Bus routes), and what the sheets may leave off or draw simpler is written
+  down there (#117). Fixes: a ring too small to draw leads the streets that
+  met it round to its point (the 169L and AT stopped 1 km short on Peña
+  Boulevard on sheet 2); an end a hair off a street just short of its corner
+  is led to the corner (the 169L dropped by 61st and Peña on sheet 3); a
+  turnaround loop carries only the routes that go round it (the 42, 88 and
+  105 were drawn 80 m round the 28's loop on sheet 3); a strip's ladder
+  rails are never more than a slim width apart; a street is cut wherever its routes change,
+  however short the run, not merged into its neighbours'. Reason: Chris asked that accuracy be settled from
+  GTFS and RTD's published lines, not by eye. What the check couldn't
+  explain: 84 pieces and stretches to 0 (most were the simplifications now
+  written down; the rest came from these causes).
+
+- 2026-11-15: No route is drawn on a street it doesn't take, and no
+  route's end of 250 m or more is left off, on any sheet (#117). Two ways
+  round a strip are one street only where the way not drawn lies within the
+  street drawn; a short end, a terminal loop and a ring gathered to a point
+  are left off only while under 250 m too; ends a hair apart in a row weld
+  to one corner (the nearest), and a street drawn out and back keeps its
+  tip where another street meets it. Reason: Chris's bar is a map that is
+  accurate: on sheet 1 the 72 and the 28 were drawn up to 670 m off, on the
+  FF's and the 20's streets, and on sheet 2 the 65's end toward Thomas
+  Jefferson High School was left off for 590 m. `check:accuracy` holds
+  both: 0 on all four sheets.
+- 2026-11-15: Sheets: a picked route reads as one clean line, framed whole,
+  with a two-line card (#117). The picked bus line is the route's own
+  composed line (joined, gaps closed, stubs and a close second street
+  dropped, smoothed, round ends) instead of its street pieces drawn again; a
+  name it runs under keeps a tight halo and drops its letter row while it is
+  picked, not a knockout; a pick link frames the whole route above the card
+  where it fits on the link's sheet; and a station name the screen's edge or the
+  page's own controls would cut is hidden whole. Reason: Chris, from the 28
+  picked on sheet 1: "this isn't how this should look, right?" (a tangle at
+  Union Station, stair steps, gaps, a knockout reading as a gap, an arrow
+  end, a card saying "Route / Bus / 28" over a quarter of the screen, the
+  route not framed, names cut at the edges).
+- 2026-11-15: Sheets: a picked bus route has no station name on it, and a
+  link with a pick opens that route's card (#117). A name a route runs under
+  has a second place off it, shown while that route is picked; with none,
+  its halo knocks the route out under the name. Reason: Chris, from a review
+  link with the 28 picked: "The Union Station label sits on top of route
+  28", and the route lit up with no card saying which route it was until he
+  tapped it.
 
 ---
 
