@@ -7,7 +7,7 @@ should look and behave. Read it before changing the map, the interface, or the
 data pipeline. When a decision changes, update this file and add a line to the
 decision log at the bottom.
 
-The site has two pages. The front page is the four sheets (["Four sheets"](Four-sheets)).
+The site has two pages. The front page is the four sheets, with the whole district one step out from them (["Four sheets"](Four-sheets)).
 The continuous map the rest of this document describes is the Classic map, at
 `/classic/`. The front page does not link to it: it is reached by its address.
 

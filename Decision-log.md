@@ -1371,6 +1371,39 @@
   link with the 28 picked: "The Union Station label sits on top of route
   28", and the route lit up with no card saying which route it was until he
   tapped it.
+- 2026-11-18: The whole district as sheet 0, at zoom 8, one step out from
+  the sheet the page opens on (#152). Stepping out frames the whole network;
+  it names only the hub and each line's far end, and only towns in RTD's
+  district. Reason: Chris asked for a full system view one more zoom-out
+  level on mobile. A first draft zoomed out about the reader's place, cut
+  names off at the screen's edge, set the hub's name on Westminster's, and
+  lettered Greeley and Windsor; on 2026-11-18 he chose framing and left the
+  naming and the towns to Claude.
+- 2026-11-18: Sheet 0 drawn at zoom 8.75 and framed on the rail network,
+  resting as close as fits it on each screen, up to just short of sheet 1's
+  band; a name's letters are held to it in pixels there. Reason: on his
+  phone Chris found zoom 8 "a little too zoomed out", and asked what the
+  view looks like at its best size on a phone and on a desktop. Of one zoom
+  for every screen, or a zoom that fits each screen, he chose the second.
+  He then asked that it be properly centred: it had been centred in the
+  screen above the sheet buttons, which sit only in a corner on a desktop,
+  so the network stood high; it is centred on the whole screen now.
+- 2026-11-18: Sheet 0 framed on the frequent bus network side to side and
+  the rail within it top to bottom, 32 px clear at the sides; the airport's
+  name set where the A line leaves the frame, pointing to it. Reason: Chris
+  sent his own phone view, panned and pinched to about zoom 8.94 with
+  Boulder to Parker across and the A line running off the east side, and
+  said: "I think it needs to be this, but with a fix to the label, so that
+  you can see that it's Denver airport off to the side". Framed on the rail,
+  a 402 px phone rested at 8.94 too but centred on the airport; the new
+  frame rests a 402 px phone at 8.94 on his view.
+- 2026-11-18: The airport's name moved up to where the A line goes off a
+  phone's screen, on one row, with a drawn arrow turned toward the airport
+  in place of "›". Reason: Chris, on the first version: "the Denver airport
+  label is in the wrong place on that map. It's way too low, and the arrow
+  isn't pointing to the right place"; "Maybe it literally says Denver
+  airport with an arrow". It had been set where the line crosses the
+  frame's side, below the bend where the line turns north to the airport.
 
 ---
 
