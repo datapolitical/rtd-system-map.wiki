@@ -1404,6 +1404,16 @@
   isn't pointing to the right place"; "Maybe it literally says Denver
   airport with an arrow". It had been set where the line crosses the
   frame's side, below the bend where the line turns north to the airport.
+- 2026-11-18: A tap on a line or street with one route picks it at once and
+  shows the route's small card, not the full card with its one route as a
+  button to tap. Reason: Chris, on a tap on the T line: "the box that comes
+  up showing the line is huge compared to what it needs to be, and it only
+  has one line, so obviously that one is the one that should be selected
+  automatically".
+- 2026-11-18: Other lines' letters are hidden, not faded, while a route is
+  picked, on the sheets and the classic map (#153). Reason: a faded E disc on
+  the shared track sat on the picked T line, so it didn't read as one
+  unbroken line.
 
 ---
 

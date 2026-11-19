@@ -123,7 +123,9 @@ routes there a few pixels off their street, where streets closer than
 
 **Tap a route to highlight it** (#118). A tap on a street, its route numbers,
 a line letter, a rail line, a station or a stop opens the card, which lists
-each route there as a button. Picking one draws that route whole and every
+each route there as a button. A tap on a line or a street that has only one
+route picks that route at once and opens its own small card, since there is
+nothing to choose between; a station or a stop keeps its own card. Picking one draws that route whole and every
 other street and line faded; the same button, or a tap on empty ground,
 clears it. A picked bus route is one ink and one weight from end to end (the
 sheet's rail width, near-black in the light, near-white in the dark, no rail
@@ -148,7 +150,9 @@ round the lettering, and the name's row of line letters steps aside while
 that route is picked, so the line reads unbroken and the name printed over
 it. A picked route's card is two short lines: its number's chip and RTD's
 name for it, then its two ends and how often it runs, all from the directory
-(`pickCard`). A picked rail line keeps its
+(`pickCard`). While a route is picked, other lines' letters on their lines
+are not drawn, since one on shared track would sit on the picked line; the
+small letters beside station names stay. A picked rail line keeps its
 own colour and its stations' bars; the other stations fade, and only half as
 far while a bus is picked, so the places a bus passes still read. What is
 faded is inked nearer the ground, not made see-through, so overlapping
