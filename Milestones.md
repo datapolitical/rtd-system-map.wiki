@@ -206,17 +206,25 @@ version is closed (#14: view URLs, screen reader, offline). The page address
 is its share link; a custom domain is not a launch requirement. V1 to
 V3 above are the names of the design stages that led there, not releases.
 What comes after launch is in four milestones, in this order (decided
-2026-11-13):
+2026-11-13; v2 and v2.x redrawn 2026-11-18):
 
 1. **v1.1: Sheets polish.** Faults on the sheets and in the bus data they
    draw from.
 2. **v2: One zoomable map.** The sheets' drawing at every zoom, one map
-   that zooms smoothly, with the classic map's features carried over
-   (#129). The classic map is paused until the sheets launch; its open
-   issues carry the `classic` label.
-3. **v2.x: Other times and Live.** Saturday, Sunday and evening in the
-   Key, Live tiers, alerts, departures and vehicles, on the zoomable map.
+   that zooms smoothly. The milestone holds only the steps to it, in
+   order; the plan is #129. The classic map is paused until the sheets
+   launch; its open issues carry the `classic` label.
+3. **v2.x: Classic features, other times and Live.** On the zoomable map:
+   the classic map's features carried over (edge letters, relief, route
+   panel, route tracing, Live), then Saturday, Sunday and evening in the
+   Key, Live tiers, alerts, departures and vehicles.
 4. **Later.** Ideas with no date.
+
+A fifth milestone, **Parked: recheck on the zoomable map**, is not a
+release and not planned work. It holds faults and leftovers written against
+the classic map's drawing, which the zoomable map replaces. Each is
+rechecked on the zoomable map before v2 is signed off (#161): one that
+still shows becomes a new issue, the rest close.
 
 Every open issue is labelled `sheets`, `classic` or `both` (the shared data
 pipeline or the site as a whole).

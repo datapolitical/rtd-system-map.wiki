@@ -1414,6 +1414,16 @@
   picked, on the sheets and the classic map (#153). Reason: a faded E disc on
   the shared track sat on the picked T line, so it didn't read as one
   unbroken line.
+- 2026-11-18: The roadmap after launch redrawn around the zoomable map. v2
+  ends when the map zooms smoothly, and its milestone holds only the steps
+  to that, in order (#129, #154 to #161). The classic map's features move
+  to v2.x, now "Classic features, other times and Live". Faults written
+  against the classic map's drawing move to a new milestone, "Parked:
+  recheck on the zoomable map", and are rechecked before v2 is signed off.
+  Reason: Chris asked for the issues to be sorted into the roadmap to v2
+  and the rest. The v2 milestone mixed the path to the zoomable map with
+  faults in a drawing it replaces, and the smooth zoom can ship before the
+  classic features come over.
 
 ---
 
