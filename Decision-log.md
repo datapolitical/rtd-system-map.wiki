@@ -1433,6 +1433,17 @@
   browser and nightly health checks now exercise the sheets. Reason: Chris
   asked to make the version separation concrete while both active tracks continue.
 
+- 2026-11-21: Routine visual and interaction QA belongs to the implementation
+  agent. It inspects captures, fixes defects, proves regression checks on bad
+  examples and recommends technical choices from evidence. Replace blanket
+  user inspection of every sheet or zoom band with that verification. User
+  requests are limited to prepared device-only checks, unresolved product
+  tradeoffs and brief formal-release approval. Quality requirements and honest
+  reporting of real-device evidence gaps remain. Isolated engineering can
+  continue under parity checks while those requests are pending. Reason: Chris
+  asked the agent to take on fixing and evaluation rather than defaulting to
+  extensive manual review. The workflow is in `docs/verification.md`.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

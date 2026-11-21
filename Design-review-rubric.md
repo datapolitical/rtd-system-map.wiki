@@ -64,19 +64,22 @@ if Chris accepts that trade, and the decision log says so. Every card is
 kept, dated, in `scorecards.md`, so each version is scored against the one
 before it.
 
-**Who scores.** Not whoever did the work. The orchestrator scores from the
-captures; for anything large (a new kind of mark, a roadmap step) a second
-reviewer who did not build it scores independently, and the two cards are
-shown side by side. Each score cites the capture that earns it. The measured
-checks (`npm run check`, the sweep) decide the gates where they exist and
-back the rows they can (Drawn on purpose, Association, Phone), and a failing
-check caps its row at 1. Chris's verdict on the screenshots overrides the
-card.
-The second reviewer is the project's `design-reviewer` agent
-(`.claude/agents/design-reviewer.md`): it takes its own captures from a
-running server, never sees the builder's report, judges against the
-hand-drawn Denver transit poster (kept outside the repo), and returns a card
-without editing anything.
+**Who scores.** The implementation agent owns routine visual QA and scores
+from inspected captures and measurements. It must reproduce and fix visible
+faults before declaring a candidate ready; a green script alone is not a
+visual pass. An independent reviewer is useful where available, but routine
+work never waits for the user to inspect every view or choose a technical
+algorithm. The project's `design-reviewer` prompt is available for a distinct
+review pass; a self-review is not described as independent.
+
+Measured checks decide the gates they actually cover; a failing check caps its
+row at 1. The gates, minimum scores and no-regression rule above remain in force.
+Every score cites its evidence and scope. Device emulation is not evidence of
+physical-phone speed or real VoiceOver speech. Ask the user only for a prepared device-only check,
+a product tradeoff that evidence and principles cannot resolve, or concise
+formal-release approval. See `docs/verification.md`. The user's verdict can
+override a card; asking for that verdict on every zoom band is not a required
+QA step (updated 2026-11-21).
 
 ---
 

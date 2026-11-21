@@ -200,9 +200,11 @@
 ## Launch and versions
 
 Decided 2026-11-13. The site is called launched at **v1.0**, when the
-"Launch (v1.0)" milestone closes: Chris has signed off the four sheets on
-his phone in both themes, the sheets can highlight one route, and the
-version is closed (#14: view URLs, screen reader, offline). The page address
+"Launch (v1.0)" milestone closes: the agent has verified the five sheets
+in both themes, route highlighting, view URLs, offline use and accessibility
+(#14), with specific physical-device gaps recorded and resolved where required,
+and Chris has given concise release approval. Routine QA belongs to the agent;
+release approval does not ask the user to repeat that test matrix. The page address
 is its share link; a custom domain is not a launch requirement. V1 to
 V3 above are the names of the design stages that led there, not releases.
 What comes after launch is in four milestones, in this order (decided
@@ -213,7 +215,9 @@ What comes after launch is in four milestones, in this order (decided
 2. **v2: One zoomable map.** The sheets' drawing at every zoom, one map
    that zooms smoothly. The milestone holds only the steps to it, in
    order; the plan is #129. Classic is preserved on
-   `classic-archive`; its historical issues carry the `classic` label.
+   `classic-archive`; its historical issues carry the `classic` label. Work on
+   the isolated smooth-zoom branch proceeds under regression and current-sheet
+   parity checks; blanket manual launch review is not an engineering gate.
 3. **v2.x: Classic features, other times and Live.** On the zoomable map:
    the classic map's features carried over (edge letters, relief, route
    panel, route tracing, Live), then Saturday, Sunday and evening in the

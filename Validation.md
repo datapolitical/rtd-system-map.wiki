@@ -1,5 +1,6 @@
-Before a version is called done, these six tasks are tried on a phone and
-measured: whether each was completed, how long it took, and wrong answers.
+Before a version is called done, the agent tries the applicable tasks in a
+phone-size browser and measures completion, time and wrong answers. Physical
+device behavior is checked separately where the available tools cannot verify it.
 Not whether anyone likes the map (see "Preference is not performance" under
 "Why").
 
@@ -16,11 +17,13 @@ Not whether anyone likes the map (see "Preference is not performance" under
 Tasks 1, 5 and 6 need Live or the key's other times; tasks 2 to 4 should work
 from the opening view without either.
 
-**Who tries them.** No panel of people (Chris, 2026-11-10: validation is
-automated, apart from his own review, which he does when he chooses).
-Before that the plan was five people who don't know the system. The tasks
-are run by an automated task test, which is not built yet (#66). As
-proposed there:
+**Who tries them.** The implementation agent, using the available browser
+tools and direct data checks, with rendered inspection as well as assertions.
+The user reviews when a specific valuable decision or device-only observation
+is ready, rather than serving as a manual QA panel (updated 2026-11-21).
+
+The independent task-test proposal in #66 remains useful for checking answers
+without sharing the implementation's assumptions. Its design is:
 
 - Each task's place or route is picked from the data at run time, never
   written down.
