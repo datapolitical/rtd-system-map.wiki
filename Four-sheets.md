@@ -13,18 +13,20 @@ repositioning, shortening or hiding its labels to fit the screen. Names may
 be cropped by the viewport, as on a printed map. Zooming selects another
 built drawing; choosing a route may select its built name alternatives.
 
-The sheets are `public/index.html`. The map they took the front page from is
-the Classic map, `public/classic/index.html`; the sheets do not link to it.
-Each page finds its files wherever it is served from: the front
-page asks for them from the site's root, so it also works at any address
-Cloudflare answers with it (the site has no 404 page, so that is every address
-with no page of its own, the old `/sheets/` among them), and the classic
-map's scripts ask from where the scripts are. Both pages read the address the
-same way (`#zoom/lat/lon`), so a link made on the classic map when it was the
-front page opens the sheets at the same place. The checks in `qa/` read the
-classic map and find it with `qa/lib/where.mjs`: `/classic/` on a site that
-has a page there, the root on a build from before. `test/pages.test.mjs`
-holds these rules.
+The sheets are `public/index.html`, the only deployed application. Classic is
+preserved on `classic-archive` at commit
+`811135ffe4230f598082667c7fda20994d1bd97d`; its source page remains at
+`public/classic/index.html` on that branch. Main redirects `/classic/` and
+`/classic/*` to `/`, preserving view fragments. The current page asks for
+files from the site's root, including at addresses the host answers with it.
+
+`main` holds the current sheets. Smooth-zoom work stays on
+`zoom-prototype-154`, in its own worktree and `/zoom/` preview, until reviewed.
+Shared/current-map fixes land on main first and then merge into that branch.
+See `docs/development.md` for the workflow and separate verification commands.
+`npm run check` exercises the sheets. Historical browser checks and renderer
+fixtures live outside `public/`, under `qa/classic/`; the frozen-build recall
+suite still checks the original historical drawings.
 
 | Sheet | Zoom | What it adds |
 |---|---|---|

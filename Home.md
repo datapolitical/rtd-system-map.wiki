@@ -2,6 +2,13 @@
 
 # RTD system map: design specification
 
+> Current implementation: `main` deploys the five-sheet map. Smooth zoom is
+> developed separately on `zoom-prototype-154`. Classic is preserved on
+> `classic-archive`; its older interface details below are historical or planned
+> features, rather than a second deployed application. See
+> [the development guide](https://github.com/datapolitical/rtd-system-map/blob/main/docs/development.md).
+
+
 This is the source of truth for what this site is, who it is for, and how it
 should look and behave. Read it before changing the map, the interface, or the
 data pipeline. When a decision changes, update this file and add a line to the

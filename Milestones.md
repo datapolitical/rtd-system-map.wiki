@@ -212,8 +212,8 @@ What comes after launch is in four milestones, in this order (decided
    draw from.
 2. **v2: One zoomable map.** The sheets' drawing at every zoom, one map
    that zooms smoothly. The milestone holds only the steps to it, in
-   order; the plan is #129. The classic map is paused until the sheets
-   launch; its open issues carry the `classic` label.
+   order; the plan is #129. Classic is preserved on
+   `classic-archive`; its historical issues carry the `classic` label.
 3. **v2.x: Classic features, other times and Live.** On the zoomable map:
    the classic map's features carried over (edge letters, relief, route
    panel, route tracing, Live), then Saturday, Sunday and evening in the

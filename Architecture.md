@@ -35,44 +35,31 @@ RTD GTFS ──────────────────────┼�
   dev:live` the relay beside it, which the site finds on its own.
 - Updates are automatic (see ["Zero maintenance"](Zero-maintenance)).
 
-The page is plain ES modules in `public/js/`, served as they are (no
-bundler), one concern to a file, so a change to one concern is a change to
-one file:
+The deployed page uses plain ES modules under `public/js/sheets/`:
 
-- `main.js`: startup only. Makes the map, its controls and framing (["Opening
-  state"](Interface#opening-state), "Layout"), the theme switch, and wires the other modules to it.
-- `network.js`: RTD's network as map layers: each line's colors in both
-  themes (`railStyle`), lines and areas (`transitLines`), stations, signs,
-  letters and names (`transitMarks`), their zooms, and the data sources.
-- `symbols.js`: every picture the map draws on a canvas, by image id
-  (stations, bullets, signs, vehicles, shields, icons), drawn on demand.
-- `legend.js`: the key (["The key"](Interface#the-key)), drawn from the layers and `symbols.js`.
-- `sizes.js`: rail widths, station mark sizes and the zooms marks change at.
-  No DOM or MapLibre, so the build imports the same file
-  (`scripts/lib/stationmarks.mjs`) rather than a copy kept in step by hand;
-  it sits in `public/` because that is served with no copy step.
-- `basemap.js`: our basemap's layers on OpenFreeMap tiles ("Basemap").
-- `palette.js`, `color.js`: every color in both themes, and the rules that
-  keep RTD's colors legible (["Dark mode"](Map-design#dark-mode), ["Rail line colors"](Map-design#rail-line-colors)).
-- `shared.js`: bus tiers, frequency words and formatting both the map and
-  the panels use.
-- `highlight.js`: fading the rest of the network when a route is open.
-- `select.js`, `panel.js`: what a tap opens, the panels' words, and the
-  panel container (["One tap model"](Interface#one-tap-model)).
-- `search.js`: the search box ("Search").
-- `edgeletters.js`: a line's letter where it enters the screen.
-- `evaluate.js`: style expressions worked out for one zoom, for the key.
-- `live.js`, `realtime.js`, `age.js`, `track.js`: Live: the button and
-  vehicles, the relay's protocol, the pill's words, and on-track checks.
-- `tabbable.js`: Tab order for Safari.
+- `main.js`: startup, sheet transitions, selection, theme, offline loading and framing.
+- `style.js`: sheet scales, palettes, map sources and layers.
+- `pick.js`, `say.js`: hit testing, route cards and screen-reader wording.
+- `address.js`, `view.js`, `settle.js`: share links, visible space and zoom settling.
+- `public/js/color.js` and `often.js`: shared colour and frequency helpers.
 
-Checks on the page live in `qa/checks/`: Playwright Test specs that open the
-site in headless Chromium (an iPhone 14 profile, light and dark) and measure
-what the map draws, one spec per "Done when" line of milestone 3 (`npm run
-check`, against a running `npm run dev`). `npm test` stays pure Node for the
-build's own modules. The specs are the record of what each step measured;
-the detectors that look for faults nobody has named yet (a line that breaks,
-marks that overlap, a letter missing) are the next thing to add there.
+`scripts/build-data.mjs` still builds the shared transit data, then
+`scripts/sheets.mjs` draws the sheets with `scripts/lib/sheets.mjs`.
+Shared size and frequency modules remain inputs to that data build. The Live
+relay and protocol are retained for the planned smooth-zoom features.
+
+The Classic application is archived on `classic-archive`, rather than shipped
+from `public/`. `qa/classic/js/` retains only the renderer dependencies needed
+by unit tests and frozen-build recall. `qa/drawn/` reads those fixtures or an
+old frozen build's original `public/js/` layout; it does not model the current
+sheets. Its historical browser checks require an explicit archive target.
+
+`qa/checks/` checks the deployed sheet map in light and dark: page health at
+each scale, route selection, theme changes, reload, Escape and old-link
+redirects. `qa/sheets.mjs` and `qa/a11y.mjs` retain the longer sheet and
+accessibility checks. `npm test` runs unit tests without a server. Nightly
+checks exercise sheet-map health; the branch workflow stays disabled until
+explicitly enabled.
 
 ---
 

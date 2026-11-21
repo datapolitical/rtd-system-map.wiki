@@ -1424,6 +1424,14 @@
   and the rest. The v2 milestone mixed the path to the zoomable map with
   faults in a drawing it replaces, and the smooth zoom can ship before the
   classic features come over.
+- 2026-11-21: Separate the active map versions for handoff. Preserve Classic on
+  `classic-archive` at `811135f`, remove its page, startup and CSS from the deployed
+  site, and move its remaining renderer dependencies and browser checks into
+  `qa/classic/` for historical regressions. Old Classic links redirect to the
+  current map. `main` owns the sheets, `zoom-prototype-154` owns the smooth-zoom
+  experiment, and current/shared fixes flow from main into the trial. Standard
+  browser and nightly health checks now exercise the sheets. Reason: Chris
+  asked to make the version separation concrete while both active tracks continue.
 
 ---
 
