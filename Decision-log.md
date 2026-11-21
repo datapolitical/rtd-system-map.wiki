@@ -1444,6 +1444,13 @@
   asked the agent to take on fixing and evaluation rather than defaulting to
   extensive manual review. The workflow is in `docs/verification.md`.
 
+- 2026-11-21: Make evaluation version-specific and evidence-backed. Current-sheet
+  whole-feature audits and fingerprinted captures are distinct from historical
+  Classic recall. Report detector blind spots, triage heuristic findings, and
+  keep unmeasured criteria explicit. Fixes require rider priority and comparable
+  before/after evidence; preserve score minimums and agent-owned routine QA.
+  See docs/evaluation.md and the dated scorecard.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
