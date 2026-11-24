@@ -1450,6 +1450,26 @@
   keep unmeasured criteria explicit. Fixes require rider priority and comparable
   before/after evidence; preserve score minimums and agent-owned routine QA.
   See docs/evaluation.md and the dated scorecard.
+- 2026-11-23: The whole district's frame takes in the bus streets between its
+  sides top to bottom, keeps 44 px at the sides, may rest as far out as 8.5,
+  and leaves off a town's name that would run off the screen. Reason: on the
+  v1.0 launch check Chris said "On my phone, Longmont is cut off, and I have
+  to scroll a little bit". In Safari his map is about 402 by 655 px; Longmont
+  lay north of the frame, and Boulder's and Parker's names ran off the sides.
+- 2026-11-23: Each stop letter of a table in its own colour, by row, on the
+  streets, the stops, the table and the card. Reason: Chris, on the
+  neighbourhood sheet: "Let's make the XYZ stops different colors or something
+  so that they're easy to distinguish because the letters are small. The
+  alternative is to make the XYZ letters bigger." Bigger squares don't fit:
+  on sheet 3 they stand about 22 px apart along the street.
+- 2026-11-23: A stop each way either side of a crossing is one ring at the
+  crossing. Reason: Chris, on the street sheet: "The pair of free ride stops
+  aren't helpful. Those should just be a single stop at the intersection."
+  The rule comes from RTD's stop names, so it applies wherever a route has a
+  stop each way within 50 m at one crossing (686 rings fewer on sheet 4).
+- 2026-11-23: The pair rule above is for free routes only, the ones RTD names
+  free (the FreeRide and the MetroRide). Reason: shown the same
+  rule on route 65 at Monaco & Mansfield, Chris picked "FreeRide only".
 
 ---
 
