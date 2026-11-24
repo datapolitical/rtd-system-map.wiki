@@ -1467,6 +1467,12 @@
   aren't helpful. Those should just be a single stop at the intersection."
   The rule comes from RTD's stop names, so it applies wherever a route has a
   stop each way within 50 m at one crossing (686 rings fewer on sheet 4).
+- 2026-11-23: The loading pictures are taken in the build that deploys
+  them, not from the live site afterwards. Reason: after each change the
+  live page showed "Loading…" on plain ground until a GitHub job had taken
+  new pictures and Cloudflare had built again, and for up to a day after a
+  new basemap tile build. Chris: "Why don't we just rebuild it when we push
+  the change?" The refresh Worker now also rebuilds on a new tile build.
 - 2026-11-23: The pair rule above is for free routes only, the ones RTD names
   free (the FreeRide and the MetroRide). Reason: shown the same
   rule on route 65 at Monaco & Mansfield, Chris picked "FreeRide only".

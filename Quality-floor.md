@@ -48,9 +48,10 @@
     with a "Loading…" line over it, and fades to the map once the map has
     drawn that view (or at once, if a button is pressed first). The pictures
     (`public/poster/`, one per theme for a phone and for a wider screen, about
-    60 to 150 KB each) are taken from the live site by `scripts/poster.mjs`,
-    after each change to how the sheets look and daily
-    (`.github/workflows/poster.yml`). A fingerprint of the opening drawing
+    60 to 150 KB each) are taken by `scripts/poster.mjs` at the end of every
+    build, from the site just built (`scripts/poster-build.mjs`), so they go
+    live with the drawing they show. The hourly refresh Worker rebuilds the
+    site when the basemap has a new tile build. A fingerprint of the opening drawing
     and its rendering code is captured with the pictures, along with the
     basemap tile version. The picture stays
     hidden unless its fingerprint matches the current `sheets.json`; a stale
