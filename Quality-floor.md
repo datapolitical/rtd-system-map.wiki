@@ -33,17 +33,40 @@
     timetable only when its panel opens. Live feeds are fetched only while
     Live is on (or a stop panel is open) and the tab is visible.
   - The sheets page (the front page) loads only the sheet it opens on. The
-    other three, about half its weight, follow one at a time once that view
-    is drawn, nearest first, and a zoom asks for its sheet straight away.
+    two next to it follow as soon as that view is drawn (the map's worker
+    reads them, off the main thread), and the rest one at a time, nearest
+    first, once a step either way from that view is ready (below), or 10
+    seconds after the reader first touches the page or that view has been
+    drawn for 5 seconds; a zoom asks for its sheet straight away.
     Its HTML asks at once for the modules, `meta.json`, `sheets.json`, the
     opening sheet, the tile index and the glyphs the opening view letters
     with; the glyphs are served as protobuf so Cloudflare compresses them
     (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
     CPU): drawn at 5.9 s, was 8.9 s; opening view settled at 6.5 s, was 12 s.
-  - Once a sheets view is at rest, the page loads every other sheet's tiles
-    for that view, and the tiles of each whole zoom between the sheets, into
-    MapLibre's cache (nearest zoom first, again after each move), so the
-    first step to a sheet draws at once instead of showing bare ground.
+  - Once a sheets view is at rest (from the opening on), the page loads the neighbouring sheets' tiles for that view, and the
+    tiles of each whole zoom between them, into MapLibre's cache (nearest
+    zoom first, again after each move), so the first step to a sheet draws
+    at once instead of showing bare ground. Every zoom at once was about
+    twice the work, all of it handled on the phone's main thread.
+  - No step goes to a sheet before its drawing and those tiles are in. A
+    tap on + or −, or a double tap, waits for them with a "Loading…" line
+    at the top of the screen, then steps; a pinch or a scroll stops at the
+    edge of the sheet shown (in, short of the next whole zoom; out, at the
+    sheet's own zoom), shows the same line, and steps on once they are in.
+    While a step waits, its own tiles are the only ones asked for. After 8
+    seconds (a dropped connection) the step goes ahead anyway, and on that
+    sheet no step waits again. Measured on a 9 Mbps connection (local copy,
+    412 px phone): a step 0.3 s after the opening waited 1.2 to 1.5 s and
+    drew no blank frame, where the page before drew 9 or 10 blank frames.
+    Those tiles start loading at the opening, not at the first touch, so
+    the next sheet is finished as soon as on the page before.
+  - MapLibre builds a GL program for each kind of layer and each mix of
+    paint values that are fixed for the layer or vary by feature, and
+    building them holds up the first drawing. Every line, circle and symbol
+    layer gives its colour, width and opacity per feature, with the same
+    values, so the opening needs 10 programs, not 17 (`style.js`, SAME).
+  - MapLibre's stylesheet doesn't hold up the first paint: the page uses
+    none of its controls, and the picture covers the map until it is drawn.
   - While it loads, the sheets page shows a picture of the view it opens on,
     with a "Loading…" line over it, and fades to the map once the map has
     drawn that view (or at once, if a button is pressed first). The pictures
@@ -80,7 +103,8 @@
   name every file, and would show the old version once after each deploy).
   Basemap tiles are cache-first, since their addresses name the tile build,
   up to 3000 tiles, oldest dropped first. The worker is registered only after
-  the opening view is drawn, so it never slows the first load; the files that
+  the opening view is drawn and the reader has it (the first touch, or 5
+  seconds), so it never slows the first load; the files that
   load fetched are handed to it then. Navigation preload keeps it from
   delaying later loads. The Live relay and other pages are never touched.
 - **Accessibility:** WCAG AA contrast for text, visible keyboard focus, every

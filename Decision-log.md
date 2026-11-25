@@ -1535,6 +1535,24 @@
   the tiles were ready and the opening view was drawn. Reason: a visit took
   about six seconds on Chris's phone, while the test copy opened in under a
   second there; only the live address on his phone can show the difference.
+- 2026-11-25: The opening does less on the phone's main thread (PageSpeed
+  Insights' mobile score, which counts each long task the page makes the
+  phone wait through): the farther sheets, the warmed tiles and the offline
+  copy start at the reader's first touch or 5 seconds after the opening
+  (the two neighbouring sheets still load at once, so an early step finds
+  its drawing);
+  the warmed tiles are the neighbouring sheets' only; layers share GL
+  programs (17 to 10, the drawing unchanged to the pixel); MapLibre's
+  stylesheet no longer blocks the first paint; and the stop tables' plates
+  are drawn on CPU canvases, which the sheets page had missed (#105).
+- 2026-11-25: Sheets: no step before the next sheet is ready. Chris: an
+  early step still flashed bare ground, so the map should not zoom until it
+  can, and say it is loading. A tap or double tap waits with a "Loading…"
+  line and then steps; a pinch or a scroll stops at the sheet's edge with
+  the same line and steps on once the tiles are in; 8 seconds at most. The
+  farther sheets now wait until a step either way is ready, so they never
+  hold one up. Chris: the wait made a step slower than before; the tiles a
+  step needs now load from the opening, not the first touch.
 - 2026-11-25: The 15th & 17th table is a key on the screen, not a plate or
   a small box on the map (#198, replacing the box of 2026-11-24 and the
   plate placed on open ground): it shows in a free corner whenever a
