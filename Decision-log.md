@@ -1477,6 +1477,25 @@
   free (the FreeRide and the MetroRide). Reason: shown the same
   rule on route 65 at Monaco & Mansfield, Chris picked "FreeRide only".
 
+- 2026-11-24: Stops snap to their line from up to 100 m, stops no trip calls
+  at are dropped, and the hub's name carries the letter of a line whose far
+  end is too near to name (#168). Reason: the evaluation found 22 stops off
+  their lines on the street sheet (station bays and set-back stops the drawn
+  street passes, and six Ward Rd stops for a 52 that no longer runs there)
+  and no B letter on the whole district.
+- 2026-11-24: The street graph is tidied after each merge pass, and a line
+  whose last stop is behind its end ends level with the stop (#102). A sheet
+  names a street one way, the ground map's name for a street our labels
+  name on screen is hidden, and a bus station that isn't a rail station's is
+  named beside its hall from sheet 3 (#174). Reason: the v1.0 check found a
+  spike and a hook at Eastlake / 124th, "Colfax" beside "Colfax Ave", the
+  same street named twice, and Civic Center's hall with no name. The line
+  is cut level with the stop only where it ran on 40 m or less; farther is
+  the bus's way round to turn, drawn to its tip (the 323 on Olympia Ave).
+  Stops the same way round that land ring on ring keep a ring each (the
+  120L's Gate B had become part of Gate A's ring). The picked route's own
+  street names stay on the screen while it is picked.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

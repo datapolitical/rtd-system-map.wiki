@@ -767,7 +767,11 @@ streets that no longer met):
   ended, and the street beyond it taken for a loop's stem and dropped.
 - Gaps are closed before loops are tidied (a terminal loop RTD draws open
   is one), and again after, onto a line ahead only (a ramp whose circle
-  went stops short of the road it led onto).
+  went stops short of the road it led onto). Each pass that merges a divided
+  road's two ways into one centre builds the graph again from RTD's pieces,
+  so the graph is tidied again after every pass: a terminal loop a pass
+  brings back is made a short end too (#102; the 120's loop at Eastlake /
+  124th had come back as a spike).
 - A street with only part-time routes is drawn from the graph too, as their
   dashed or dotted line (`n: 0`, `tier`), so it meets the streets it joins
   and moves with a divided road.
