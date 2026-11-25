@@ -40,9 +40,12 @@
     seconds after the reader first touches the page or that view has been
     drawn for 5 seconds; a zoom asks for its sheet straight away.
     Its HTML asks at once for the modules, `meta.json`, `sheets.json`, the
-    opening sheet, the tile index and the glyphs the opening view letters
-    with; the glyphs are served as protobuf so Cloudflare compresses them
-    (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
+    opening sheet and the tile index. The glyphs the opening view letters
+    with are fetched by a script at the top of its head and handed to the
+    map (`addProtocol`), not preloaded: on an iPhone Safari appeared to fetch
+    the preloaded glyphs again when the map asked, so they came last and the
+    opening view waited for them. The glyphs are served as protobuf so
+    Cloudflare compresses them (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
     CPU): drawn at 5.9 s, was 8.9 s; opening view settled at 6.5 s, was 12 s.
   - Once a sheets view is at rest (from the opening on), the page loads the neighbouring sheets' tiles for that view, and the
     tiles of each whole zoom between them, into MapLibre's cache (nearest

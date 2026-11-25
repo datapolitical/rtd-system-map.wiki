@@ -1567,6 +1567,14 @@
   were the FreeRide and the MetroRide on the whole-district sheet, each
   drawn whole as one 8 px dash, with nothing for it to be left over from.
   Chris said go.
+- 2026-11-25: The opening view's glyphs are fetched by the page's head and
+  handed to the map, not preloaded, and the punctuation glyph files hold
+  only what a label can use (about 10 KB sent to about 2 KB each). Reason:
+  on Chris's iPhone the opening view was ready within 70 ms of the glyphs
+  arriving in each of four runs, and they arrived last: the timing readout
+  showed seven glyph and font requests where Chrome makes four, which reads
+  as Safari fetching the preloaded files again when the map asked. The drawing is
+  unchanged to the pixel (5 zooms, both themes).
 
 ---
 

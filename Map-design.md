@@ -1106,7 +1106,9 @@ Weights 400, 600 and 800, tabular numerals. Scale: 13, 15, 17, 22, 28 px.
 The site serves the font itself (from the `@fontsource-variable/overpass`
 package), with no request to Google. Map labels use Overpass too: the build
 generates MapLibre glyph files from the same font (`scripts/glyphs.mjs`), so
-the map and the interface share one typeface.
+the map and the interface share one typeface. Of general punctuation they
+hold only what a label can use (spaces, dashes, quotes, the bullet, the
+ellipsis and a few more); the canvas would draw the rest from another font.
 
 **Route bullets:** rail lines are a circle with the letter; bus routes are a
 pill, a rounded rectangle filled in the tier's color for routes every 30
