@@ -1504,6 +1504,13 @@
   three times a year, so building those by hand costs little, and each
   Cloudflare build no longer takes about 12 minutes. This replaces the
   2026-11-01 entry's automatic rebuild and the refresh Worker.
+- 2026-11-24: The site has a favicon, a Home Screen icon and a manifest
+  (#177), and the build retakes the link preview. The icon is a square of the
+  real map at Union Station, exactly as drawn. Reason: Chris turned down an
+  icon drawn for the purpose ("There is no station that looks like your fake
+  example!") and then the same map with its streets and names hidden ("You
+  hide too much and it's a meaningless image"), and picked the middle of three
+  real squares.
 
 ---
 

@@ -18,6 +18,13 @@ the browser, and because Android and older iPhones still need one.
   gray. Both themes, following ["Dark mode"](Map-design#dark-mode).
 - An `apple-touch-icon` beside the manifest's icons, because it is how iOS
   picks an icon rather than photographing the page.
+- The icon is the map itself: a square of the map as drawn, nothing hidden
+  but the page's buttons, centred on the hub (sheets.json `hub`, Union
+  Station) on sheet 2 in the dark theme, with Union Station, its line letters,
+  Auraria and downtown's streets. `scripts/icons.mjs` crops it in the build,
+  after the loading pictures, so a redrawn map redraws its icon. The maskable
+  icon is a wider square shrunk to fit, so a launcher's circle keeps the
+  station. The favicon is the same square at 32 pixels.
 - `theme-color` per theme, and a translucent status bar, so the map runs under
   it.
 
