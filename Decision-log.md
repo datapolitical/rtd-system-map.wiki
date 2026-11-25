@@ -1535,6 +1535,14 @@
   the tiles were ready and the opening view was drawn. Reason: a visit took
   about six seconds on Chris's phone, while the test copy opened in under a
   second there; only the live address on his phone can show the difference.
+- 2026-11-25: The 15th & 17th table is a key on the screen, not a plate or
+  a small box on the map (#198, replacing the box of 2026-11-24 and the
+  plate placed on open ground): it shows in a free corner whenever a
+  lettered stop is in view, and fades out and in, moving corner if need be,
+  as the map moves. Reason: the weekly round found the table hard to read
+  at Union Station, and Chris: "it should always be on screen when it is
+  supposed to be on screen, and so we can move it to different locations on
+  the page that we have and fade it in and out once you scroll around".
 
 ---
 
