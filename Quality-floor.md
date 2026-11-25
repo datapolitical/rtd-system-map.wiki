@@ -5,7 +5,8 @@
   same world positions before and after pans on all four sheets.
 - **A picked route looks right:** `qa/pickcheck.mjs` picks every bus and
   rail route on every sheet and counts gaps in the picked line, stubs under
-  a stub's length, self-overlap, turns sharper than a set angle over a
+  a stub's length beside the rest of the line (a route drawn whole as one
+  short part is listed as small, not counted), self-overlap, turns sharper than a set angle over a
   short run, station names over the picked line, and a pick link that does
   not frame the whole route. Each fault count is 0, or each remaining case
   is explained in #117. The browser report also records cropped names as

@@ -1561,6 +1561,12 @@
   at Union Station, and Chris: "it should always be on screen when it is
   supposed to be on screen, and so we can move it to different locations on
   the page that we have and fade it in and out once you scroll around".
+- 2026-11-25: The pick check counts a stub only beside the rest of a
+  route's line. A route drawn whole as one part shorter than a stub is
+  listed as small, for information. Reason: the only two stubs it found
+  were the FreeRide and the MetroRide on the whole-district sheet, each
+  drawn whole as one 8 px dash, with nothing for it to be left over from.
+  Chris said go.
 
 ---
 
