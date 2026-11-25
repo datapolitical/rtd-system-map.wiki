@@ -1517,6 +1517,12 @@
   clear of them is near enough. Reason: Chris asked for "a downtown table or
   some kind of box that represents downtown" on the city sheet, where the
   table didn't fit, and picked the small box from three mocks.
+- 2026-11-24: A turnaround whose own path runs against rail is drawn as a
+  sweep clear of it, even where the sweep strays further from the street
+  than the rule for smoothing allows (#97). Reason: Chris, of Union Station:
+  the light rail "overlaps the bus routes in a way that a hand drawn map
+  wouldn't". The 15 and FreeRide loop's own path ran against the E Line and
+  its stop ring sat on it; the street was right, the rail drawn wider.
 
 ---
 
