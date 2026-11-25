@@ -1511,6 +1511,12 @@
   example!") and then the same map with its streets and names hidden ("You
   hide too much and it's a meaningless image"), and picked the middle of three
   real squares.
+- 2026-11-24: On sheet 2 a small box stands for the 15th & 17th table: its
+  title, its letters and "Tap", tied to downtown by a hairline; a tap opens
+  the full table (#170). It may lie over quiet bus streets, since no place
+  clear of them is near enough. Reason: Chris asked for "a downtown table or
+  some kind of box that represents downtown" on the city sheet, where the
+  table didn't fit, and picked the small box from three mocks.
 
 ---
 
