@@ -50,8 +50,8 @@
     (`public/poster/`, one per theme for a phone and for a wider screen, about
     60 to 150 KB each) are taken by `scripts/poster.mjs` at the end of every
     build, from the site just built (`scripts/poster-build.mjs`), so they go
-    live with the drawing they show. The hourly refresh Worker rebuilds the
-    site when the basemap has a new tile build. A fingerprint of the opening drawing
+    live with the drawing they show. The hourly check alerts when the basemap
+    has a new tile build; `npm run build:sheets` then takes new pictures. A fingerprint of the opening drawing
     and its rendering code is captured with the pictures, along with the
     basemap tile version. The picture stays
     hidden unless its fingerprint matches the current `sheets.json`; a stale

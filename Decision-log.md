@@ -1495,6 +1495,15 @@
   Stops the same way round that land ring on ring keep a ring each (the
   120L's Gate B had become part of Gate A's ring). The picked route's own
   street names stay on the screen while it is picked.
+- 2026-11-24: The map is built on our machine and committed; Cloudflare only
+  publishes (Rule 2). The hourly check sends a phone alert instead of
+  rebuilding, and `npm run build` on Cloudflare checks that the committed
+  data was made by the code going live. Reason: Chris: "I don't actually want
+  it to check RTD data and rebuild, because there's probably things we're
+  gonna need to tweak when there's new map data." RTD's schedules change
+  three times a year, so building those by hand costs little, and each
+  Cloudflare build no longer takes about 12 minutes. This replaces the
+  2026-11-01 entry's automatic rebuild and the refresh Worker.
 
 ---
 

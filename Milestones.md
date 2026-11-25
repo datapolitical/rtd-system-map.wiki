@@ -191,7 +191,8 @@
    builds `main` with `npm run build` on Node 22, output `public`; a deploy
    hook named `daily-refresh` exists; the refresh Worker is written in
    `refresh/` (`check.mjs` with tests, `worker.mjs`, `wrangler.toml`, hourly
-   at :23, no page of its own). Live since 2026-11-06: the first production
+   at :23, no page of its own; retired 2026-11-24 for the hourly alert,
+   Rule 2). Live since 2026-11-06: the first production
    build succeeded and the site answers at rtd-system-map.pages.dev; the
    Worker is deployed with its `DEPLOY_HOOK` secret and cron. Not yet done:
    the deployment-failure email (Cloudflare dashboard, Notifications),

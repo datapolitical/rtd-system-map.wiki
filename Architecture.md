@@ -1,7 +1,8 @@
 ```
-refresh Worker (hourly cron) ── RTD changed? ──> Pages deploy hook
-                                                      │
-build (npm run build)              Cloudflare Pages site
+hourly check (refresh/watch.mjs) ── RTD changed? ──> phone alert
+
+build (npm run build:data,         Cloudflare Pages site
+ on our machine, committed)        (npm run build only checks and publishes)
 ───────────────────────            ─────────────────────────────
 RTD Experience item                /              static map app, service worker
  └─> web map ─> ArcGIS layers ─┐   /data/*        GeoJSON, frequency, lookups
@@ -15,7 +16,7 @@ RTD GTFS ──────────────────────┼�
                                     anyone is connected, pushes each change
 ```
 
-- Static site with no backend beyond the Live relay and the refresh Worker.
+- Static site with no backend beyond the Live relay.
   Live tiers are computed in the page from the schedule summary and the
   clock, so the server never does per-visitor work. The relay is one Durable
   Object that polls RTD while anyone has Live on and pushes to every page
@@ -30,10 +31,14 @@ RTD GTFS ──────────────────────┼�
   file and a worker, about 360 KB with brotli). Older versions are smaller
   but carry an unpatched attribution XSS (fixed in 6.4.1) and get no fixes.
   The page preloads the main module and starts the worker early.
-- `npm run build` discovers, fetches, checks, and writes the data; `npm run
+- `npm run build:data` discovers, fetches, checks, and writes the data and
+  takes the loading pictures; `npm run build:sheets` redraws the sheets and
+  pictures from the data on disk; `npm run build` (what Cloudflare runs)
+  only checks the committed site and publishes it; `npm run
   dev` runs the site locally with `wrangler pages dev`, and `npm run
   dev:live` the relay beside it, which the site finds on its own.
-- Updates are automatic (see ["Zero maintenance"](Zero-maintenance)).
+- Updates are built by hand when the hourly check alerts (see ["Zero
+  maintenance"](Zero-maintenance), Rule 2).
 
 The deployed page uses plain ES modules under `public/js/sheets/`:
 
