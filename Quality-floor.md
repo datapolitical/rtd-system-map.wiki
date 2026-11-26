@@ -33,14 +33,20 @@
   - The schedule summary loads after the map first draws, and a route's
     timetable only when its panel opens. Live feeds are fetched only while
     Live is on (or a stop panel is open) and the tab is visible.
-  - The sheets page (the front page) loads only the sheet it opens on. The
-    two next to it follow as soon as that view is drawn (the map's worker
-    reads them, off the main thread), and the rest one at a time, nearest
-    first, once a step either way from that view is ready (below), or 10
-    seconds after the reader first touches the page or that view has been
-    drawn for 5 seconds; a zoom asks for its sheet straight away.
-    Its HTML asks at once for the modules, `meta.json`, `sheets.json`, the
-    opening sheet and the tile index. The glyphs the opening view letters
+  - The sheets are cut into vector tiles when the site is published
+    (`scripts/tiles.mjs`, `public/tiles/sheet-N/`), by the same library and
+    options MapLibre used to cut their GeoJSON on the phone, so the drawing
+    is the same to the pixel and the phone only reads tiles: no sheet's
+    whole file is downloaded, parsed and indexed (sheet 4's was 4.85 MB).
+    Each sheet has tiles only at the zoom it is drawn from. A list in a
+    feature (a label's offset) can't go in a tile, so it goes in as its
+    text and the style looks it up in `sheets.json` (`lists`). An address
+    naming a route checks it against the routes `sheets.json` lists.
+    Every tile, the sheets' and the ground's, comes from the site itself and
+    is fetched by the page (`addProtocol`), so the service worker sees it.
+    Its HTML asks at once for the modules, `meta.json` and `sheets.json`,
+    and a script in its head fetches the opening view's tiles, which the
+    poster names (`data-early`), before the map is made. The glyphs the opening view letters
     with are fetched by a script at the top of its head and handed to the
     map (`addProtocol`), not preloaded: on an iPhone Safari appeared to fetch
     the preloaded glyphs again when the map asked, so they came last and the
@@ -71,21 +77,19 @@
     values, so the opening needs 10 programs, not 17 (`style.js`, SAME).
   - MapLibre's stylesheet doesn't hold up the first paint: the page uses
     none of its controls, and the picture covers the map until it is drawn.
-  - Each sheet's route lines (a route's whole path, drawn only for a picked bus route) are a
-    file of their own, `sheet-N-routes.geojson`, asked for at the first pick, or at the opening when
-    the address picks a bus route (#193). They were about 40% of every sheet's bytes: the opening
-    sheet went from about 92 to 51 KB sent, sheet 4 from about 1.09 MB to 0.68 MB. The offline copy
-    still keeps them, so a pick works with no signal.
+  - Each sheet's route lines (a route's whole path, drawn only for a picked bus route) are tiles
+    of their own, `routes-N`, whose layers show from the first pick, or at the opening when the
+    address picks a bus route (#193). They were about 40% of every sheet's bytes.
   - While it loads, the sheets page shows a picture of the view it opens on,
     with a "Loading…" line over it, and fades to the map once the map has
     drawn that view (or at once, if a button is pressed first). The pictures
     (`public/poster/`, one per theme for a phone and for a wider screen, about
     60 to 150 KB each) are taken by `scripts/poster.mjs` at the end of every
     build, from the site just built (`scripts/poster-build.mjs`), so they go
-    live with the drawing they show. The hourly check alerts when the basemap
-    has a new tile build; `npm run build:sheets` then takes new pictures. A fingerprint of the opening drawing
+    live with the drawing they show. A fingerprint of the opening drawing
     and its rendering code is captured with the pictures, along with the
-    basemap tile version. The picture stays
+    planet build the basemap is from (`data-ground`); the publish check fails
+    if that is not the committed basemap's. The picture stays
     hidden unless its fingerprint matches the current `sheets.json`; a stale
     picture cannot jump to a different drawing. The page centres the picture as the map is centred, and shifts it as the
     map's bounds shift the view on a very wide screen. A link to another view,
@@ -99,22 +103,28 @@
 - **Offline:** after the first visit, a service worker keeps the page, the
   map data, and the schedule, so the full map, other times, and scheduled
   departures work with no signal (underground at Union Station, say). Live
-  says it's offline. Basemap tiles already seen are kept up to a size cap.
+  says it's offline. Tiles already seen are kept up to a size cap.
   This is dependable only once the site is on the Home Screen, where
   Safari's seven-day deletion of a site's storage does not apply (see
   ["Installed on a phone"](Installed-on-a-phone)).
   The sheets page has this from v1.0 (`public/sw.js`, #14): its page,
-  scripts, styles, font, glyphs, route directory and the four sheets' data go
+  scripts, styles, font, glyphs, route directory and tiles go
   to the network first. A failure or 2.5-second stall uses a saved copy;
   a slow successful response still refreshes it for the next visit. A new deploy
   reaches everyone online on their next load and nobody is held on an old
   version (a cache-first copy with versioned names would need a build step to
   name every file, and would show the old version once after each deploy).
-  Basemap tiles are cache-first, since their addresses name the tile build,
-  up to 3000 tiles, oldest dropped first. The worker is registered only after
+  Tiles (each sheet's, its route lines' and the ground's) are kept up to
+  3000, oldest dropped first: offline, the map draws the places already
+  looked at, and at rest the page loads the neighbouring sheets' tiles for
+  that view, so each place looked at is kept at every sheet near it. Until
+  2026-11-25 every sheet's whole drawing was kept, so the drawing worked
+  anywhere offline over bare ground; now the drawing and the ground go
+  together. The worker is registered only after
   the opening view is drawn and the reader has it (the first touch, or 5
   seconds), so it never slows the first load; the files that
-  load fetched are handed to it then. Navigation preload keeps it from
+  load fetched are handed to it then, and those each later rest fetches
+  until it takes over. Navigation preload keeps it from
   delaying later loads. The Live relay and other pages are never touched.
 - **Accessibility:** WCAG AA contrast for text, visible keyboard focus, every
   action reachable by keyboard, motion reduced when the user prefers it, and

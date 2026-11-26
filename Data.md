@@ -2,7 +2,12 @@ All data is public. The network, its schedules and its live trains come from
 RTD. Two things come from OpenStreetMap:
 
 - **The basemap** (streets, water, parks, place names), as OpenFreeMap's
-  vector tiles, read by the page ("Basemap").
+  vector tiles, served by the site itself ("Basemap"). `npm run build:basemap`
+  reads the district's tiles out of OpenFreeMap's weekly planet file (one
+  PMTiles file anyone may download, read by range requests rather than tile by
+  tile from its tile server), keeps only what the style draws at each zoom,
+  and writes them gzipped to `basemap/` (about 34 MB, committed). It runs by
+  hand, like the RTD data; every build unpacks it into `public/tiles/ground/`.
 - **The shapes of stations**, read by the build from OpenStreetMap's map API
   (`api.openstreetmap.org/api/0.6/map`, a box around each station): rail
   platforms, the canopies over them and station buildings

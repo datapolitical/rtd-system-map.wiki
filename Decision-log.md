@@ -1575,6 +1575,16 @@
   showed seven glyph and font requests where Chrome makes four, which reads
   as Safari fetching the preloaded files again when the map asked. The drawing is
   unchanged to the pixel (5 zooms, both themes).
+- 2026-11-25: The sheets are cut into vector tiles when the site is
+  published, not sent whole for the phone to cut, and the basemap's tiles
+  are the site's own (`basemap/`, from OpenFreeMap's planet file, trimmed to
+  what the style draws), not fetched from OpenFreeMap's tile server.
+  Offline, the page keeps the tiles of places looked at instead of every
+  sheet's whole drawing. Reason: on Chris's iPhone the opening waited on
+  the phone parsing and cutting the opening sheet and on a second
+  connection for the ground, and every sheet's whole file was downloaded
+  in the background (sheet 4's 4.85 MB). Chris: "Don't we also want to
+  serve the base map ourselves?" and "Yes, let's do that."
 
 ---
 
