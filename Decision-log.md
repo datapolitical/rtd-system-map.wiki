@@ -1595,6 +1595,18 @@
   The drawing is unchanged to the pixel at 18 views in both themes, and a
   step through every sheet gives the same layers in the same order.
   Chris said go.
+- 2026-11-25: Sheets: a tap during a step's wait adds a step (#210). Each
+  tap on + or − counts from the sheet the map is going to, not the one
+  shown, clamped at the first and last sheets; − during a wait for + ends
+  it. The map goes one sheet at a time, each step waiting for its sheet.
+  The + and − keys go the same way instead of through MapLibre's own
+  keyboard zoom. Reason: three taps on + during a wait gave one step, since
+  each asked for the same next sheet. The checks wait while a step is held.
+- 2026-11-25: Sheets: + and − step when the finger lifts (#210), and the
+  click a browser makes of that tap is not counted again; a click with no
+  touch before it (a mouse, a key, a screen reader) steps as before.
+  Reason: on Chris's iPhone quick taps were lost; Safari makes no click of
+  a tap within about 300 ms of the last one.
 - 2026-11-26: The page head builds the map's drawing programs in a worker
   (OffscreenCanvas, KHR_parallel_shader_compile) while the map downloads,
   from the programs recorded from the map when the pictures are taken
