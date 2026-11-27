@@ -2,7 +2,7 @@
 hourly check (refresh/watch.mjs) ── RTD changed? ──> phone alert
 
 build (npm run build:data,         Cloudflare Pages site
- on our machine, committed)        (npm run build only checks and publishes)
+ on our machine, uploaded)         (npm run deploy checks and uploads it)
 ───────────────────────            ─────────────────────────────
 RTD Experience item                /              static map app, service worker
  └─> web map ─> ArcGIS layers ─┐   /data/*        GeoJSON, frequency, lookups
@@ -33,8 +33,9 @@ RTD GTFS ──────────────────────┼�
   The page preloads the main module and starts the worker early.
 - `npm run build:data` discovers, fetches, checks, and writes the data and
   takes the loading pictures; `npm run build:sheets` redraws the sheets and
-  pictures from the data on disk; `npm run build` (what Cloudflare runs)
-  only checks the committed site and publishes it; `npm run
+  pictures from the data on disk; `npm run build`
+  checks the built site; `npm run deploy` checks it and uploads it to
+  Cloudflare Pages; `npm run
   dev` runs the site locally with `wrangler pages dev`, and `npm run
   dev:live` the relay beside it, which the site finds on its own.
 - Updates are built by hand when the hourly check alerts (see ["Zero

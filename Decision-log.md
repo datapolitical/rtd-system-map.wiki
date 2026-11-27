@@ -1628,6 +1628,11 @@
   much sooner on slow links but drew the map 0.3 s later on typical 4G; it
   waits until real load times (Cloudflare Web Analytics) say how many
   visits are on slow connections. Chris agreed: land the font change alone.
+- 2026-11-27: The built map (`public/data/`, `public/poster/`) is no longer
+  committed; `npm run deploy` uploads `public/` to Cloudflare Pages from mini
+  after the publish check, and a merge publishes nothing. Reason: the built
+  files were most of what each pull request changed, and Cloudflare's build
+  only re-checked what mini had already built.
 
 ---
 

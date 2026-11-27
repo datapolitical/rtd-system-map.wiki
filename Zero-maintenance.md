@@ -74,9 +74,9 @@ every hour   timer on our machine (refresh/watch.mjs)
    changed?  ──yes──> one phone alert; nothing is rebuilt
 
 when we choose   npm run build:data on our machine (download, checks, sheets,
-                 loading pictures) ─> look at it ─> commit public/data
-                   └─> push ─> Cloudflare Pages: npm run build checks the
-                                committed site is whole and current, publishes
+                 loading pictures) ─> look at it ─> npm run deploy
+                   └─> publish check, then wrangler uploads public/ to
+                       Cloudflare Pages (from main: the live site)
 ```
 
 - RTD changes its schedules three times a year (January, May, and late
@@ -84,15 +84,17 @@ when we choose   npm run build:data on our machine (download, checks, sheets,
   in between. Each new map is built here, its pictures checked, and anything
   the new data draws badly fixed before it is committed. The alert says what
   changed and is sent once per change.
-- The data is committed (`public/data/`, with the loading pictures in
-  `public/poster/` and `public/index.html`). Cloudflare's build
-  (`npm run build`, `scripts/publish-check.mjs`) downloads nothing. It fails,
-  and the live site stays as it is, when a file is missing or the committed
+- The data is built here and uploaded, not committed (`public/data/`, with the
+  loading pictures in `public/poster/`; `public/index.html` is committed).
+  `npm run deploy` runs the publish check (`npm run build`,
+  `scripts/publish-check.mjs`), which downloads nothing, and uploads
+  `public/` to Cloudflare Pages with wrangler; a merge publishes nothing. It
+  fails, and the live site stays as it is, when a file is missing or the built
   data was not made by the code going live: each build records a hash of the
   modules that made it (`scripts/lib/fingerprint.mjs`), the data build's in
   `meta.json` and the sheets' in `sheets.json`, and the loading pictures must
   show the current drawing. A change to the sheets or the page's drawing code
-  needs only `npm run build:sheets` (redraw from the committed data, new
+  needs only `npm run build:sheets` (redraw from the data on disk, new
   pictures), so a drawing fix doesn't bring in RTD's newer data with it.
 
 - ArcGIS reports change dates directly: the Experience and web map items have
