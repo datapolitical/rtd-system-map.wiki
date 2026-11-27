@@ -202,6 +202,21 @@ say "here" for the stretch under the finger. A stretch with no weekday
 service reads "No weekday service here; runs Saturday and Sunday". The panel
 ends with a link to RTD's timetable.
 
+On today's sheets (#162, #22) the panel is folded under the picked route's
+card: the card keeps its two lines (the chip and name, then the ends and the
+midday figure), and a row under them, "Times through the week", opens the
+panel in place. Open or shut, it stays that way for the next route. Each row
+says its own hours ("Weekdays, 6 to 9am", "Saturday, 9am to 3pm"), which
+come from the build, never from the page. The rows are for the whole route:
+the stretch note and "here" are not on the sheets, since which stretch is
+under the finger is the drawing's to say. Data built before a row existed
+leaves that row out.
+
+The panel's words are their own code (`public/js/panel/route.js`): it takes
+a route's directory entry and returns the rows, with no page and nothing of
+the sheets in it (`test/panel-route.test.mjs` fails if it names them). The
+sheets' page only puts it on its card.
+
 Where a bus goes is read from its signs (GTFS `trip_headsign`), most common
 first, without the route's number, "free" and any "via ...", and with RTD's
 short forms spelled out (Stn, Ctr, PnR). An end at a rail station takes the

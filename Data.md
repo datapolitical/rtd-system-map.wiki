@@ -154,7 +154,17 @@ Every frequency shown to riders says when it applies. Some examples:
 
 The route panel also shows weekday peak, evening, Saturday, and Sunday
 frequency, plus first and last trips, so one number is never read as all-day
-service.
+service. The peak rows are RTD's own periods, 6 to 9am and 3 to 6pm, and the
+evening row is 7 to 10pm (`WINDOWS` in `scripts/lib/gtfs.mjs`; #22). Each is
+measured as midday is (the typical gap, the bunching rule, the less frequent
+direction), at the stop with the most departures in that window, since a
+route's rush-hour trips may not pass its busiest midday stop. Rush-hour
+service often runs one way only, in to the city in the morning and out in
+the afternoon. Where only one direction comes twice or more in a window, the
+row gives that direction's frequency and says "one direction"; a window with
+one trip says "1 trip", and with none "No trips". These figures are in
+`directory.json` only (`wk_am`, `wk_pm`, `wk_eve`, `wk_one`, and the hours
+themselves in `windows`), so the drawings do not change.
 
 **Bus routes are measured by stretch, not once per route.** A bus route can
 come every 15 minutes in one place and a few times a day in another: the

@@ -1677,6 +1677,14 @@
   ("What people can do", items 2 to 5); most of these sit on top of the
   drawing rather than in it; and the plan of 2026-11-18 no longer
   described the work the trial found. Chris: yes to both.
+- 2026-11-27: The route panel on today's sheets (#162) with weekday
+  rush-hour and evening rows (#22). The panel is folded under the picked
+  route's two-line card, so the card still covers as little of the map as
+  it did; "Times through the week" opens it. #22 was not blocked on #11:
+  the rows need two more measures per route, in windows DESIGN.md already
+  set, and #11 is the Key's time chooser. One-way rush service says "one
+  direction": the less-frequent-direction rule alone gave an express no
+  rush-hour figure at all.
 
 ---
 
