@@ -208,22 +208,29 @@ and Chris has given concise release approval. Routine QA belongs to the agent;
 release approval does not ask the user to repeat that test matrix. The page address
 is its share link; a custom domain is not a launch requirement. V1 to
 V3 above are the names of the design stages that led there, not releases.
-What comes after launch is in four milestones, in this order (decided
-2026-11-13; v2 and v2.x redrawn 2026-11-18):
+What comes after launch is in these milestones, in this order (decided
+2026-11-13; v2 and v2.x redrawn 2026-11-18; v1.3 added and v2 replanned
+2026-11-27):
 
 1. **v1.1: Sheets polish.** Faults on the sheets and in the bus data they
-   draw from.
-2. **v2: One zoomable map.** The sheets' drawing at every zoom, one map
-   that zooms smoothly. The milestone holds only the steps to it, in
+   draw from. Released 2026-11-25.
+2. **v1.2: Fixes from the weekly round.** Fixes Chris picks in the weekly
+   map round, on today's sheets.
+3. **v1.3: Live, panels and search.** On today's sheets, built so the
+   zoomable map reuses them: the route panel and route tracing, Live, stop
+   and station panels with next departures and alerts, and search.
+4. **v2: One zoomable map.** The sheets' drawing at every zoom from the
+   whole district to 16, one map that zooms smoothly, with the build
+   deciding every label. The milestone holds only the steps to it, in
    order; the plan is #129. Classic is preserved on
    `classic-archive`; its historical issues carry the `classic` label. Work on
    the isolated smooth-zoom branch proceeds under regression and current-sheet
    parity checks; blanket manual launch review is not an engineering gate.
-3. **v2.x: Classic features, other times and Live.** On the zoomable map:
-   the classic map's features carried over (edge letters, relief, route
-   panel, route tracing, Live), then Saturday, Sunday and evening in the
-   Key, Live tiers, alerts, departures and vehicles.
-4. **Later.** Ideas with no date.
+5. **v2.x: Other times, Live tiers, edge letters and relief.** On the
+   zoomable map: edge letters and relief, then Saturday, Sunday and evening
+   in the Key, and Live tiers, built on how other times fit the drawings
+   (#233).
+6. **Later.** Ideas with no date.
 
 A fifth milestone, **Parked: recheck on the zoomable map**, is not a
 release and not planned work. It holds faults and leftovers written against

@@ -559,9 +559,14 @@ How it is built:
 - **Lines change place gently.** Where a line joins or leaves a pack, the
   others slide to their new places over about 26 pixels each side, so the
   lines beside one that ends do not jog at its last station.
-- **Made for continuous zoom later.** Each sheet's layers show for a band of
-  zooms around its own, so drawing between two sheets is a later step that
-  changes the page, not the build.
+- **Continuous zoom changes the build as well as the page.** Each sheet's
+  layers show for a band of zooms around its own. The zoom trial (#154)
+  showed that drawing between sheets is not a page step alone. The build
+  sets rail lines side by side at one zoom's pixel scale, so the zoomable
+  map draws rail once for every two zooms and the page sets the space
+  between lines. Each drawing places its lettering fresh, so the build plans
+  lettering across zooms. The plan is #129. (Corrected 2026-11-27; until
+  then this said the change was the page's alone.)
 
 ---
 

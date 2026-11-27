@@ -1643,6 +1643,28 @@
   after the publish check, and a merge publishes nothing. Reason: the built
   files were most of what each pull request changed, and Cloudflare's build
   only re-checked what mini had already built.
+- 2026-11-27: Live, the route panel and route tracing, stop and station
+  panels with next departures and alerts, and search come to today's sheets
+  first, in a new milestone, v1.3 (#162, #13, #22, #238), built so the
+  zoomable map reuses them. Other times and Live tiers stay in v2.x until
+  #233 settles how they fit the zoomable map's drawings, since each drawing
+  holds one time's frequency classes and route lists. The v2 plan (#129) is
+  rewritten from the zoom trial, the consistency proposal and Chris's
+  answers of 2026-11-26. In order: the other-times decision (#233); the
+  groundwork, one lettering plan the build writes and the page draws
+  (#234); base-map names placed by our build (#235); streets that only
+  split and sizes as zoom rules (#155, with #81 moved out of Parked); what
+  carries between zooms (#156); then hand fixes that hold across zooms
+  (#64), landmark tints (#243), our own ground (#241) and area and river
+  lettering (#242), which Chris put next after the lettering; then
+  drawings at every whole zoom (#157), zooms 8.75 to 12 (#236), tiles
+  (#237), the page, checks, review and close. The zoom-14 sheet's express
+  braid is fixed on today's map first (#240; Chris, 2026-11-27). Reason:
+  since Classic left the site on 2026-11-21 the live map has no Live,
+  search or other times, and a tap gives a short card with no departures
+  ("What people can do", items 2 to 5); most of these sit on top of the
+  drawing rather than in it; and the plan of 2026-11-18 no longer
+  described the work the trial found. Chris: yes to both.
 
 ---
 
