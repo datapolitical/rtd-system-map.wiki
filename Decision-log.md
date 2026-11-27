@@ -1620,6 +1620,14 @@
   internals renamed and no check, the step waited the whole 8 s cap before
   going; test/maplibre-internals.test.mjs now fails when an update renames
   them. Chris: "Do the second one" (measure it before deciding).
+- 2026-11-27: The Overpass font is swap-display, not block. Reason: on
+  Chris's iPhone at about 0.65 Mbit/s (the page's ?timing readout), the font
+  came in at 8.3 s with everything else, and the block-display "Loading…"
+  line kept the screen empty until 8.4 s. Holding the map's downloads until
+  the loading picture is in (#222, branch first-paint) showed the picture
+  much sooner on slow links but drew the map 0.3 s later on typical 4G; it
+  waits until real load times (Cloudflare Web Analytics) say how many
+  visits are on slow connections. Chris agreed: land the font change alone.
 
 ---
 
