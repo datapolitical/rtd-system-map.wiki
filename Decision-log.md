@@ -1,3 +1,15 @@
+- 2026-11-28: A station's capsule crosses its lines instead of reaching
+  their centres: each end runs half a line's pitch past the outermost line
+  that stops there, which clears that line's rail by half a gap and leaves
+  the next slot's line untouched, so at a three-line station the capsule
+  reads as serving all three, not the middle one alone (Dry Creek's read
+  as E only, #206). Where a line passes within that reach without
+  stopping, the end is drawn half a gap short of its rail instead, and
+  never so short it fails to cross its own lines; one line, or two meeting
+  back to back, keep their round mark. Marks still need room, so a few
+  stations a few pixels apart swap which one is marked on the two widest
+  sheets.
+
 - 2026-11-27: Landmark grounds are tinted and ordinary building outlines are
   dropped (#243). What counts as a landmark ground is a rule over OSM's tags,
   not a list of places: OpenMapTiles `landuse` `hospital`/`university`/
