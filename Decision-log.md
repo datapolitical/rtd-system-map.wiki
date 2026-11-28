@@ -1742,6 +1742,18 @@
   same with no throttling (2.85 s, was 2.90 s); the lines on screen from
   first paint (0.4 s on slow 4G), where the picture showed at 3.1 s on
   slow 4G and 6.5 s at 0.65 Mbit/s.
+- 2026-11-27: The build writes one lettering plan (#234, the groundwork in
+  #129) for station names, station letters, line letters and route lists.
+  The plan holds each label's wording, ink box, angle, size, the drawings it
+  shows on, and its parent when a label takes over from another. One `Room`
+  record holds the room each label takes, and two checks read the plan: no
+  two labels overlap on a drawing, and zooming in only adds (a label stays
+  within 2 px and is no shorter, unless the plan records why). Placing from
+  the plan and the page drawing it need the zoom branch's model (#156,
+  #158), so the sheets' own placement is unchanged: the build output's
+  drawings are byte-identical, and the plan reports the 110 overlapping
+  pairs and 3,074 unrecorded changes those placements leave. The plan is
+  2,594 KB raw and 252 KB gzipped for 7,829 labels on 9,797 placements.
 - 2026-11-27: Live predictions on stop and station cards (#13; Chris, about
   20:10 MST, with the relay change). An open card asks, since the sheets
   have no Live button. The relay sends a page only its own stops, and asks

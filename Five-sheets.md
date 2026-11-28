@@ -567,6 +567,18 @@ How it is built:
   between lines. Each drawing places its lettering fresh, so the build plans
   lettering across zooms. The plan is #129. (Corrected 2026-11-27; until
   then this said the change was the page's alone.)
+- **One lettering plan.** `npm run build:sheets` writes
+  `public/data/lettering-plan.json` beside the sheets (#234): every station
+  name, station letter, line letter and route list once, with what it says,
+  where its ink sits, its angle and size, the drawings it shows on, and the
+  label it took over from if any. Each label's ink box, measured from the
+  same glyph files the page loads, is the room it takes. `npm run
+  check:plan` reads the plan: no two labels' ink may overlap on a drawing,
+  and a label on one drawing must be on the next within 2 px and no shorter
+  unless the plan records why, as the consistency proposal sets out. The
+  sheets' own placement still leaves 110 overlapping pairs and 3,074
+  zoom changes for the plan's placement to resolve; the plan is the record
+  those later steps work from. Nothing on the page reads it yet.
 - **Sizes run between the sheets; switches are zooms (#155).** Every size
   that has a value per sheet runs straight from one sheet's value to the
   next, so a drawing at one of today's five zooms is exactly today's drawing,
