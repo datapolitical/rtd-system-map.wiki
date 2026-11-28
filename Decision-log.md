@@ -1742,6 +1742,16 @@
   same with no throttling (2.85 s, was 2.90 s); the lines on screen from
   first paint (0.4 s on slow 4G), where the picture showed at 3.1 s on
   slow 4G and 6.5 s at 0.65 Mbit/s.
+- 2026-11-27: Live predictions on stop and station cards (#13; Chris, about
+  20:10 MST, with the relay change). An open card asks, since the sheets
+  have no Live button. The relay sends a page only its own stops, and asks
+  RTD for trip updates only while a card is open. Predictions are matched
+  to the timetable by trip, so the build keeps each departure's trip id in
+  files only live pages read; matching by route and nearest time was
+  rejected because a wrong match shows a rider a wrong bus. Nothing stale
+  is shown as live, and the card always says which kind of time it shows.
+  The relay deploys before the page, and the page works with the old relay
+  (scheduled times).
 
 ---
 

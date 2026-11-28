@@ -108,7 +108,8 @@ next one?" and "is anything wrong?" in either view, Live or not:
   - "Near me" does the same for your location.
 
 Built on today's sheets (2026-11-27, #13): a stop's and a station's card
-show the next scheduled departures. Live predictions, alerts in panels and
+show the next departures, live where RTD has a prediction and scheduled
+otherwise (see "Departures", "Live times on a card"). Alerts in panels and
 the vehicle panel are not built; the vehicle panel and alert marks on the
 map wait for Live on the zoomable map (#251).
 
