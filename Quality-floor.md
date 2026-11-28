@@ -2,7 +2,7 @@
   build while it is panned. Screen edges and controls crop the drawing;
   they do not trigger alternate positions or abbreviations. Place names
   have a fixed centre anchor. `qa/labels.mjs` compares label pixels at the
-  same world positions before and after pans on all four sheets.
+  same world positions before and after pans on every sheet.
 - **A picked route looks right:** `qa/pickcheck.mjs` picks every bus and
   rail route on every sheet and counts gaps in the picked line, stubs under
   a stub's length beside the rest of the line (a route drawn whole as one

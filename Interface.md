@@ -269,17 +269,14 @@ are in `public/js/sheets/address.js`, with tests.
 A link to the site shows the title "RTD system map", the page's description
 and a picture (`public/og.png`, 1200x630): central Denver on sheet 2 in the
 dark theme, the rail lines fanning out from Union Station past Ball Arena and
-Empower Field, with the buttons and credit hidden. A link to the classic map
-shows its own (`public/classic/og.png`): central Denver at zoom 11 in the
-light theme, with the interface and route letters hidden.
+Empower Field, with the buttons and credit hidden. An old classic link
+redirects to the front page, so it shows the same picture.
 The build retakes the sheets' picture each time, from the site it just built
 (`scripts/poster-build.mjs` runs `scripts/og-image.mjs`), and gives the
 `og:image` link the picture's hash as `?v=`, so apps that keep a preview by
 its address fetch the new one. `node scripts/og-image.mjs` makes it again by
 hand from the live site. The browser tab says
-"RTD system map" on the front page and "RTD system map: classic" on the
-classic map; the classic map's key still says the map is unofficial, and so
-does the sheets' credit line.
+"RTD system map", and the sheets' credit line says the map is unofficial.
 
 ## The key
 

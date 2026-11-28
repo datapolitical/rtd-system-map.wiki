@@ -1685,6 +1685,15 @@
   set, and #11 is the Key's time chooser. One-way rush service says "one
   direction": the less-frequent-direction rule alone gave an express no
   rush-hour figure at all.
+- 2026-11-27: The section "Four sheets" is now ["Five sheets"](Five-sheets) (#229, phase 2).
+  The map has had five since sheet 0 joined (#152); entries above keep
+  their wording. Text that described the removed classic map's link
+  picture and tab title now says old classic links redirect.
+- 2026-11-27: The smooth-zoom trial's branch is `zoom-154-merge` (PR #224),
+  not `zoom-prototype-154`. On 2026-11-23 the trial's history was rewritten
+  without the tailnet addresses in its fix register, under the new name, and
+  the old branch left GitHub. Every commit of the old branch has a twin
+  there with the same change, so no work was lost.
 
 ---
 

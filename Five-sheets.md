@@ -1,5 +1,5 @@
-The site's front page: a second way of drawing the same data, built to be
-finished before it is clever. Think of four printed maps of the district, each drawn
+The site's front page and its only map: RTD's data drawn as fixed sheets, built to be
+finished before it is clever. Think of five printed maps of the district, each drawn
 for one scale on a phone, each complete: every rail line and every bus route
 is on every sheet. The page rests only on a sheet. A scroll or a pinch goes
 to the next sheet the way it was heading, however short it was (a tenth of
@@ -21,7 +21,7 @@ preserved on `classic-archive` at commit
 files from the site's root, including at addresses the host answers with it.
 
 `main` holds the current sheets. Smooth-zoom work stays on
-`zoom-prototype-154`, in its own worktree and `/zoom/` preview, until reviewed.
+`zoom-154-merge`, in its own worktree and `/zoom/` preview, until reviewed.
 Shared/current-map fixes land on main first and then merge into that branch.
 See `docs/development.md` for the workflow and separate verification commands.
 `npm run check` exercises the sheets. Historical browser checks and renderer
@@ -570,4 +570,4 @@ How it is built:
 
 ---
 
-This page is the "Four sheets" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#four-sheets).
+This page is the "Five sheets" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#five-sheets).
