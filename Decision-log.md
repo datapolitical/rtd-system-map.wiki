@@ -1,3 +1,14 @@
+- 2026-11-27: Landmark grounds are tinted and ordinary building outlines are
+  dropped (#243). What counts as a landmark ground is a rule over OSM's tags,
+  not a list of places: OpenMapTiles `landuse` `hospital`/`university`/
+  `college`/`stadium`, and `aeroway` `aerodrome` (the airport). A building
+  stays only when its `render_height` is 24 m or more, OpenMapTiles' reading
+  of `height`/`building:levels`, so towers and other tall reference points
+  stay while ordinary outlines go. The tint is a pale warm wash close to the
+  land's lightness, so transit lines keep their 3:1 contrast over it. Schools,
+  kindergartens, libraries, theme parks and zoos are not tinted yet — left as
+  an open question.
+
 - 2026-11-17: Chris requested a light/dark toggle in the lower-right corner
   of the sheets. Use a 44 px sun/moon button aligned with the zoom controls,
   clear of the credit and safe areas. Save a manual choice, apply it before
