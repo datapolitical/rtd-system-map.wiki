@@ -107,6 +107,11 @@ next one?" and "is anything wrong?" in either view, Live or not:
   - Rail within about a 20-minute walk is included.
   - "Near me" does the same for your location.
 
+Built on today's sheets (2026-11-27, #13): a stop's and a station's card
+show the next scheduled departures. Live predictions, alerts in panels and
+the vehicle panel are not built; the vehicle panel and alert marks on the
+map wait for Live on the zoomable map (#251).
+
 *Done when:* someone can answer "when's the next bus I can catch from here?"
 in under 20 seconds, and "what's the most frequent bus within a 5-minute walk
 of this address?" in under 30.

@@ -1711,6 +1711,14 @@
   without the tailnet addresses in its fix register, under the new name, and
   the old branch left GitHub. Every commit of the old branch has a twin
   there with the same change, so no work was lost.
+- 2026-11-27: Next departures on today's sheets (#13), scheduled first.
+  The build publishes every stop's timetable in small files and the page
+  works out "next" for today's real calendar, so nothing is rebuilt daily
+  and a holiday shows its own timetable. Scheduled times are clock times;
+  minutes are kept for live predictions, which are not built: RTD's
+  TripUpdate feed reaches the page only through the Live relay, and Live
+  waits for the zoomable map (#251). Alerts in panels are not built
+  either: the relay asks RTD for alerts only while someone has Live on.
 
 ---
 
