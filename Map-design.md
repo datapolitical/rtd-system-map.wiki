@@ -1122,7 +1122,7 @@ sheets start with that setting too, and have a 44 px circular sun/moon button
 in the lower-right corner. It switches the map and interface together and
 remembers the reader's choice locally. Until a choice is made, system changes
 recolour the open map. Theme changes preserve the view, card and picked route.
-A saved choice is applied before paint, including to the loading picture.
+A saved choice is applied before paint, including to the loading placeholder.
 The button has a stable accessible name, [“Dark mode”](Map-design#dark-mode), and reports its pressed
 state; its icon and tooltip show the mode a tap will choose.
 

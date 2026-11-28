@@ -1719,6 +1719,29 @@
   TripUpdate feed reaches the page only through the Live relay, and Live
   waits for the zoomable map (#251). Alerts in panels are not built
   either: the relay asks RTD for alerts only while someone has Live on.
+- 2026-11-27: While the map loads, the page shows RTD's rail lines with
+  pulses flowing out from the hub along them, in their own colours and
+  where the map will draw them, and
+  the "Loading…" line, all drawn in the page itself; not a picture of the
+  opening view (#222). This replaces the picture of 2026-11-12 and the
+  download order tried on the first-paint branch (#226). Reason: the
+  picture was 90 to 102 KB of the about 680 KB a phone fetched before the
+  map drew, and on a normal connection it gave nothing but cost the map's
+  downloads that share of the line. Chris: "show something immediately,
+  with no extra download", then, on the measurements, "we shouldn't use
+  the picture anymore", and he picked the rail sketch from four looks
+  (review of 2026-11-27: the sketch, trains on grey tracks, line bullets, a
+  small mark) because he wanted "something visually interesting". On the
+  first version, which drew the lines in once: "it just sort of sits there
+  when what it should probably do is either pulse or something like it
+  should branch out and repeat that until it loads".
+  Measured locally with the pulses (Chromium at iPhone 14 size, 4x CPU,
+  light and dark, three runs each): 583 KB before the map, was 689 KB (677
+  in dark); the map drawn at 3.35 s on typical 4G (was 3.51 s), 5.79 s on
+  slow 4G (was 6.50 s) and about 11 s at 0.65 Mbit/s (was 12.1 s), the
+  same with no throttling (2.85 s, was 2.90 s); the lines on screen from
+  first paint (0.4 s on slow 4G), where the picture showed at 3.1 s on
+  slow 4G and 6.5 s at 0.65 Mbit/s.
 
 ---
 

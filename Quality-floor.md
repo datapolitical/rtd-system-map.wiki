@@ -87,26 +87,34 @@
     layer gives its colour, width and opacity per feature, with the same
     values, so the opening needs 10 programs, not 17 (`style.js`, SAME).
   - MapLibre's stylesheet doesn't hold up the first paint: the page uses
-    none of its controls, and the picture covers the map until it is drawn.
+    none of its controls, and the placeholder covers the map until it is drawn.
   - The Overpass font swaps in when it arrives; until then "Loading…" is in
     the phone's own font, not hidden.
   - Each sheet's route lines (a route's whole path, drawn only for a picked bus route) are tiles
     of their own, `routes-N`, whose layers show from the first pick, or at the opening when the
     address picks a bus route (#193). They were about 40% of every sheet's bytes.
-  - While it loads, the sheets page shows a picture of the view it opens on,
-    with a "Loading…" line over it, and fades to the map once the map has
-    drawn that view (or at once, if a button is pressed first). The pictures
-    (`public/poster/`, one per theme for a phone and for a wider screen, about
-    60 to 150 KB each) are taken by `scripts/poster.mjs` at the end of every
-    build, from the site just built (`scripts/poster-build.mjs`), so they go
-    live with the drawing they show. A fingerprint of the opening drawing
-    and its rendering code is captured with the pictures, along with the
-    planet build the basemap is from (`data-ground`); the publish check fails
-    if that is not the committed basemap's. The picture stays
-    hidden unless its fingerprint matches the current `sheets.json`; a stale
-    picture cannot jump to a different drawing. The page centres the picture as the map is centred, and shifts it as the
-    map's bounds shift the view on a very wide screen. A link to another view,
-    or an address forcing a theme, gets the line on plain ground instead.
+  - While it loads, the sheets page shows RTD's rail lines on the map's
+    ground, each in its own colour (as the map draws it in that theme) and
+    where the map will draw it on the opening view, with the "Loading…"
+    line at the top. The whole network is there faint, and over it bright
+    pulses flow out from the hub (sheets.json) along every line, one every
+    360 px, moving 360 px in 2 s, each run timed by its distance from the
+    hub so they carry on from one run to the next, until the map has drawn
+    that view (or at once, if a button is pressed first); then the sketch
+    fades and the map lands on the same lines. With reduced motion the
+    lines are there whole and still. The sketch is part of the page (an inline SVG of
+    about 14 KB, 4 KB compressed), so it is on screen with the first
+    bytes and asks for nothing: the map's downloads have the whole
+    connection from the start (#222). `scripts/sketch.mjs` writes it from
+    the built rail lines, the opening view and the map's colour rule
+    (`railInk`), as part of the build's picture step; the publish check
+    fails if it is not of the built lines. A link to another view gets the
+    line on plain ground. The build still takes the pictures of the
+    opening view (`scripts/poster.mjs`, `public/poster/`): the same step
+    records the opening view and its tile zooms (`data-view`,
+    `data-early`), the drawing programs, and the drawing and ground
+    fingerprints the publish check reads, but the page no longer shows or
+    asks for the pictures.
   - MapLibre and the Overpass font are served from the site itself: no extra
     connections to a CDN or Google before the map can start.
   - Symbols are drawn on canvases kept in memory, not on the GPU
