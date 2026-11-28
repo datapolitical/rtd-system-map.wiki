@@ -1782,6 +1782,26 @@
   drawings are byte-identical, and the plan reports the 110 overlapping
   pairs and 3,074 unrecorded changes those placements leave. The plan is
   2,594 KB raw and 252 KB gzipped for 7,829 labels on 9,797 placements.
+- 2026-11-27: The lettering plan carries our own labels between drawings
+  (#156). It now includes bus-street names and both forms of hall lettering as
+  well as station names, station letters, line letters and route lists. Old
+  labels claim their previous ground before new labels of the same rank;
+  higher ranks still place first, a label absent from the fresh drawing is
+  retained while its ink fits, and nearby detailed route lists take over from
+  a merged list through an explicit parent link. A move or disappearance names
+  the labels it collided with. `check:plan` now fails on any overlap or
+  unrecorded change and reports every neighbouring pair. On the built sheets:
+  9,707 labels on 13,195 placements, 3,500 KB raw; zero overlaps and six
+  labels that go with no successor (reported as faults), against 125 and 3,181
+  with fresh placement. The five
+  sheet GeoJSON files are unchanged; the page still has to draw the plan
+  (#158), and arbitrary whole-zoom drawings need #155.
+- 2026-11-28: Carried route lists and street names no longer end merely because
+  their old and fresh places are blocked (#156, #271). They try the nearest clear
+  place along their own alignment, within one label length (48 px minimum), and
+  record the collision and move. Six real-data regressions pin the former drops;
+  the carried plan now has no overlaps, unexplained changes or successorless
+  drops. The page still has to draw the plan (#158).
 - 2026-11-27: Live predictions on stop and station cards (#13; Chris, about
   20:10 MST, with the relay change). An open card asks, since the sheets
   have no Live button. The relay sends a page only its own stops, and asks
