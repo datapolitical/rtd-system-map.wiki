@@ -1753,6 +1753,16 @@
   The relay deploys before the page, and the page works with the old relay
   (scheduled times).
 
+- 2026-11-27: Sizes are functions of zoom between the five sheets and the
+  "which sheet" switches are the zooms at which the thing comes in (#155),
+  so main's build draws any zoom from 8.75 to 16. Sheet 3 draws the joined
+  street graph, making a divided road one line out to zoom 16 (#81, #240):
+  at 41st / Fox the I-25 express braid is gone, and sheet 3's doubled bus
+  ink falls from 276.4 to 183.4 km. The street merge distance is held in
+  ground metres so streets only split as the map zooms in. The page still
+  keeps its own copies of five sizes until the lettering plan (#234) gives
+  it the build's tables.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
