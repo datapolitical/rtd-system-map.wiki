@@ -615,7 +615,8 @@ which lines share which track is a fact, never listed: improve the algorithm
 first. (This is a studied problem; see LOOM by Bast, Brosi and Storandt.)
 Where one place still draws badly, a visual fix for it may go in the fixes
 file "Rule 1" describes, tied to RTD's data so it drops out when RTD changes
-the place (not built yet, #64).
+the place (#64). Geometry edits still need an applying build pass; the
+register's first supported override is a station-name pin.
 
 ## Bus routes
 
