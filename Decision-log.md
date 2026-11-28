@@ -1765,6 +1765,11 @@
   same with no throttling (2.85 s, was 2.90 s); the lines on screen from
   first paint (0.4 s on slow 4G), where the picture showed at 3.1 s on
   slow 4G and 6.5 s at 0.65 Mbit/s.
+- 2026-11-27: The loading sketch's lines finish in one short ink reveal and
+  hold their colour with the steady loading label while the map starts (#261).
+  On an iPhone 8, the repeating pulses stalled during MapLibre startup and the
+  opacity-breathing trial still had visible stalls. The drawing now resolves
+  before the constructor, and the map takes over at the same position.
 - 2026-11-27: The build writes one lettering plan (#234, the groundwork in
   #129) for station names, station letters, line letters and route lists.
   The plan holds each label's wording, ink box, angle, size, the drawings it

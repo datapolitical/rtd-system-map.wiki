@@ -96,13 +96,14 @@
   - While it loads, the sheets page shows RTD's rail lines on the map's
     ground, each in its own colour (as the map draws it in that theme) and
     where the map will draw it on the opening view, with the "Loading…"
-    line at the top. The whole network is there faint, and over it bright
-    pulses flow out from the hub (sheets.json) along every line, one every
-    360 px, moving 360 px in 2 s, each run timed by its distance from the
-    hub so they carry on from one run to the next, until the map has drawn
-    that view (or at once, if a button is pressed first); then the sketch
-    fades and the map lands on the same lines. With reduced motion the
-    lines are there whole and still. The sketch is part of the page (an inline SVG of
+    line at the top. The whole network is visible at first paint. Its ink
+    builds once from the hub, each run timed by its distance from the hub,
+    and settles into a finished drawing before MapLibre starts (#261). The
+    finished lines and loading label hold until the map has drawn that view
+    (or the rider moves off it); then the sketch fades and the map lands on
+    the same lines. With reduced motion the lines are whole and still from
+    first paint and the sketch clears immediately when the map is ready.
+    The sketch is part of the page (an inline SVG of
     about 14 KB, 4 KB compressed), so it is on screen with the first
     bytes and asks for nothing: the map's downloads have the whole
     connection from the start (#222). `scripts/sketch.mjs` writes it from
