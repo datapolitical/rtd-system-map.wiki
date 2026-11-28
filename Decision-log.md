@@ -1677,6 +1677,23 @@
   ("What people can do", items 2 to 5); most of these sit on top of the
   drawing rather than in it; and the plan of 2026-11-18 no longer
   described the work the trial found. Chris: yes to both.
+- 2026-11-27: The project is moving to the zoomable map, so today's sheets
+  get only what carries over to it easily: search (#238), the route panel
+  with its frequency rows (#162, #22) and next departures and alert panels
+  (#13). Route tracing and Live vehicles wait for the zoomable map (#251,
+  in v2.x): tracing draws from the sheets' own route-line layers (#193) and
+  Live vehicles depend on how v2 serves its drawings (#237), so either
+  would be built twice. Each v1.3 piece is its own module under
+  `public/js/` that never reads sheet state (no sheet numbers, no sheet
+  layers, no step code); moving the map to a result or a card is one small
+  function, the only part v2 replaces. This narrows the v1.3 entry above of
+  the same day. Chris, about 15:30 MST.
+- 2026-11-27: Search on today's sheets (#238). The box is the top row, as
+  "Layout" has it, so the loading line and the keyboard's "List what's in
+  view" button moved under it, and a picked route from a link is framed
+  below it. A place search finds is ringed on the map: a tap marks its own
+  place with the finger, a search result has none. The "Lines" button is
+  not part of this; the keyboard's list of what is in view stays.
 - 2026-11-27: The route panel on today's sheets (#162) with weekday
   rush-hour and evening rows (#22). The panel is folded under the picked
   route's two-line card, so the card still covers as little of the map as

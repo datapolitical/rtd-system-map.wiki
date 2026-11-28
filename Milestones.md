@@ -216,9 +216,13 @@ What comes after launch is in these milestones, in this order (decided
    draw from. Released 2026-11-25.
 2. **v1.2: Fixes from the weekly round.** Fixes Chris picks in the weekly
    map round, on today's sheets.
-3. **v1.3: Live, panels and search.** On today's sheets, built so the
-   zoomable map reuses them: the route panel and route tracing, Live, stop
-   and station panels with next departures and alerts, and search.
+3. **v1.3: Live, panels and search.** On today's sheets, only what carries
+   over to the zoomable map without being built twice: search, the route
+   panel with its frequency rows, and stop and station panels with next
+   departures and alerts. Each is its own module under `public/js/` that
+   never reads sheet state; moving the map is one small function, the only
+   part the zoomable map replaces. Route tracing and Live vehicles wait for
+   the zoomable map (#251).
 4. **v2: One zoomable map.** The sheets' drawing at every zoom from the
    whole district to 16, one map that zooms smoothly, with the build
    deciding every label. The milestone holds only the steps to it, in
@@ -229,7 +233,7 @@ What comes after launch is in these milestones, in this order (decided
 5. **v2.x: Other times, Live tiers, edge letters and relief.** On the
    zoomable map: edge letters and relief, then Saturday, Sunday and evening
    in the Key, and Live tiers, built on how other times fit the drawings
-   (#233).
+   (#233); and route tracing and Live vehicles (#251).
 6. **Later.** Ideas with no date.
 
 A fifth milestone, **Parked: recheck on the zoomable map**, is not a

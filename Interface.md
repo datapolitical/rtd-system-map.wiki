@@ -178,7 +178,27 @@ plain words.
 It works by keyboard: the arrow keys move through results, Enter opens one,
 Esc closes the list, and a screen reader hears how many results there are.
 The stops file (1.5 MB) loads when the search box is first used, never at
-page load.
+page load; so do the search scripts.
+
+A Park-n-Ride or transit center within 300 m of a rail station is found as
+that station. A station's platforms are not listed as bus stops. A stop
+number is matched from its third digit, so "15" is route 15 and "157" starts
+stop numbers.
+
+On today's sheets (#238) a route result steps to the closest sheet that
+shows all of the route and picks it, as a tap on it does. A station or a
+Park-n-Ride is shown on the first sheet at zoom 13 or closer, and a bus stop
+on the first sheet that draws stops; the place is ringed until the next tap,
+because the finger did not choose it. The card is the one a tap opens. A
+stop's card adds its stop number, and a Park-n-Ride's the routes at stops
+within 400 m.
+
+Search is its own code, apart from the map (`public/js/search/`): `find.js`
+holds the matching and the order, with no page in it, and `box.js` the box
+and its list. Neither reads anything of the sheets. What happens when a
+result is chosen is one function the map hands to it (`goTo` in
+`public/js/sheets/main.js`), the only part the zoomable map replaces
+(`test/search-find.test.mjs` fails if either file names the sheets).
 
 ## Highlight, don't list
 

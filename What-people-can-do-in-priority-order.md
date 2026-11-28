@@ -126,8 +126,9 @@ Weekday evening, Saturday, Sunday, or a day and time you pick:
 One search box for routes (by number or name), stations, Park-n-Rides, stops
 (by name or stop number), landmarks, and street addresses.
 
-Built so far (2026-11-06): routes, rail stations, Park-n-Rides and transit
-centers, and bus stops. Landmarks and street addresses are not built.
+Built so far: routes, rail stations, Park-n-Rides and transit centers, and
+bus stops (on the classic map 2026-11-06; on today's sheets 2026-11-27, #238).
+Landmarks and street addresses are not built.
 
 ## 6. Understand rail and transfers
 
