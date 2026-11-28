@@ -46,7 +46,7 @@ The deployed page uses plain ES modules under `public/js/sheets/`:
 - `main.js`: startup, sheet transitions, selection, theme, offline loading and framing.
 - `style.js`: sheet scales, palettes, map sources and layers.
 - `pick.js`, `say.js`: hit testing, route cards and screen-reader wording.
-- `address.js`, `view.js`, `settle.js`: share links, visible space and zoom settling.
+- `address.js`, `view.js`: share links and keeping picked places visible.
 - `public/js/color.js` and `often.js`: shared colour and frequency helpers.
 
 `scripts/build-data.mjs` still builds the shared transit data, then

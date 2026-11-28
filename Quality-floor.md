@@ -53,34 +53,15 @@
     opening view waited for them. The glyphs are served as protobuf so
     Cloudflare compresses them (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
     CPU): drawn at 5.9 s, was 8.9 s; opening view settled at 6.5 s, was 12 s.
-  - Once a sheets view is at rest (from the opening on), the page loads the neighbouring sheets' tiles for that view, and the
-    tiles of each whole zoom between them, into MapLibre's cache (nearest
-    zoom first, again after each move), so the first step to a sheet draws
-    at once instead of showing bare ground. Every zoom at once was about
-    twice the work, all of it handled on the phone's main thread.
-  - No step goes to a sheet before its drawing and those tiles are in. A
-    tap on + or −, or a double tap, waits for them with a "Loading…" line
-    at the top of the screen, then steps; a pinch or a scroll stops at the
-    edge of the sheet shown (in, short of the next whole zoom; out, at the
-    sheet's own zoom), shows the same line, and steps on once they are in.
-    While a step waits, its own tiles are the only ones asked for. After 8
-    seconds (a dropped connection) the step goes ahead anyway, and on that
-    sheet no step waits again. A tap made during the wait adds a step to
-    it (#210): two taps on + go two sheets on, up to the last sheet, one
-    sheet at a time, each step waiting for its sheet as above (a move of
-    two sheets at once drew bare ground on the way: 2 of 8 frames, and 9
-    of 14 for three); a tap on − takes one off, and back to the sheet shown
-    ends the wait. A tap on + or − counts when the finger lifts, not on
-    the click Safari makes of it: Safari makes no click of a tap within
-    about 300 ms of the last, so quick taps were lost (#210). A double tap
-    on the map still goes one sheet on. The + and − keys step as the
-    buttons do. A pinch or a
-    scroll that meets the sheet's edge just after the next sheet is ready,
-    before the edge is let out, steps on too (it was lost). Measured on a 9 Mbps connection (local copy,
-    412 px phone): a step 0.3 s after the opening waited 1.2 to 1.5 s and
-    drew no blank frame, where the page before drew 9 or 10 blank frames.
-    Those tiles start loading at the opening, not at the first touch, so
-    the next sheet is finished as soon as on the page before.
+  - The page stages nearby drawings' tiles in MapLibre as soon as their
+    tile zooms can cover the view. It keeps staging while the camera moves.
+    At a drawing boundary, the outgoing lines and labels stay together until
+    the incoming transit and streets cover the viewport. Only one drawing
+    contributes transit, streets and label placement in a frame. If a fast move outgrows the
+    previous drawing's coverage, the page can use a coarser covering drawing
+    while the preferred tiles arrive. Pinch and scroll leave the camera at
+    their resulting zoom. The plus and minus buttons ease by one level, up to
+    the camera limits. A separate button fits the whole district.
   - MapLibre builds a GL program for each kind of layer and each mix of
     paint values that are fixed for the layer or vary by feature, and
     building them holds up the first drawing. Every line, circle and symbol

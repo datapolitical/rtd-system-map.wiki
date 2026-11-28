@@ -1,17 +1,11 @@
-The site's front page and its only map: RTD's data drawn as fixed sheets, built to be
-finished before it is clever. Think of five printed maps of the district, each drawn
-for one scale on a phone, each complete: every rail line and every bus route
-is on every sheet. The page rests only on a sheet. A scroll or a pinch goes
-to the next sheet the way it was heading, however short it was (a tenth of
-a zoom level by wheel, a quarter by pinch, so two fingers dragging the map
-do not change it); carried more than a third of the way past that sheet it
-goes on to the one after. The move is counted from where the reader's zoom
-began, not from the sheet shown, so a second scroll that catches the map on
-its way to a sheet carries on to that sheet and never sends it back. Issue
-#117 holds the work. At a fixed sheet zoom, panning moves the drawing without
-repositioning, shortening or hiding its labels to fit the screen. Names may
-be cropped by the viewport, as on a printed map. Zooming selects another
-built drawing; choosing a route may select its built name alternatives.
+The five sheets are the cartographic anchors for the front page's continuous
+map. The build draws the whole district at 8.75 and the network at every
+whole zoom from 10 through 16. Each drawing serves from its own zoom to the
+next drawing and is published as vector tiles. The camera can rest anywhere.
+The page cuts between drawings and interpolates widths and type sizes. Rail
+uses shared track centre lines with offsets in screen pixels, so a pack's
+spacing and its station bars follow the zoom together. New stop and street
+labels grow over half a zoom. Wording and sides are assigned by each drawing.
 
 The sheets are `public/index.html`, the only deployed application. Classic is
 preserved on `classic-archive` at commit
@@ -20,13 +14,10 @@ preserved on `classic-archive` at commit
 `/classic/*` to `/`, preserving view fragments. The current page asks for
 files from the site's root, including at addresses the host answers with it.
 
-`main` holds the current sheets. Smooth-zoom work stays on
-`zoom-154-merge`, in its own worktree and `/zoom/` preview, until reviewed.
-Shared/current-map fixes land on main first and then merge into that branch.
-See `docs/development.md` for the workflow and separate verification commands.
-`npm run check` exercises the sheets. Historical browser checks and renderer
-fixtures live outside `public/`, under `qa/classic/`; the frozen-build recall
-suite still checks the original historical drawings.
+The trial remains on `zoom-154-merge` with its separate `/zoom/` entry point.
+`npm run check` exercises the production page in both themes, including both
+sides of drawing boundaries. Historical browser checks and renderer fixtures
+live outside `public/`, under `qa/classic/`.
 
 | Sheet | Zoom | What it adds |
 |---|---|---|
@@ -36,58 +27,12 @@ suite still checks the original historical drawings.
 | 3 | 14 | Divided roads as one line, one-way pairs on their own streets, names of the main streets. |
 | 4 | 16 | Every stop, buildings, platforms apart from each other. |
 
-**The whole district** (#152). Sheet 0 is one step out from sheet 1, where
-the page still opens: the whole rail network on one screen, with the bus
-streets, towns and freeways round it. It is drawn at zoom 8.75, where the
-rail network with its names (0.53° of longitude across) fills a phone's
-width from 360 px. It is the one sheet that does not always rest at the zoom
-it is drawn at: a phone is narrower than the network is tall, and a desktop
-is wider, so one zoom left the network small on one or the other. It rests
-as close as fits its frame (below) in the screen above the sheet buttons,
-44 px clear at the sides, where frequent lines end in a town whose name,
-centred on its point, needs the room (Boulder), and 16 px above and below,
-never farther out than 8.5 (a phone in Safari, its bars taking a quarter of
-its height, rests a little under 8.75 to show it all) and never past the
-point where sheet 1's band begins (`edge`, halfway between the two sheets'
-zooms, less 0.05). A 402 px phone rests at about 8.8 on its whole screen and about 8.7 in Safari; a desktop or a tablet
-stops at about 9.33 with room round the network. A turned phone or a
-resized window rests again for its new screen. It is the same procedure as
-the other sheets, with these differences, all set in `SIZES` and the page's
-tables:
+**The whole district** (#152, #158). The page still opens at 10. The
+whole-district button fits the network into the available view above the
+zoom controls, with 44 px at either side. A turned phone or a resized window
+fits it again if the rider has kept that view. An address can also open a
+specific centre and zoom in the whole-district drawing.
 
-- Stepping out to it by button, pinch or scroll frames the network,
-  wherever the reader was: side to side, the frequent bus network (streets
-  every 15 minutes or better), from Boulder to Parker; top to bottom, that
-  network and the rail lines, stations, letters, names and bus streets
-  within it (`wholeFrame`; the build writes it as `frame` in `sheets.json`),
-  so a town between its sides served by hourly buses (Longmont) is in. The
-  hourly bus streets out past its sides are left out: a few reach far past
-  the rest (Nederland), and framing them left the network small. A town's
-  name that would run off the screen there is left off until the reader
-  pans it into room (`townsOnScreen`, main.js): Parker sits at the frame's
-  corner, and its name was cut in half. The A line runs on past the
-  frame's east side to the airport, off the screen on a phone: its far
-  end's name is set on one row by the line where it goes off a phone's
-  screen (`namePointer.reach`, 14 px past the frame's side, inside the
-  32 px the page keeps there), on the frame's side of it, with an arrow
-  after it turned toward the end itself ("Denver Airport →"). The font has
-  no arrows, so the page draws it (`pointer-arrow`, main.js), held to the
-  name in pixels like its letters and inked like it. On a desktop, where
-  the end is on screen, the arrow points across to it. The +
-  button goes back to where the reader was, unless they moved the map on
-  sheet 0. A link that names a view on sheet 0 keeps its own centre. Its
-  address is written at the zoom the sheet is drawn at (`#8.75/…`), so a
-  link opens the same sheet on any screen. The network is centred on the
-  whole screen, side to side and top to bottom, and lifted only as far as
-  keeps it 16 px clear of the sheet buttons; a phone on its side, too short
-  for the network at zoom 8.75, centres it in the screen above them and
-  crops it evenly top and bottom. A turned phone or a resized window frames
-  it again, unless the reader has moved the map.
-- Only on sheet 0 can the reader pan half a screen past the routes' margin:
-  a phone held upright is taller than that margin at this zoom, and MapLibre
-  raises the zoom of a screen larger than its bounds. Back on the other
-  sheets the bounds are the routes' margin again, the ones the loading
-  picture is placed by.
 - The letters under a name are held to the name in pixels, at its station
   (`held`, `px`, `em`), and drawn as a disc image the page inks with the
   line's colour (`letter-chip`). A letter set on the ground, as on the other

@@ -1836,6 +1836,17 @@
   sheet buttons from fit.js. #211: the page's 44 px was right (a town's name centred on its point
   needs it; the check's 32 px and MapLibre fit ignored the search bar), so the check follows the page.
 
+- 2026-11-28: The production page uses continuous zoom through the tiled
+  drawings (#158). The camera, share links and controls keep fractional
+  zooms. The rail spines carry track slots so rail spacing can follow the
+  camera between drawing boundaries.
+
+- 2026-11-28: Stage continuous drawings before their nominal boundary and
+  keep the previous drawing visible until the incoming tiles cover the
+  viewport (#304). Cold, throttled pinches and eases at Alameda and
+  Boulder exposed frames with transit, streets and labels all absent when
+  the zoom alone chose the drawing.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

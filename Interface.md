@@ -268,21 +268,13 @@ The URL reflects what's open (`#route=15`, `#station=…`, `#here=lat,lon`) and
 when (`#at=sunday`, `#at=2026-11-27T18:00`, `#live`), so any view can be
 shared or bookmarked.
 
-On the sheets page (v1.0) there is no share button: the address is the link
-(#14, Chris 2026-11-14). It always holds the sheet, the centre and a picked
-route, `#14/39.72264/-104.99487/bus/ART` (MapLibre's `#zoom/lat/lon`, which
-the page read before, then the pick), rewritten in place with
-`history.replaceState` each time the map comes to rest or a route is picked,
-so Back still leaves the page. Opening it without a pick shows the same sheet and the centre to within half
-a pixel. Opening it with a pick shows the pick with the picked route's card
-open. Where the whole route fits on the link's sheet, it is framed whole in
-the map left clear above the card (`frame`, main.js) and the address
-rewritten to that view; a link to a closer sheet keeps its exact view, since
-it shows a place on the route. Closing the card clears the pick, as after a tap.
-A plain visit keeps its plain address until
-the view changes. An address that names no view or a centre off the map
-opens the opening view; a pick the sheets no longer draw is dropped. The rules
-are in `public/js/sheets/address.js`, with tests.
+The address is the share link (#14). It holds the current fractional zoom,
+centre and picked route, such as `#14.35/39.72264/-104.99487/bus/ART`.
+The page rewrites it in place when movement ends or a route is picked.
+Opening it restores the same view and optional route card. Closing the card
+clears the pick. A plain visit keeps its plain address until the view changes.
+An address that names no view or a centre off the map opens the default
+view. Routes removed from the build are dropped from old links.
 
 ## Link preview
 
