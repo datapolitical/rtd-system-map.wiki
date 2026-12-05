@@ -1,3 +1,14 @@
+- 2026-12-04: Tapping a line to show all its stops, so a rider can pick one
+  and see its next arrivals, is definitely wanted, and is the first thing to
+  build after the continuous-zoom deploy (#323). Today's sheets ring a picked
+  bus route's stops only on sheet 4 and its stop cards already show next
+  departures; the zoomable map highlights the route end to end
+  (`public/js/zoom/main.js`, `setPick`) but draws no stops. Moving buses and
+  trains is split out of #251 into its own issue (#324), second after launch:
+  #251 keeps route tracing, and its "Done when" is divided between the two.
+  Live tiers (redrawing lines by what runs in the next 90 minutes, #12) is off
+  the roadmap: possibly useful, not planned. #12 stays open with no milestone.
+
 - 2026-12-04: Southmoor keeps its honest line widths (issue #308; Chris's
   choice). Chris then raised that zoom 13 does not draw the turn into the
   station, so the bright line ends beside it and the routes look to drive

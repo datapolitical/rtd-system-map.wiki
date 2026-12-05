@@ -222,7 +222,7 @@ What comes after launch is in these milestones, in this order (decided
    departures and alerts. Each is its own module under `public/js/` that
    never reads sheet state; moving the map is one small function, the only
    part the zoomable map replaces. Route tracing and Live vehicles wait for
-   the zoomable map (#251).
+   the zoomable map (#251, #324).
 4. **v2: One zoomable map.** The sheets' drawing at every zoom from the
    whole district to 16, one map that zooms smoothly, with the build
    deciding every label. The milestone holds only the steps to it, in
@@ -230,10 +230,11 @@ What comes after launch is in these milestones, in this order (decided
    `classic-archive`; its historical issues carry the `classic` label. Work on
    the isolated smooth-zoom branch proceeds under regression and current-sheet
    parity checks; blanket manual launch review is not an engineering gate.
-5. **v2.x: Other times, Live tiers, edge letters and relief.** On the
+5. **v2.x: Other times, Live vehicles, edge letters and relief.** On the
    zoomable map: edge letters and relief, then Saturday, Sunday and evening
-   in the Key, and Live tiers, built on how other times fit the drawings
-   (#233); and route tracing and Live vehicles (#251).
+   in the Key, built on how other times fit the drawings (#233); then, after
+   the continuous-zoom deploy, tapping a line shows its stops (#323); and
+   route tracing (#251) and moving buses and trains (#324).
 6. **Later.** Ideas with no date.
 
 A fifth milestone, **Parked: recheck on the zoomable map**, is not a
