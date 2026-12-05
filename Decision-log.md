@@ -1,3 +1,21 @@
+- 2026-12-04: Southmoor keeps its honest line widths (issue #308; Chris's
+  choice). Chris then raised that zoom 13 does not draw the turn into the
+  station, so the bright line ends beside it and the routes look to drive
+  past. General rule, from RTD's stations, stops and streets and not a patch
+  for one place: routes that turn into a station are drawn reaching it on
+  each drawing that marks the station, without widening or brightening
+  anything (see the rule under the sheets' bus streets).
+
+- 2026-12-04: Bus lines carry no end mark (issue #309). Chris: "Those circle
+  dots at the end of a line don't really make sense from a map perspective, and
+  we really shouldn't be using them", and "Fix all three first" before the
+  continuous-zoom deploy. The ring is removed from every drawing; lines are
+  still led to their last stop. The trip-endpoint check that only decided
+  which rings to keep (issue #310) is removed with it, including
+  `busTripEnds` in `meta.json`; the cross-zoom scan's terminal comparison
+  stays for older drawings and finds nothing on new ones. This replaces the
+  ring in the 2026-11-13 entry below; the rest of that entry stands.
+
 - 2026-12-04: An old link to a route since drawn as separate lines (`/bus/83`)
   opens a card offering each of them, rather than nothing (#306). Offered as a
   choice, not both highlighted: the map's pick is one route.
@@ -12,6 +30,7 @@
   Chris picked two solid lines over a dashed 83D: each branch at its own
   every-30 width, thinner than the shared every-15 trunk, labelled where it
   runs alone. No new line style.
+
 
 - 2026-12-04: Three general rules from the phone-size check of the carried
   names (#159). A one-row route list that a tile's edge cuts into pieces each
