@@ -1879,6 +1879,11 @@
   Boulder exposed frames with transit, streets and labels all absent when
   the zoom alone chose the drawing.
 
+- 2026-11-28: A picked bus still highlights its streets when its composed
+  line fails to draw (#288). The settled sheet already has those street
+  pieces and their route lists, so it can show the pick while the separate
+  route geometry is unavailable.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
