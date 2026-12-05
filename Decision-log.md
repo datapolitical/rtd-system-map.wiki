@@ -1,3 +1,18 @@
+- 2026-12-04: An old link to a route since drawn as separate lines (`/bus/83`)
+  opens a card offering each of them, rather than nothing (#306). Offered as a
+  choice, not both highlighted: the map's pick is one route.
+
+- 2026-12-04: Chris decided that RTD's one route 83 is two lines, 83L and
+  83D, each with its own identity, labels and pick, before the continuous-zoom
+  deploy (#306). The general rule: a family is drawn apart where two or more
+  members each leave the others' way by more than 500 m and run all day. On
+  the feed of that day only 83 does. In 225 (225D), 228 (228A), AB (AB1), AT
+  (AT) and NB (NB1) only one member does, in FF none; they stay one line.
+  Whether one such member should be enough is open, and Chris's to decide.
+  Chris picked two solid lines over a dashed 83D: each branch at its own
+  every-30 width, thinner than the shared every-15 trunk, labelled where it
+  runs alone. No new line style.
+
 - 2026-12-04: Three general rules from the phone-size check of the carried
   names (#159). A one-row route list that a tile's edge cuts into pieces each
   too short for its figures is never set by the page, so it slides along its
