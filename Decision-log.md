@@ -1,3 +1,35 @@
+- 2026-12-04: Chris accepted the route 11 fix at Monaco/Leetsdale on the
+  widest drawing (issue #310), after real-map before/after screenshots: the
+  short-leg junction rule also applies where neither end shares onward service
+  and a leg is up to a pixel over the slim width. Route 11 stays on
+  Mississippi and route 65 is one line on Monaco. Accepted exception: four
+  source samples (routes 10, 3, 3L, PD) move from just under to just past the
+  two-pixel coverage tolerance, at most 2.16 pixels; the route 10 one was
+  covered only by a stretch drawn on Quebec. This supersedes the "not applied"
+  half of the entry below.
+
+- 2026-12-04: On the widest drawing route 135's branch is kept at a junction
+  with short legs and held against the wider strips round it (issue #310). The
+  matching case for route 11, where neither end shares onward service, is not
+  applied: it clears the contradiction but moves four source samples just past
+  the two-pixel coverage tolerance.
+
+- 2026-12-04: A route's own branch is also kept where a chain of other
+  routes' streets would otherwise take it over (issue #310, route 483 at
+  Chambers/Pheasant Run), with a sub-pixel adjustment of the neighboring line
+  so that no covered source point is lost.
+
+- 2026-11-28: Selected bus paths are bounded to their own RTD source guide
+  after simplification; an unsupported path falls back to source geometry
+  (issue #310). Frozen selected-corridor examples exercise the build at every
+  drawing scale. Browser appearance and motion review remain explicit.
+
+- 2026-11-28: Zoomed-out bus drawings may omit detail but must not make
+  claims contradicted by closer drawings and the underlying service data.
+  Check corridor, connection, endpoint, shared street, junction, branch,
+  loop and route-label claims, with tolerance at the coarse zoom and explicit
+  uncertainty when the evidence cannot settle a claim.
+
 - 2026-11-28: A station's capsule crosses its lines instead of reaching
   their centres: each end runs half a line's pitch past the outermost line
   that stops there, which clears that line's rail by half a gap and leaves

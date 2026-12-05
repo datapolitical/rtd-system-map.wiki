@@ -27,6 +27,26 @@ live outside `public/`, under `qa/classic/`.
 | 3 | 14 | Divided roads as one line, one-way pairs on their own streets, names of the main streets. |
 | 4 | 16 | Every stop, buildings, platforms apart from each other. |
 
+**Truth across zooms.** A zoomed-out drawing may leave information out, but
+what it does show must not be untrue at a closer zoom. A bus line makes
+claims about its route and corridor, the points it connects, its ends, its
+shared streets and junctions, its branches and loops, and the routes named by
+its labels. A closer drawing and the applicable GTFS shapes and trip endpoints
+are evidence for checking those claims. Compare positions using a tolerance
+expressed in pixels at the coarser drawing's zoom; an apparent difference
+within that tolerance is not by itself a contradiction. A missing feature at
+the closer zoom is not proof that the feature does not exist: check the source
+data, and report missing or ambiguous evidence separately. In particular, a
+geometric crossing alone does not establish a transfer or a junction, and a
+shape endpoint alone does not establish that every trip terminates there.
+
+The selected bus route is checked against its own RTD source guide after
+street generalization, bridging and smoothing. Its whole path must stay
+inside a one-pixel source envelope at the drawing's zoom. Where it leaves
+that envelope, the build draws the source paths, simplified by at most a
+quarter pixel, with duplicate paths removed. This applies to every route
+from the data. Visual review of those source paths remains required on the Mac.
+
 **The whole district** (#152, #158). The page still opens at 10. The
 whole-district button fits the network into the available view above the
 zoom controls, with 44 px at either side. A turned phone or a resized window
@@ -289,13 +309,19 @@ How it is built:
   colour that would need more (lime, gold, orange, sky blue on cream) keeps
   RTD's colour and gets a thin casing of itself, darker. Pure white is for
   station marks. A stop's ring on sheet 4 is wider than the busiest street.
-  A bus line never ends in the open. Where it ends (no other street, rail
+  A bus line may end on a ring. Where it ends (no other street, rail
   station or bus station's hall meets it) and a stop of one of its routes is
   within 320 m, it is led on to that stop and ends on a ring there: ground
   inside, in the line's own ink, a little wider than the line. Lines that
   end at one stop, or at stops a ring's width apart (gates either side of a
-  highway), share one ring. An end with none of its stops that near is a
-  spur in the data, and the run back to the street it leaves is not drawn
+  highway), share one ring. A nearby through stop alone does not establish a
+  terminus: where complete GTFS trip endpoints are available, a ring carries
+  only routes with an endpoint within eight pixels or 570 m, whichever is
+  greater (the stop reach plus permitted loop simplification). All scheduled trips count,
+  including short turns and both directions. Incomplete or missing endpoint
+  evidence leaves the route's ring unchanged. The street itself is unchanged
+  when an unsupported ring is suppressed. An end with none of its stops that
+  near is a spur in the data, and the run back to the street it leaves is not drawn
   when it is shorter than 1.6 km. Sheet 4 draws every stop, so its lines
   already end on one.
 - **The express** (the Flatiron Flyer, FF) is drawn in rose. Which routes

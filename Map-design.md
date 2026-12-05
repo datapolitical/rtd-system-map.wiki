@@ -814,6 +814,37 @@ width plus 30 m. What a sheet may leave off or draw simpler, by design:
   lies within the street drawn (the fold distance plus a street's width): a
   route is never drawn on another real street, even if keeping it on its
   own adds a small jog;
+- a junction branch is kept when a shared connector and two different
+  single-route legs would otherwise fold its route onto both legs, and both
+  legs leave its own RTD source guide by more than 2.5 pixels; a missing guide
+  leaves the ordinary strip rule unchanged. This guards the source-backed
+  route 11 branch at Monaco/Leetsdale without applying a route or place rule;
+- another branch is kept when both alternative streets are individually
+  readable, exactly one end shares onward service with one alternative, and
+  both alternatives leave the branch's source guide by more than 2.5 pixels.
+  The test uses whole sides rather than how RTD cut them into edges; this
+  protects the route 135 branch at Chambers/Quincy on zoom 10;
+- one route's own branch is also kept where a leg of its three-sided junction
+  is no longer than the slim-strip width plus one pixel: the branch lies
+  within 2 pixels of its source guide, each of the two legs carries one other
+  route and gets more than 2.5 pixels from that guide, and at most one end
+  shares onward service with a leg. The branch is then held against the wider
+  strips round the junction, and a leg route's single-route sides there may
+  ease toward their source as below. This protects the route 135 branch at
+  Chambers/Quincy and the route 11 branch along Mississippi at
+  Monaco/Leetsdale on the widest drawing. The route 11 case is a recorded
+  exception to source coverage: four neighbouring source samples (routes 10,
+  3, 3L and PD) move just past the two-pixel tolerance, to at most 2.16
+  pixels (decision log, 2026-12-04);
+- one route's own branch is kept, not moved onto a chain of other streets,
+  when it runs on none of the retained sides, those sides carry three distinct
+  route sets (of one, two and two routes, one pair sharing none) and at least
+  two sides leave the branch's source guide by more than 2.5 pixels. A
+  neighboring single-route side may then move at most 0.15 pixels toward its
+  own guide, only where no sampled point gets farther from it or drops out of
+  two-pixel coverage. This protects the route 483 branch at Chambers/Pheasant
+  Run on the widest drawing; the test is deliberately narrow because broader
+  ones removed valid coverage elsewhere;
 - a divided road drawn down its middle, and corners rounded within the fold
   distance. On sheet 4, 67% of drawn route lies on its street (within half
   its drawn width), 31% down the middle of a divided road and 2% rounded.
