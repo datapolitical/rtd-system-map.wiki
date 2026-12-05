@@ -568,7 +568,11 @@ How it is built:
   recorded with its collision. `npm run check:plan` reads the plan: no two
   labels' ink may overlap on a drawing, and a label on one drawing must be on
   the next within 2 px and no shorter unless the plan records why, as the
-  consistency proposal sets out. On the five sheets, fresh placement leaves 125
+  consistency proposal sets out. A route list takes over from a street name
+  only if its heading shows that name. A street name that goes with no such
+  successor is a loss: the check accepts it only where the drawing's own record
+  of the names it carried says it gave that name up there, and lists each one
+  with its place and reason. On the five sheets, fresh placement leaves 125
   overlapping pairs and 3,181 unexplained zoom changes; the carried plan has no
   overlaps, unexplained changes or labels that go with nothing taking over.
   Nothing on the page reads it yet (#158).

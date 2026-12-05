@@ -70,6 +70,12 @@
   and the lettering plan records why the name gave way. No list is ever
   dropped, and nothing is listed per street.
 
+- 2026-12-05: The lettering plan no longer lets any route list that overlaps
+  a street name's old place count as its successor; the list must head with
+  that name. Where the drawing itself gave a name up, `check:plan` records and
+  lists it as a loss with the drawing's reason instead of a handover. Nothing
+  drawn changes.
+
 - 2026-12-04: Chris accepted the route 11 fix at Monaco/Leetsdale on the
   widest drawing (issue #310), after real-map before/after screenshots: the
   short-leg junction rule also applies where neither end shares onward service
