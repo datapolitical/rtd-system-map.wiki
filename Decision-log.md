@@ -1967,6 +1967,12 @@
   pieces and their route lists, so it can show the pick while the separate
   route geometry is unavailable.
 
+- 2026-12-05: The smooth-zoom trial is retired (Chris: yes). Main is the one
+  continuous map; `/zoom/` and `/zoom` redirect to `/` like `/classic/`, and
+  checks no longer need a separate `/zoom/` pass. The `zoom-154-merge` branch
+  is no longer a working branch. `preview-map` points at main again, and its
+  Range-request purpose is unchanged.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
