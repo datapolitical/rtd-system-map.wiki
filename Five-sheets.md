@@ -411,7 +411,12 @@ How it is built:
   two streets meet is made a corner both share: where one ends on the
   middle of another, where two cross, and where an end stops within a few
   pixels of a street (the end is led onto the street; the street does not
-  bend to it). Rings, strips and stubs are then judged between real
+  bend to it). Nearby ends of identical routes and frequency keep their
+  join when welding pulls them farther apart than a corner can reach.
+  The join is restored after rings and strips are tidied, so closing a gap
+  cannot make that cleanup move other routes to a different street. It
+  meets the final ends and stays within the source corridor of every route
+  it carries. Rings, strips and stubs are then judged between real
   corners. A strip is thin when its area over its length is under six
   pixels and it is at least three times as long as wide, so a small square
   block between streets that carry on past it is kept. Of a strip's sides

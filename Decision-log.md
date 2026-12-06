@@ -1992,6 +1992,14 @@
 - 2026-12-05: `/zoom/` and `/zoom` now have no redirect at all (Chris: no
   legacy users need one); the line above is superseded.
 
+- 2026-12-06: Preserve joins between nearby bus-street ends that bounded
+  endpoint welding pulls onto distant corners. Short links removed as tiny
+  rings left the Flatiron Flyer with a gap on the whole-district drawing.
+  Record the original adjacency for identical routes and frequency; restore
+  it after loop/strip cleanup, meeting the final ends and staying on each
+  route's source corridor. Restoring it earlier made the cleanup reshape
+  neighboring routes. A synthetic regression covers zooms 8.75 and 10.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
