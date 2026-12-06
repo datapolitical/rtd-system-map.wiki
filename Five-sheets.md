@@ -104,7 +104,7 @@ other street and line faded; the same button, or a tap on empty ground,
 clears it. A picked bus route is one ink and one weight from end to end (the
 sheet's rail width, near-black in the light, near-white in the dark, no rail
 line's hue) on a rim of ground, so it reads as one line however many streets
-it takes; its stops are ringed over it on sheet 4, and place names step off
+it takes; picking a line shows all its stops at every zoom, and place names step off
 it rather than cut it. It is drawn from the route's own line on each sheet,
 which the build composes from the street pieces the route takes
 (`scripts/lib/routeline.mjs`): pieces whose ends meet are joined, gaps up to

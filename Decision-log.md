@@ -1,3 +1,20 @@
+- 2026-12-05: Picking a line shows all its stops, and tapping the nearest stop
+  opens that line's next departures without clearing its highlight (#323).
+  Physical stop IDs and service membership come from built data; bus-stop
+  positions use the closest drawing's mark for that ID where present, and
+  their built point otherwise. Rail stops use the built stations. Ordinary
+  drawings merge nearby rings and omit hall stops; selection keeps them all
+  separate so a card cannot borrow a neighbouring stop's service. A lazy layer carries them
+  across drawing boundaries, with a 44 px hit area and smaller visible rings.
+  The continuous front page also answers `/zoom/` on main. Stop cards opened
+  without a line show all service; three departure rows appear initially, with
+  one expansion button for additional departures and lines. Route chips in
+  those rows remain tappable, replacing the duplicate chip row; expanding
+  keeps access to routes without an upcoming departure. Minutes retain their live mark,
+  scheduled times retain their clock form, and the shorter key says which is
+  which. The selected ring follows the visible mark after zoom handoffs and
+  theme changes; a physical stop merged in the ordinary drawing gets its own
+  centred dot inside the ring. This also addresses the live-card feedback from November 27.
 - 2026-12-05: Where a picked rail line's name moves to its own platform bar
   (Union Station), the name stays written out unless the full form would land
   on another name or station; covering faded bus streets is no reason to
@@ -1972,6 +1989,8 @@
   checks no longer need a separate `/zoom/` pass. The `zoom-154-merge` branch
   is no longer a working branch. `preview-map` points at main again, and its
   Range-request purpose is unchanged.
+- 2026-12-05: `/zoom/` and `/zoom` now have no redirect at all (Chris: no
+  legacy users need one); the line above is superseded.
 
 ---
 
