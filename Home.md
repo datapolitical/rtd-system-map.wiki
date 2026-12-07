@@ -2,8 +2,8 @@
 
 # RTD system map: design specification
 
-> Current implementation: `main` deploys the five-sheet map. Smooth zoom is
-> developed separately on `zoom-154-merge`. Classic is preserved on
+> Current implementation: `main` is the production continuous map, launched
+> 2026-12-05. The separate smooth-zoom trial is retired. Classic is preserved on
 > `classic-archive`; its older interface details below are historical or planned
 > features, rather than a second deployed application. See
 > [the development guide](https://github.com/datapolitical/rtd-system-map/blob/main/docs/development.md).
@@ -14,11 +14,11 @@ should look and behave. Read it before changing the map, the interface, or the
 data pipeline. When a decision changes, update this file and add a line to the
 decision log at the bottom.
 
-The deployed front page is the five sheets: four for the network at closer
-scales and the whole district one step out from them (["Five sheets"](Five-sheets)). Old
-`/classic/` links redirect to that page.
-The smooth-zoom trial has its own branch and `/zoom/` entry point. Classic
-details elsewhere below describe the archive or planned features.
+The deployed front page zooms continuously from the whole district to street
+detail, using the build's drawings at several scales (["Five sheets"](Five-sheets)). Old
+`/classic/` links redirect to that page. `/zoom/` is gone, with no redirect.
+Classic and fixed-sheet interface details elsewhere below describe the archive,
+earlier design stages or planned features.
 
 ## Contents
 

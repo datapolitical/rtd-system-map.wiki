@@ -200,57 +200,64 @@
 
 ## Launch and versions
 
-Decided 2026-11-13. The site is called launched at **v1.0**, when the
-"Launch (v1.0)" milestone closes: the agent has verified the five sheets
+The original **v1.0** launch was defined on 2026-11-13 by the
+"Launch (v1.0)" milestone: the agent verifies the five sheets
 in both themes, route highlighting, view URLs, offline use and accessibility
 (#14), with specific physical-device gaps recorded and resolved where required,
-and Chris has given concise release approval. Routine QA belongs to the agent;
+and Chris gives concise release approval. Routine QA belongs to the agent;
 release approval does not ask the user to repeat that test matrix. The page address
 is its share link; a custom domain is not a launch requirement. V1 to
 V3 above are the names of the design stages that led there, not releases.
-What comes after launch is in these milestones, in this order (decided
-2026-11-13; v2 and v2.x redrawn 2026-11-18; v1.3 added and v2 replanned
-2026-11-27):
 
-1. **v1.1: Sheets polish.** Faults on the sheets and in the bus data they
-   draw from. Released 2026-11-25.
-2. **v1.2: Fixes from the weekly round.** Fixes Chris picks in the weekly
-   map round, on today's sheets.
-3. **v1.3: Live, panels and search.** On today's sheets, only what carries
-   over to the zoomable map without being built twice: search, the route
-   panel with its frequency rows, and stop and station panels with next
-   departures and alerts. Each is its own module under `public/js/` that
-   never reads sheet state; moving the map is one small function, the only
-   part the zoomable map replaces. Route tracing and Live vehicles wait for
-   the zoomable map (#251, #324).
-4. **v2: One zoomable map.** The sheets' drawing at every zoom from the
-   whole district to 16, one map that zooms smoothly, with the build
-   deciding every label. The milestone holds only the steps to it, in
-   order; the plan is #129. Classic is preserved on
-   `classic-archive`; its historical issues carry the `classic` label. Work on
-   the isolated smooth-zoom branch proceeds under regression and current-sheet
-   parity checks; blanket manual launch review is not an engineering gate.
-5. **v2.x: Other times, Live vehicles, edge letters and relief.** On the
-   zoomable map: edge letters and relief, then Saturday, Sunday and evening
-   in the Key, built on how other times fit the drawings (#233); then, after
-   the continuous-zoom deploy, tapping a line shows its stops (#323); and
-   route tracing (#251) and moving buses and trains (#324).
-6. **Later.** Ideas with no date.
+**Already shipped:** v1.1's sheets polish was released 2026-11-25. The
+continuous map launched 2026-12-05 (#332, `0e8e31d`). Release 2 shipped
+2026-12-06 (#341, `cae8b1d`): a picked line's stops and next-arrivals card
+(#323), return-visit caching, load timing, a Flatiron Flyer drawing fix and
+removal of `/zoom/`. Shipped implementation does not establish every issue's
+acceptance: #323 still needs desktop and explicit readable-stops/highlight
+evidence, and #286 and #288 retain their phone checks.
 
-A fifth milestone, **Parked: recheck on the zoomable map**, is not a
-release and not planned work. It holds faults and leftovers written against
-the classic map's drawing, which the zoomable map replaces. Each is
-rechecked on the zoomable map before v2 is signed off (#161): one that
-still shows becomes a new issue, the rest close.
+The roadmap now uses three open milestones (Chris, 2026-12-06):
 
-Every open issue is labelled `sheets`, `classic` or `both` (the shared data
-pipeline or the site as a whole).
+1. **Fixes.** Current-map bugs, old-map rechecks and unfinished acceptance.
+   This includes the checks and visual review in #159 and #160, phone checks
+   in #286 and #288, the remaining #323 evidence and release close-out #161.
+   All ten issues formerly in **Parked: recheck on the zoomable map** remain
+   open here. Each original fault is rechecked on the continuous map: a fault
+   still present gets a linked current-map issue; otherwise the original
+   closes with the evidence. Moving issues out of Parked does not satisfy
+   these rechecks or change their done-when requirements.
+2. **Next.** The selected feature queue, in this order:
+   - Moving buses and trains (#324), with the remaining alerts and vehicle
+     panels (#13). Scheduled departures and stop-card prediction code have
+     already shipped; build only the missing behavior and verify it.
+   - End-to-end route tracing (#251), including route ends and a view that
+     leaves room for the panel. Existing highlight and stop picking are its
+     starting point.
+   - Other times: first measure and choose how their drawings fit (#233),
+     then add Saturday, Sunday and evening (#11).
+3. **Later.** Unscheduled work: sharing (#183 to #189), joint lettering
+   and basemap names (#331, #235), visual overrides (#64), ground and
+   water/area lettering (#241, #242), edge letters, relief, archive packing,
+   broader QA tools and research. These remain open with their acceptance
+   criteria; they are deferred, not cancelled. Live tiers and not-running
+   hairlines (#12) stay open with **no milestone**, explicitly off the roadmap.
+
+Fixes remains active alongside the feature queue. The former v1.2 milestone
+is now Fixes, and v2.x is Next. The empty v2, v1.3 and Parked milestones are
+retired as planning containers; their closure is not release sign-off. The
+superseded launch plan #129 is closed without claiming all its original steps
+were verified. Unfinished features and #159, #160 and #161 remain open. The
+`classic` label identifies historical reports; it is not current-map acceptance.
 
 A release is a tag on `main` (`v1.0`, `v1.1`, ...) with a GitHub Release
 listing the milestone's closed issues, made only after Chris's sign-off.
 Each group of new features that ships is a minor version; fixes between
-releases are not tagged. Cloudflare Pages still deploys every commit to
-`main`; a tag names a build worth going back to.
+releases are not tagged. A merge publishes nothing: `npm run deploy` uploads
+the checked build to Cloudflare Pages. A tag names a build worth going back to.
+Renaming or closing a roadmap milestone does not authorize a tag or release;
+#161 still requires the rechecks, verified candidate, release approval and
+`v2.0` tag.
 
 ---
 

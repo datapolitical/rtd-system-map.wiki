@@ -2000,6 +2000,21 @@
   route's source corridor. Restoring it earlier made the cleanup reshape
   neighboring routes. A synthetic regression covers zooms 8.75 and 10.
 
+- 2026-12-06: The post-launch roadmap now has three open milestones, Fixes,
+  Next and Later (Chris approved). v1.2 becomes Fixes; v2.x becomes Next;
+  the empty v2, v1.3 and Parked containers retire. Next is moving vehicles
+  (#324) and the remaining alerts/vehicle panels (#13), then route tracing
+  (#251), then other-times design (#233) and implementation (#11). Joint
+  lettering, ground upgrades, sharing and broader QA work wait in Later;
+  #12 stays explicitly off the roadmap. The verified Southmoor fix #308
+  closes on #318's merged fix and scoped Mac check. The old launch plan
+  #129 closes as superseded by the live continuous map, with its original
+  acceptance explicitly incomplete. All ten Parked rechecks, #159/#160/#161,
+  #323's remaining evidence and #286/#288's phone checks stay open; no
+  acceptance requirement is waived and no release tag is authorized. Reason:
+  the continuous map launched December 5 and line stops/arrivals shipped
+  December 6, so the work lists should describe what remains on that map.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
