@@ -35,7 +35,9 @@ The code knows how to draw *kinds* of things, never *specific* things.
 - **Frequency is recomputed on every build** from whatever schedule RTD
   currently publishes. Representative dates (a typical weekday, Saturday, and
   Sunday) are chosen from the feed's own calendar, skipping holidays and
-  one-off exceptions, so a new runboard needs no configuration. Live is
+  one-off exceptions, so a new runboard needs no configuration. They come
+  from the schedule in effect when the map is built, not one the feed carries
+  for later. Live is
   worked out in the page from the published schedule and calendar, so the
   time of day, holidays, and service changes need no configuration either.
 
