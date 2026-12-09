@@ -2036,6 +2036,19 @@
   the continuous map launched December 5 and line stops/arrivals shipped
   December 6, so the work lists should describe what remains on that map.
 
+- 2026-12-08: Where an airport bus shares a street with the express, draw
+  them side by side, replacing "the street stays rose" (Chris adopted it,
+  ask set ff-ab). Folding one coloured service inside another hid the bus
+  to the airport for the whole shared run; ink buses sharing a street stay
+  one line. Checked on the maps themselves for that question:
+  [TriMet Frequent Service](https://www.tri-met.org/maps/pdf/frequentservice.pdf)
+  (FX2 keeps its own line beside MAX),
+  [Metro Transit METRO, Dec 2025](https://www.metrotransit.org/media/ns4igy1k/metro_diagrammap.pdf)
+  (C and D, Gold and B, run parallel) and
+  [Halifax, effective 2026-11-30](https://www.halifax.ca/sites/default/files/documents/transportation/halifax-transit/halifax-transit-system-map-effective-nov-30-2026.pdf)
+  (plain routes bundle, Regional Express keeps its own style). RTD's own
+  Rail and Flatiron Flyer map (May 2022) drew FF as its own line.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

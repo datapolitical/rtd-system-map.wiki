@@ -372,7 +372,14 @@ How it is built:
   the airport train. Where it runs often it gets the same dashed spine as
   the express; along it, a small plane seen from above, nose along the line,
   on a disc of ground. Where an airport bus shares a street with the
-  express, the street stays rose. A tap says "Airport bus", never RTD's
+  express, they are two lines side by side, as rail lines are (#346): the
+  express (with its shields and the street's other routes) stays where it
+  is, and the airport buses ride beside it, a rail gap of ground away, in
+  their own indigo with their planes. Each line's width comes from its own
+  frequency in RTD's schedule, and neither is drawn wider than the street it
+  splits. Which streets pair follows from the data, never a corridor list.
+  Ink buses sharing a street, one box of numbers per street and buses under
+  rail are unchanged. A tap says "Airport bus", never RTD's
   category name. The shields and planes are placed before the labels, so
   labels and stop names keep clear of them, and they never stack.
 - **Every route is drawn.** A bus street too short to read at a sheet's scale
