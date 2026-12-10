@@ -354,6 +354,18 @@ network…" line at once; transit lines draw as soon as they arrive, even
 before every basemap tile is in. The attribution is a small "i" button on
 phones, not a full-width bar.
 
+The shipped MapLibre 6.19.0 bundles use class static blocks, which Safari
+on iOS first supported in 16.4.
+[WebKit release notes](https://webkit.org/blog/13966/webkit-features-in-safari-16-4/).
+
+If the map's startup module fails, the loading sketch stops and the status
+line says so. A parse error means the browser is too old to run the map, so
+the line asks the rider to update their device or open the map on a newer
+one; any other failure asks the rider to reload. The choice follows the
+failure itself, never the user-agent version, so it covers any browser too
+old to parse the bundle, not only older iOS. A different vendor build for
+iOS 15 would still need device verification (#275).
+
 ---
 
 This page is the "Interface" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#interface).

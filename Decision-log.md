@@ -2012,6 +2012,14 @@
   ground metres so streets only split as the map zooms in. The page still
   keeps its own copies of five sizes until the lettering plan (#234) gives
   it the build's tables.
+- 2026-11-27: Replace the loading sketch with an update message when the
+  current map bundle fails to start on older iOS (#275). On an iPhone 7 with
+  iOS 15.8.4, MapLibre's class static blocks stopped the page before the map
+  could start. The page decides what to say from the failure itself — a parse
+  error means the browser is too old to run the map, anything else asks to
+  reload — not from the user-agent version, so the message is honest for any
+  browser, not only iOS. A Safari 15-targeted build still needs device
+  verification.
 - 2026-11-28: The whole-district fit leaves room for the search bar as well as the sheet buttons, and
   centres the frame in the band between them (public/js/sheets/fit.js; #285, #211). Before, only the
   buttons were counted, so on a short phone (iPhone SE) the north end ran under the search bar. The
