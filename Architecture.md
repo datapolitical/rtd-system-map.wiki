@@ -20,7 +20,7 @@ RTD GTFS ──────────────────────┼�
   Live tiers are computed in the page from the schedule summary and the
   clock, so the server never does per-visitor work. The relay is one Durable
   Object that polls RTD while anyone has Live on and pushes to every page
-  over WebSockets, so RTD sees at most four requests a minute however many
+  over WebSockets, so RTD sees at most a few dozen requests a minute however many
   people are watching, and the site's cost is a request per connection, not
   per poll (see "Live data").
 - MapLibre GL JS for the map, plain ES modules, no framework. MapLibre
