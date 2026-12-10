@@ -1,3 +1,22 @@
+- 2026-12-09: Mac verification of Live 1 found missing bus numbers at 14.5,
+  two visible Union Station train arrows without letters, a retained snapshot
+  after opt-out, warnings over the stop-group key, and lost first-activation
+  focus. Vehicle numbers now have a fractional layer gate; train letters stay
+  on their arrows; opting out clears positions; status changes reposition
+  the key and retain words through fading; lazy initialization keeps the
+  button enabled. Theme styles retain the Live source rather than removing
+  and recreating it. The priorities are identifiable vehicles, honest
+  freshness and readable controls; the same rules apply everywhere.
+
+- 2026-12-09: Live 1 (#324) puts the always-available pill below search and
+  keeps last-known positions when the feed goes stale, with the age on the
+  pill, a dim, still dot, and a persistent warning. Correctness and a calm map
+  take priority: never suggest an old position is moving now, never let a
+  zoom hint conceal a feed failure, and keep usual schedule widths until
+  Live 2 implements the 90-minute redraw. This follows the progressive zoom
+  detail and single-map approach described above for TransLink and TriMet;
+  no new network facts are set by hand.
+
 - 2026-12-09: The hourly check (Rule 2) now also alerts when a schedule the
   feed already carried takes effect, so the map is rebuilt on the change date
   even though the feed bytes are unchanged (issue #357). It reads the live
