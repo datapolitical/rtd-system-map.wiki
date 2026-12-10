@@ -2059,6 +2059,11 @@
   (plain routes bundle, Regional Express keeps its own style). RTD's own
   Rail and Flatiron Flyer map (May 2022) drew FF as its own line.
 
+- 2026-12-09: The express is drawn over rail from zoom 12 (#348): under rail it
+  was hidden for about 250 m into Union Station and never met the mark. Ink
+  buses stay under rail. Below zoom 12 it stays under rail (a knot across
+  the rail fan in the trial); revisit if the zoom 10 to 11 overview needs it.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).

@@ -378,8 +378,12 @@ How it is built:
   their own indigo with their planes. Each line's width comes from its own
   frequency in RTD's schedule, and neither is drawn wider than the street it
   splits. Which streets pair follows from the data, never a corridor list.
-  Ink buses sharing a street, one box of numbers per street and buses under
-  rail are unchanged. A tap says "Airport bus", never RTD's
+  Ink buses sharing a street, one box of numbers per street and ink buses
+  under rail are unchanged. The express alone (a coloured named service) is
+  drawn again over rail from the third sheet (zoom 12) on a rim of ground,
+  below the stations, so it runs on to its station's mark instead of
+  vanishing under the tracks (#348); further out it stays under rail, where
+  drawn over it made a knot across the rail fan. A tap says "Airport bus", never RTD's
   category name. The shields and planes are placed before the labels, so
   labels and stop names keep clear of them, and they never stack.
 - **Every route is drawn.** A bus street too short to read at a sheet's scale
