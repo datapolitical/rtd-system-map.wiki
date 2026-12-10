@@ -1877,6 +1877,10 @@
   after the publish check, and a merge publishes nothing. Reason: the built
   files were most of what each pull request changed, and Cloudflare's build
   only re-checked what mini had already built.
+- 2026-12-10: The build no longer writes the loading pictures in
+  `public/poster/` (the page stopped asking for them in #249); the poster step
+  still records the opening view, fingerprints, early tiles and programs.
+  Reason: dead output uploaded and kept on disk for nothing (#250).
 - 2026-11-27: Live, the route panel and route tracing, stop and station
   panels with next departures and alerts, and search come to today's sheets
   first, in a new milestone, v1.3 (#162, #13, #22, #238), built so the

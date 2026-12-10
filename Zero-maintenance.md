@@ -96,8 +96,8 @@ when we choose   npm run build:data on our machine (download, checks, sheets,
   in between. Each new map is built here, its pictures checked, and anything
   the new data draws badly fixed before it is committed. The alert says what
   changed and is sent once per change.
-- The data is built here and uploaded, not committed (`public/data/`, with the
-  loading pictures in `public/poster/`; `public/index.html` is committed).
+- The data is built here and uploaded, not committed (`public/data/`;
+  `public/index.html` is committed).
   `npm run deploy` runs the publish check (`npm run build`,
   `scripts/publish-check.mjs`), which downloads nothing, and uploads
   `public/` to Cloudflare Pages with wrangler; a merge publishes nothing. It

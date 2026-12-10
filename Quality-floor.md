@@ -91,12 +91,11 @@
     the built rail lines, the opening view and the map's colour rule
     (`railInk`), as part of the build's picture step; the publish check
     fails if it is not of the built lines. A link to another view gets the
-    line on plain ground. The build still takes the pictures of the
-    opening view (`scripts/poster.mjs`, `public/poster/`): the same step
-    records the opening view and its tile zooms (`data-view`,
-    `data-early`), the drawing programs, and the drawing and ground
-    fingerprints the publish check reads, but the page no longer shows or
-    asks for the pictures.
+    line on plain ground. The build no longer takes loading pictures of
+    the opening view (the page stopped asking for them in #249; stopped
+    writing them in #250): `scripts/poster.mjs` still records the opening
+    view and its tile zooms (`data-view`, `data-early`), the drawing
+    programs, and the drawing and ground fingerprints the publish check reads.
   - MapLibre and the Overpass font are served from the site itself: no extra
     connections to a CDN or Google before the map can start.
   - Symbols are drawn on canvases kept in memory, not on the GPU
