@@ -53,8 +53,14 @@
     opening view waited for them. The glyphs are served as protobuf so
     Cloudflare compresses them (`public/_headers`). Measured 2026-11-12 on slow 4G (390 px phone, 4x
     CPU): drawn at 5.9 s, was 8.9 s; opening view settled at 6.5 s, was 12 s.
-  - The page stages nearby drawings' tiles in MapLibre as soon as their
-    tile zooms can cover the view. It keeps staging while the camera moves.
+  - The opening requests only the visible drawing's tiles, except a whole-district
+    opening also prepares its first local drawing for lettering coverage during
+    a fast cold zoom. Opening preload
+    responses are shared by all their sources, with a separate transferable
+    buffer for each consumer. The page stages nearby drawings' tiles in
+    MapLibre while the camera moves, as soon as their tile zooms can cover
+    the view. The first-visit offline handoff reads tiles only from the HTTP
+    cache; an absent entry waits for a later controlled request.
     At a drawing boundary, the outgoing lines and labels stay together until
     the incoming transit and streets cover the viewport. Only one drawing
     contributes transit, streets and label placement in a frame. If a fast move outgrows the

@@ -2112,6 +2112,14 @@
   buses stay under rail. Below zoom 12 it stays under rail (a knot across
   the rail fan in the trial); revisit if the zoom 10 to 11 overview needs it.
 
+- 2026-12-10: First-visit tile requests (#194): share opening preload bytes
+  across tile sources without transferring away the saved buffer; stage
+  neighbouring drawings only during camera movement or an unfinished handoff.
+  The whole-district drawing still prepares its first local lettering fallback
+  before a fast cold zoom; it is required coverage, not a speculative next view.
+  The offline tile handoff uses HTTP-cache-only reads so registration cannot
+  download the same tile again. Opening glyph, tile and shader preparation stays.
+
 ---
 
 This page is the "Decision log" section of DESIGN.md. [Edit it there](https://github.com/datapolitical/rtd-system-map/blob/main/DESIGN.md#decision-log).
