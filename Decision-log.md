@@ -2118,6 +2118,17 @@
   (plain routes bundle, Regional Express keeps its own style). RTD's own
   Rail and Flatiron Flyer map (May 2022) drew FF as its own line.
 
+- 2026-12-09: Live shows every vehicle at every zoom: small heading dots
+  growing into today's pins with no jump at zoom 12 (bus numbers from 12,
+  train letters from 9.75); tapping Live never moves the camera; vehicles
+  jump to each new position. A line-fade multiplier (default 1) is built
+  for Chris to judge from review captures before it is set.
+- 2026-12-10: Chris saw the first fade review and found the zoomed-out dots read
+  as dirt and the pins heavy, with numbers on station and place names; its
+  pictures also used invented vehicle positions. Dots now have their own
+  crisper image with a long heading tip; the pin is lighter; each number picks
+  the side of its pin clear of map labels (`live-numbers.js`). Review pictures
+  use real vehicle positions recorded from the relay, never scattered ones.
 - 2026-12-09: The express is drawn over rail from zoom 12 (#348): under rail it
   was hidden for about 250 m into Union Station and never met the mark. Ink
   buses stay under rail. Below zoom 12 it stays under rail (a knot across
