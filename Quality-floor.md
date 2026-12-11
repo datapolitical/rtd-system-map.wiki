@@ -44,6 +44,15 @@
     naming a route checks it against the routes `sheets.json` lists.
     Every tile, the sheets' and the ground's, comes from the site itself and
     is fetched by the page (`addProtocol`), so the service worker sees it.
+    After integer tile rounding, the build omits consecutive equal vertices
+    from bus and rail strokes and picked route lines (#193), just as
+    MapLibre's line parser does. Solid rail paths also omit exactly collinear
+    interior points that continue in the same direction: endpoints, bends,
+    reversals and separate parts stay put, with no tolerance or precision
+    change. Bus paths retain their collinear points because they carry dashes
+    and along-line symbols. All properties, features and separate label paths
+    are retained. Rail and bus collision reservations, shields and plane
+    symbols are included in the before/after pixel checks.
     Its HTML asks at once for the modules, `meta.json` and `sheets.json`,
     and a script in its head fetches the opening view's tiles, which the
     poster names (`data-early`), before the map is made. The glyphs the opening view letters

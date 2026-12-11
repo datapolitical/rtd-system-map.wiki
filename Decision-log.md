@@ -1,3 +1,14 @@
+- 2026-12-10: Tile building omits consecutive equal integer vertices from
+  bus, rail and picked route paths (#193). MapLibre already skips those before
+  drawing lines; removing them before protobuf encoding saves download and
+  parsing work. The measured duplicate-only saving was tiny (sheet 4: 188 raw
+  bytes), so solid rail paths also omit interior vertices exactly on the
+  segment between their neighbors. Bends, reversals, precision, properties
+  and separate label paths stay unchanged; bus collinear points are retained
+  for dash and symbol placement. Rail collision reservations and bus symbols
+  need pixel verification. The existing area-based tiles and separate picked
+  route tiles remain the main remedy for the original whole-sheet payload.
+
 - 2026-12-09: Live 2a (#369) draws the next 90 minutes: per-route tiers from
   the departures tables and the feed's calendar (no schedule summary build
   was added; one series per pattern stands for its trips), bus streets at
