@@ -56,7 +56,20 @@ map for right now:
   - Tapping a mark shows RTD's text.
   - Only alerts in effect now that change service are drawn. The rest are in
     the panels.
-  - A line whose alert stops all its service draws as not running.
+  - A line whose alert stops all its service draws as not running, but only
+    when RTD's alert names the line itself (not one trip, stop or direction
+    of it) and is in effect now. A canceled trip leaves its line drawn
+    normally, with its alert mark.
+  - An elevator badge needs the alert's headline to be about the elevator; a
+    closure that only says to use one stays a closure.
+  - Marks go under place and station names, which are never covered. A line's
+    mark always draws; its tag (the route) shows where there is room, so the
+    whole-metro view shows a warning on each affected line and the letters
+    appear as the map zooms in.
+  - The alert's link is offered only if it is https. The popup's styling is
+    its own: other popups look the same with Live off.
+  - "Live alerts aren't loading" shows only when positions are fine and there
+    are alerts on the map; late or missing positions come first.
 
 While Live is on, the button reads "Live, just now" with the live mark: the
 age of the positions shown, never a clock time. Under 30 seconds old it says
