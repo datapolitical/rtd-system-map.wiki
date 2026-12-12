@@ -543,9 +543,9 @@ closes its socket and reconnects, getting the current state at once, when it's
 looked at again. A dropped connection is reopened with a growing wait, up to
 half a minute, spread so a relay restart isn't met by every page at once.
 Predictions (TripUpdate) are not relayed yet; they will be asked for per stop
-over the same socket while a stop or station panel is open. Vehicles glide
-between updates, while the map moves too, unless the user prefers reduced
-motion ("Smooth in use"). A vehicle whose own
+over the same socket while a stop or station panel is open. Vehicles jump
+to each update, updates landing while the map moves too; there is no movement
+between reports ("Smooth in use"). A vehicle whose own
 report is more than two minutes old is not drawn, and when the newest feed the
 relay has is that old, Live says positions aren't loading and shows the map
 without them. A departure is called live only when it comes from a prediction.

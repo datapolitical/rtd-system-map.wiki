@@ -31,16 +31,12 @@
   - The buses keep moving while the map is panned or zoomed (Chris,
     2026-12-12: "I think the buses should move while you're panning, if
     that's possible, to do well"). Each feed update lands at once, in the
-    middle of a gesture too; nothing waits for the map to stop. A vehicle on
-    or near the screen glides to its newly reported position over about a
-    second, along a straight line between two reports. It never runs ahead of
-    what RTD reported (Principle 1). Off-screen vehicles jump, and so does
-    every vehicle when the rider prefers reduced motion. The glide must not
-    redraw every vehicle on every frame (Classic did, with `setData`): it
-    updates only the moving vehicles near the view (MapLibre's
-    `updateData`), or moves them on the GPU. It holds the budgets above. If
-    it can't on the slowed CPU, vehicles jump instead, and updates still
-    land mid-pan.
+  middle of a gesture too; nothing waits for the map to stop. A vehicle
+  jumps to its newly reported position: no glide, tween or easing between
+  two reported positions, for any vehicle, on or off screen (Chris,
+  2026-12-12: artificial movement misrepresents where the vehicle really
+  is; Principle 1). "Smooth in use" means the map answers the rider's
+  fingers smoothly, not that vehicles animate.
   - Measured by the interaction check (#471): phone size, CPU slowed 4x, the
     Mac's GPU; scripted pans and zooms in Network, Live and Go downtown, a
     minute of refreshes, and entering Go. It reports long tasks, dropped

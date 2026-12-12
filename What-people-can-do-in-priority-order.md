@@ -78,8 +78,10 @@ map for right now:
 - **Vehicles:** every vehicle is on the map at every zoom while Live is on
   (2026-12-09): small heading dots when zoomed out, growing without a jump
   into the usual pins; bus route numbers from zoom 12, train letters from
-  9.75. Vehicles keep moving while the map is panned or zoomed, and glide
-  to each newly reported position (2026-12-12; "Smooth in use"). A fade
+  9.75. Vehicles jump to each newly reported position — no glide, tween or
+  easing between reports, in Live, Go or anywhere (2026-12-12; "Smooth in
+  use"). Feed updates still land while the map is panned or zoomed, and
+  off-screen vehicles are drawn. A fade
   multiplier on route-line opacity (default 1, no fade) sits on top of the
   Live line drawing; Chris picks its value from review captures. Tapping
   Live never moves the camera. The dots are drawn at their own size (about
@@ -160,8 +162,8 @@ positions. Old positions stay in place with their age and a persistent plain
 warning, rather than silently disappearing. A loading/failure warning replaces
 zoom guidance until the feed recovers. The zoom guidance waits 600 ms after
 zooming stops and fades after seven seconds; panning does not repeat it.
-Arrows glide only between reported positions (700 ms), with no extrapolation;
-reduced motion disables the glide and pulse. Their rim separates vehicles
+Arrows jump to each reported position, with no extrapolation and no movement
+between reports; reduced motion disables the pulse. Their rim separates vehicles
 from the network in both themes; trains carry an upright route letter, and
 bus numbers yield to each other when they overlap.
 Each visible train keeps its upright letter with its arrow, even where

@@ -174,7 +174,7 @@
    Started 2026-11-07: the relay (a Durable Object, see "Live data"), the
    Live button, and vehicles on the map: trains from zoom 9.75 (at first 11) in their line's
    color with the letter from 12.5, buses from 13 with the number from 16
-   (14.5 since step 5), gliding between updates; a tap on a vehicle opens its route; Live is
+   (14.5 since step 5), jumping to each reported position; a tap on a vehicle opens its route; Live is
    remembered between visits; stale or missing positions are said so. The
    build learns the realtime route names. Not done: the schedule summary and
    live tiers, the not-running hairlines, the key's time choices, alerts on
