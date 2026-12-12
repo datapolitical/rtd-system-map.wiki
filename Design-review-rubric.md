@@ -12,9 +12,12 @@ at `/zoom/`, both modes, over 12–14 including fractional samples and both
 sides of drawing boundaries. Classic's older fractional views are historical
 only. Include data-derived hub/shared-track/terminal examples, reproducible
 unfamiliar samples and the affected place. Judge the worst view, not the best.
-See [evaluation scope and evidence](https://github.com/datapolitical/rtd-system-map/blob/main/docs/evaluation.md).
+See [evaluation scope and evidence](https://github.com/datapolitical/rtd-system-map/blob/main/docs/evaluation.md). A change to Live,
+Go, panning, zooming or the modes is also judged in motion: the interaction
+check's numbers (#471) and a phone-size screen recording of the pans and the
+mode switch.
 
-**The gates.** Two things are not scored. They pass or fail (Chris,
+**The gates.** Three things are not scored. They pass or fail (Chris,
 2026-11-10: a score of "poster quality" means nothing for accuracy or
 contrast, and two reviewers gave the same build's accuracy 2 and 0).
 
@@ -22,8 +25,9 @@ contrast, and two reviewers gave the same build's accuracy 2 and 0).
 |---|---|---|
 | Accurate | 1 (It looks designed, within reason; Data) | A measured check fails (a line on the wrong street or past a station, a data cross-check), or a reviewer cites a capture that says something false. |
 | Legible | 2 (Quality floor; Dark mode) | A measured check fails (text under 4.5:1, or an essential line under 3:1, on what it sits on, in either theme), or a reviewer cites a capture of a word or mark that can't be read. |
+| Smooth | 2 (Quality floor: Smooth in use) | The interaction check is over budget (a long task during a pan or zoom, a refresh over one frame, more than one camera move entering a mode, a vehicle just off screen not drawn), or a reviewer cites a recording of lag, a marker popping in after a pan, or a tap that doesn't answer at once. |
 
-Where a check doesn't exist yet, the cited capture decides.
+Where a check doesn't exist yet, the cited capture or recording decides.
 
 **The scores.** The ten rows below are judged, 0 to 3. 0: broken or wrong.
 1: works, but looks careless or accidental. 2: good; nothing a rider would
@@ -55,7 +59,7 @@ rows. Three of them measured what a row already did, so simplicity is now
 part of Drawn on purpose, balance part of Calm and harmony part of Gorgeous;
 coherence and topographicity are rows of their own.
 
-**The test.** A version passes when both gates pass, no row is below 2, and
+**The test.** A version passes when all three gates pass, no row is below 2, and
 Gorgeous is at least 2 (aimed at 3). A pass is not a finish: the lowest row
 is named as the next work.
 

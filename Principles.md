@@ -5,8 +5,13 @@ the detail.
 1. **Nothing a rider acts on is wrong:** which line, which station, how
    often, where it goes. A drawing may be tidied; a fact may not ("It looks
    designed" under "Objective", ["Zero maintenance"](Zero-maintenance), "Data").
-2. **Everything can be read:** contrast and size, in light and in dark, on a
-   phone (["Quality floor"](Quality-floor), ["Dark mode"](Map-design#dark-mode), "Phones first").
+2. **It is a pleasure to use, and everything can be read.** Second only to
+   the facts (Chris, 2026-12-12: "UX is the most important thing other than
+   it being informationally accurate"). Every pan, zoom and tap answers at
+   once and stays smooth on a mid-range phone; whatever a rider pans or zooms
+   to is already drawn; nothing makes them wait, hunt or tap twice. Contrast
+   and size hold in light and in dark, on a phone (["Quality floor"](Quality-floor), "Smooth
+   in use", ["Dark mode"](Map-design#dark-mode), "Phones first").
 3. **How often service comes is obvious at a glance.** It is the map's main
    job, and the lines carry it ("Objective", "Frequency and schedules",
    "Hierarchy").
@@ -25,6 +30,14 @@ where a line can't: DENVER and AURORA are not drawn in a phone's "Whole
 network" view, where no clear spot is near enough. And a clean drawing wins
 over the surveyed geometry (6) only until it would put a line on another
 street or past a station (1).
+
+"Looks great" means the whole experience, not a still picture (Chris,
+2026-12-12: "When I say that the design needs to look great, I am also
+talking about the user experience more broadly"). How the map moves,
+responds and loads is part of its design, and a capture can't show it. So
+anything that runs while the map is in use (Live, Go, panning, zooming, a
+mode switch) is measured in motion as well as looked at ("Smooth in use"
+under ["Quality floor"](Quality-floor); the Smooth gate in ["Design review rubric"](Design-review-rubric)).
 
 The design review rubric scores a change against these (see ["Design review
 rubric"](Design-review-rubric)).

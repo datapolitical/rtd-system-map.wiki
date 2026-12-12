@@ -12,6 +12,27 @@
   is explained in #117. The browser report also records cropped names as
   information; cropping at screen edges and controls is expected while
   panning a fixed drawing.
+- **Smooth in use:** once the map is up, it never makes a rider wait
+  (Principle 2). The benchmark is the departures map Chris uses: each bus
+  there is a page element that slides with the map, so a pan runs none of its
+  code. This map must feel at least as smooth.
+  - Nothing we run is tied to the camera while it moves. Live and Go draw
+    every vehicle they know about in the map's own layers, off screen too, so
+    panning onto a bus finds it already there. Choosing what to draw from the
+    view and redrawing after each pan is not allowed. Anything that depends
+    on zoom (a marker's size, which marker) is a style expression, not code
+    run on `move`.
+  - A Live or Go refresh (every 5 s) costs under one frame (16 ms) of
+    main-thread time with the CPU slowed 4x, and one timer drives both, so
+    the map redraws once per update.
+  - During a pan or zoom no task of ours runs over 50 ms (the browser's own
+    "long task"); once it stops, the settling work stays under one frame.
+  - Entering a mode settles in one camera move.
+  - Measured by the interaction check (#471): phone size, CPU slowed 4x, the
+    Mac's GPU; scripted pans and zooms in Network, Live and Go downtown, a
+    minute of refreshes, and entering Go. It reports long tasks, dropped
+    frames and each refresh's cost. A change to Live, Go, panning, zooming or
+    the modes runs it before merging; a result over budget fails.
 - **Speed:** a usable map in under 2 seconds on a mid-range phone over
   typical 4G (170 ms latency, 9 Mbps, a 4x slower CPU), with slow 4G (150 ms,
   1.6 Mbps) as a stretch. Measured 2026-11-05 on a 390 px phone: line-end
