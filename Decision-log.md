@@ -1,3 +1,40 @@
+- 2026-12-11: Go, names after leaving it (#400): a name that a Go marker
+  pushed to the other side of its station stays there after Go is left, until
+  the map is moved enough to place it afresh (the map library keeps a name
+  where it last was while that place is free). Chris chose to merge as is,
+  over blinking every name off and on when leaving Go, or letting markers sit
+  on names. Lines, stops, vehicles and controls come back exactly.
+- 2026-12-11: Go made calm (#400), picked by Chris from real-data pictures
+  after "easy to read at a glance ... not too crowded" and "time and distance
+  somewhere else on the screen": one list at the bottom instead of the top
+  line, chips and stop cards (the same buses were listed three times); a quiet
+  map; markers with nothing beside them, and his note "Your markers are not as
+  compact as the ones from the other departures map. I think we can do a lot
+  better", so they are about two thirds the size; the search as "a little mini
+  version with just a magnifying glass in a circle" at the top right that
+  "expand[s] when you tap it". Network and Live are unchanged.
+- 2026-12-11: Around me now (#400), picked by Chris from pictures: look A,
+  "Around you (map first)"; switch S1, a segmented control at the top; and, for
+  the camera, his note: "Instead, let's add a third option up top and call it
+  Go, and that's what you use when you're trying to catch a bus. And change
+  Now to Live." So the modes are Network | Live | Go (Live is today's Live
+  under its name; Go is look A for catching a bus). Go entering centres on the
+  rider once and never fights a pan; its predictions come from RTD where the
+  feed has them and say "est." otherwise; the share link holds the mode and
+  never the rider's position. Later the same day, on how the vehicles look in
+  Go: "No, I want them to look like the way they do in the other map where the
+  vehicles numbers are inside. Like I want it to be a special color and all of
+  that, not just black thing with a highlight." So approaching vehicles are
+  coloured pills with the number inside and a heading tip. Chris then chose
+  from pictures how Go's time labels sit, answering "other" with a screenshot
+  of another live map (kept in the references folder, not this repo): no
+  time or distance labels beside the vehicles on the map (the chips carry
+  the times); vehicles are solid pills with the number inside and a white,
+  dark-edged pointer on the side they are heading; colour by service; pills
+  may overlap a little rather than hide (so no "+N" merging). Pills and
+  pointers draw above map names, which yield. See ["2. Live:
+  what's running now"](What-people-can-do-in-priority-order#2-live-whats-running-now).
+
 - 2026-12-10: Tile building omits consecutive equal integer vertices from
   bus, rail and picked route paths (#193). MapLibre already skips those before
   drawing lines; removing them before protobuf encoding saves download and

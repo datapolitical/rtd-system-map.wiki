@@ -274,7 +274,9 @@ The page rewrites it in place when movement ends or a route is picked.
 Opening it restores the same view and optional route card. Closing the card
 clears the pick. A plain visit keeps its plain address until the view changes.
 An address that names no view or a centre off the map opens the default
-view. Routes removed from the build are dropped from old links.
+view. Routes removed from the build are dropped from old links. A mode other
+than Network follows the view as `?mode=live` or `?mode=go` (#400); Go's rider
+position is never written.
 
 ## Link preview
 
