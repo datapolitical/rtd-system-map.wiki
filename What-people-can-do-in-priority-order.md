@@ -78,7 +78,8 @@ map for right now:
 - **Vehicles:** every vehicle is on the map at every zoom while Live is on
   (2026-12-09): small heading dots when zoomed out, growing without a jump
   into the usual pins; bus route numbers from zoom 12, train letters from
-  9.75. Vehicles jump to each new position rather than gliding. A fade
+  9.75. Vehicles keep moving while the map is panned or zoomed, and glide
+  to each newly reported position (2026-12-12; "Smooth in use"). A fade
   multiplier on route-line opacity (default 1, no fade) sits on top of the
   Live line drawing; Chris picks its value from review captures. Tapping
   Live never moves the camera. The dots are drawn at their own size (about

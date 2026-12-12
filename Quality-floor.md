@@ -28,10 +28,23 @@
   - During a pan or zoom no task of ours runs over 50 ms (the browser's own
     "long task"); once it stops, the settling work stays under one frame.
   - Entering a mode settles in one camera move.
+  - The buses keep moving while the map is panned or zoomed (Chris,
+    2026-12-12: "I think the buses should move while you're panning, if
+    that's possible, to do well"). Each feed update lands at once, in the
+    middle of a gesture too; nothing waits for the map to stop. A vehicle on
+    or near the screen glides to its newly reported position over about a
+    second, along a straight line between two reports. It never runs ahead of
+    what RTD reported (Principle 1). Off-screen vehicles jump, and so does
+    every vehicle when the rider prefers reduced motion. The glide must not
+    redraw every vehicle on every frame (Classic did, with `setData`): it
+    updates only the moving vehicles near the view (MapLibre's
+    `updateData`), or moves them on the GPU. It holds the budgets above. If
+    it can't on the slowed CPU, vehicles jump instead, and updates still
+    land mid-pan.
   - Measured by the interaction check (#471): phone size, CPU slowed 4x, the
     Mac's GPU; scripted pans and zooms in Network, Live and Go downtown, a
     minute of refreshes, and entering Go. It reports long tasks, dropped
-    frames and each refresh's cost. A change to Live, Go, panning, zooming or
+    frames, each refresh's cost, and whether vehicles moved during a pan. A change to Live, Go, panning, zooming or
     the modes runs it before merging; a result over budget fails.
 - **Speed:** a usable map in under 2 seconds on a mid-range phone over
   typical 4G (170 ms latency, 9 Mbps, a 4x slower CPU), with slow 4G (150 ms,

@@ -544,7 +544,8 @@ looked at again. A dropped connection is reopened with a growing wait, up to
 half a minute, spread so a relay restart isn't met by every page at once.
 Predictions (TripUpdate) are not relayed yet; they will be asked for per stop
 over the same socket while a stop or station panel is open. Vehicles glide
-between updates unless the user prefers reduced motion. A vehicle whose own
+between updates, while the map moves too, unless the user prefers reduced
+motion ("Smooth in use"). A vehicle whose own
 report is more than two minutes old is not drawn, and when the newest feed the
 relay has is that old, Live says positions aren't loading and shows the map
 without them. A departure is called live only when it comes from a prediction.
