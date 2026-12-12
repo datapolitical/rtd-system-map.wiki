@@ -12,7 +12,7 @@
 This is the source of truth for what this site is, who it is for, and how it
 should look and behave. Read it before changing the map, the interface, or the
 data pipeline. When a decision changes, update this file and add a line to the
-decision log at the bottom.
+decision log in [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md).
 
 The deployed front page zooms continuously from the whole district to street
 detail, using the build's drawings at several scales (["Five sheets"](Five-sheets)). Old
