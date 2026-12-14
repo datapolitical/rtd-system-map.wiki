@@ -1,4 +1,4 @@
-Moved verbatim to [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md); add new entries there.
+Moved verbatim to the built [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md); add new entries as a file in docs/decisions/.
 
 ---
 
