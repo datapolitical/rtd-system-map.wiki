@@ -10,7 +10,8 @@ route RTD runs, drawn by how often it comes on a typical weekday, 9am to 3pm:
 - Rail lines are the strongest element, in their official colors.
 
 Rail lines carry their letter, and stations their name, where it can be read
-as theirs (see ["Map design"](Map-design)). Bus lines carry no number yet (see ["Bus
+as theirs (see ["Map design"](Map-design)). Bus streets carry no number at this view;
+from zoom 12 each carries the list of its routes beside it (see ["Bus
 routes"](Map-design#bus-routes), "Numbers").
 Stations without trains for now are drawn gray (see "Station service").
 

@@ -86,7 +86,8 @@ Live is off. Where the map opens is the first of these that applies:
 1. **A shared link** opens on what it shares, and nothing moves it.
 2. **Your location, if the browser already allows it.** The map opens on
    you at zoom 13.5 (about a 20-minute walk each way), with your blue dot.
-   The bus lines around you carry no numbers yet (see ["Bus routes"](Map-design#bus-routes),
+   The bus lines around you are numbered from zoom 12, so at 13.5 they
+   already carry their routes beside the street (see ["Bus routes"](Map-design#bus-routes),
    "Numbers"). The page never asks for your location
    on load: it checks the permission, and only an existing "allowed" counts.
    If you've started using the map before the position arrives, or you're
@@ -133,7 +134,7 @@ Without a card or a caption, the first screen answers:
 
 - **What the network is:** every line in view, drawn by how often it comes.
 - **What each line is:** rail letters along the lines. Bus lines are not
-  numbered yet (see ["Bus routes"](Map-design#bus-routes), "Numbers").
+  numbered at this zoom (from 12 they are; see ["Bus routes"](Map-design#bus-routes), "Numbers").
 - **Where the stations are, and what they're called.**
 - **Where things are:** city and town names, kept quiet and off the lines.
 - **That there's more:** the "Whole network" button.

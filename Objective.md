@@ -28,18 +28,22 @@ specialize only after seeing what people actually do.
 street, at every zoom, by the line's weight. And which routes run on it,
 without a tap, from the zoom where a rider is choosing a bus (Chris,
 2026-11-10: the map must show which route is which, at the appropriate zoom
-level). The first is drawn. The second is not yet: three ways of numbering
-the lines failed (see ["Bus routes"](Map-design#bus-routes), "Numbers"), and the scheme and its zoom
-are still to be found (#7).
+level). The first is drawn at every zoom. The second is drawn from zoom
+12: each bus street's routes are named beside the street, without a tap,
+and from zoom 14 the street's name may lead that list (see ["Bus routes"](Map-design#bus-routes),
+"Numbers"). Below 12, a tap says which route a line is. Three earlier ways
+of numbering the lines failed and were pulled (see ["Bus routes"](Map-design#bus-routes),
+"Numbers").
 
 **Name what can be read as named.** A train line carries its letter along
 it, so any line on screen can be told from the others; a station is named
-where its name can sit beside it; a bus route is named where its number can
-be tied to one line or one street, and until a way of doing that passes
-review it is named by a tap. A label goes on the map only where a reader can
-tell at a glance what it belongs to. Bus numbers along shared streets were
-tried three ways and failed that test, so the map carries none today, not an
-ambiguous one (see ["Map design"](Map-design)). Comparing V2 with other agencies'
+where its name can sit beside it; a bus street is named, from zoom 12, by
+the list of its routes beside it — tied to that one street, and from zoom
+14 that street's name may lead the list. A label goes on the map only where a
+reader can tell at a glance what it belongs to. Three earlier ways of numbering
+shared streets failed that test and were pulled (see ["Bus routes"](Map-design#bus-routes),
+"Numbers"); below zoom 12, where no number is drawn, a tap names the route,
+not an ambiguous label (see ["Map design"](Map-design)). Comparing V2 with other agencies'
 maps had found unnamed lines its biggest gap (see ["Why"](Why)); a week of
 screenshots found labels that couldn't be tied to their lines a worse one.
 
