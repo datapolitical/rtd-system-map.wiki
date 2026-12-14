@@ -22,11 +22,11 @@
 This is the source of truth for what this site is, who it is for, and how it
 should look and behave. Search it before changing the map, the interface, or
 the data pipeline. When a decision changes, update this file and add a line to
-the decision log in [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md).
+the decision log in [docs/decisions/](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decisions/).
 
 The design record is four documents (#68): [the principles](https://github.com/datapolitical/rtd-system-map/blob/main/docs/principles.md)
 (six priorities, in order), this file (the specification), the
-[decision log](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md) (what was decided, and why), and
+[decision log](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decisions/) (what was decided, and why), and
 [measurements](https://github.com/datapolitical/rtd-system-map/blob/main/docs/measurements.md) (what was measured, milestone by
 milestone). Update the one a change belongs to; this file stays the
 specification.
@@ -60,7 +60,7 @@ earlier design stages or planned features.
 - [Unattended work](Unattended-work) — the maintainer's agent loop.
 - [Milestones](Milestones) — the release rules and the Fixes / Next / Later roadmap; the measured record of V1–V3 is in [docs/measurements.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/measurements.md).
 - [Open questions](Open-questions) — decisions not yet made.
-- [Decision log](Decision-log) — moved to [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md).
+- [Decision log](Decision-log) — moved to [docs/decisions/](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decisions/).
 - [Sources](Sources) — moved to [docs/sources.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/sources.md).
 
 ## Contents
