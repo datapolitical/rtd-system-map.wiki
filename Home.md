@@ -3,7 +3,7 @@
 # RTD system map: design specification
 
 > **Who this document is for.** It is the project's specification and decision
-> record. Every change follows the [Principles](Principles), "Zero
+> record. Every change follows the [Principles](https://github.com/datapolitical/rtd-system-map/blob/main/docs/principles.md#principles), "Zero
 > maintenance", and the evidence bar in "Validation" and
 > [docs/evaluation.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/evaluation.md). Some sections also describe the
 > maintainer's agent workflow (the status page, review page, agent progress
@@ -24,6 +24,13 @@ should look and behave. Search it before changing the map, the interface, or
 the data pipeline. When a decision changes, update this file and add a line to
 the decision log in [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md).
 
+The design record is four documents (#68): [the principles](https://github.com/datapolitical/rtd-system-map/blob/main/docs/principles.md)
+(six priorities, in order), this file (the specification), the
+[decision log](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md) (what was decided, and why), and
+[measurements](https://github.com/datapolitical/rtd-system-map/blob/main/docs/measurements.md) (what was measured, milestone by
+milestone). Update the one a change belongs to; this file stays the
+specification.
+
 The deployed front page zooms continuously from the whole district to street
 detail, using the build's drawings at several scales (["Five sheets"](Five-sheets)). Old
 `/classic/` links redirect to that page. `/zoom/` is gone, with no redirect.
@@ -32,7 +39,7 @@ earlier design stages or planned features.
 
 **Contents**
 
-- [Principles](Principles) — the six priorities, in order.
+- [Principles](https://github.com/datapolitical/rtd-system-map/blob/main/docs/principles.md#principles) — the six priorities, in order (its own document).
 - [Objective](Objective) — what the site is for and what opens.
 - [Who it is for](Who-it-is-for) — riders, people on the move, and the people who talk about the system.
 - [Why: the research behind these choices](Why) — moved to [docs/research.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/research.md).
@@ -51,7 +58,7 @@ earlier design stages or planned features.
 - [V1 review](V1-review) and [V2 review](V2-review) — moved to [docs/red-team-reviews.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/red-team-reviews.md).
 - [Architecture](Architecture) — how the build, the site and Live fit together.
 - [Unattended work](Unattended-work) — the maintainer's agent loop.
-- [Milestones](Milestones) — what each version is.
+- [Milestones](Milestones) — the release rules and the Fixes / Next / Later roadmap; the measured record of V1–V3 is in [docs/measurements.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/measurements.md).
 - [Open questions](Open-questions) — decisions not yet made.
 - [Decision log](Decision-log) — moved to [docs/decision-log.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/decision-log.md).
 - [Sources](Sources) — moved to [docs/sources.md](https://github.com/datapolitical/rtd-system-map/blob/main/docs/sources.md).
