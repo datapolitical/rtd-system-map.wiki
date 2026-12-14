@@ -1,3 +1,7 @@
+**In short:** the decisions still open (combined-service threshold, alert
+filtering, vehicle zoom, names and director districts) stay here with their
+evidence; resolved ones stay as history.
+
 - **Shared streets by combined frequency (decided 2026-11-08):** each
   street is drawn once at the rider's combined rate (see ["Bus routes"](Map-design#bus-routes)). The
   busiest are no longer capped at rail's width on sheets 1 to 3 (decided

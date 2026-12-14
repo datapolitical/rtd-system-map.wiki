@@ -1,3 +1,6 @@
+**In short:** the maintainer's worker and coordinator work through GitHub
+issues and labels. A contributor can skip this section.
+
 The map is worked on continuously in two halves that talk only through
 GitHub issue labels and comments, so either side can stop or restart
 without the other noticing.

@@ -1,3 +1,6 @@
+**In short:** five drawings anchor the continuous map, from the whole district
+to street detail. The page cuts between them and interpolates widths and type.
+
 The five sheets are the cartographic anchors for the front page's continuous
 map. The build draws the whole district at 8.75 and the network at every
 whole zoom from 10 through 16. Each drawing serves from its own zoom to the

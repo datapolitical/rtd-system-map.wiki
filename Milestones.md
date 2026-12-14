@@ -1,3 +1,7 @@
+**In short:** V1, V2 and V3 were design stages on the way to the launched
+continuous map; the roadmap now runs Fixes, Next and Later, and a release
+follows the maintainer's sign-off.
+
 1. **V1, the layout (done 2026-11-01):** the full data build, with sources
    discovered from the Experience item, frequency tiers, and checks. RTD's
    network on a plain Positron basemap, with bus lines drawn by tier, rail in

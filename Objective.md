@@ -1,3 +1,7 @@
+**In short:** open to all of Denver's transit, where it goes, how often it
+comes, and where you are. One tap turns it into Live, what is running right
+now.
+
 Open the site and see **all of Denver's transit** at a glance: where service
 goes, **how often** it comes, and where you are in relation to it. That's
 what people expect when they look up a transit map, so it's what opens.

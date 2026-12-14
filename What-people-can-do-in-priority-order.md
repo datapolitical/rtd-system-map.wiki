@@ -1,3 +1,6 @@
+**In short:** six rider jobs, in order: see the whole network, use Live, tap
+anything, look at other times, search, and understand rail and transfers.
+
 ## 1. See the whole network
 
 This is the map itself: what opens on a wide screen, and one tap ("Whole

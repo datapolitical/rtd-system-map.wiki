@@ -1,3 +1,7 @@
+**In short:** six priorities in order: accuracy, use, frequency, label
+ownership, calm, and looking designed. When two pull against each other, the
+higher one wins.
+
 Six principles, in priority order. When two of them pull against each other,
 the higher one wins (Chris, 2026-11-10). The sections named after each carry
 the detail.

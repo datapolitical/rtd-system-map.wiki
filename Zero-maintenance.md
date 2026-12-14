@@ -1,5 +1,8 @@
 *RTD's changes flow through automatically*
 
+**In short:** derive the network from RTD's data, rebuild and look before
+publishing, and never let a bad update break the site.
+
 When RTD edits its map or publishes a new schedule, nobody should have to
 touch the code for routine changes: new or retired routes, a new rail line,
 recolored lines, moved stops, new Park-n-Rides, a new runboard, or RTD

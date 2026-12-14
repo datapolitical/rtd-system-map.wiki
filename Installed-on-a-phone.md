@@ -1,3 +1,6 @@
+**In short:** a web page that from the second launch feels like an app, with
+no native build and no app store.
+
 The site is a web page and stays one. On a phone it should be
 indistinguishable from an app from the second launch onward, and everything
 here is reachable from a URL: no app store, no native build, no Mac.

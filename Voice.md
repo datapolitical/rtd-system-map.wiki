@@ -1,3 +1,6 @@
+**In short:** use riders' words, always say when, and never mix live service
+with scheduled service.
+
 - Name things the way riders do: "Every 10 min", "Rush hours only", "No
   Sunday service". Never "headway" or "runboard".
 - Say when. In Live, "Every 10 min now", "Not running now, starts 5:12am",

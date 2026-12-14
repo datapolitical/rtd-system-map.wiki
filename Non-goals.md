@@ -1,3 +1,6 @@
+**In short:** the site is not a trip planner, a fare seller or an account
+service. It links out for those jobs.
+
 - **Trip planning (A to B directions).** Google Maps and Transit do this well.
   Link out to them instead: place, stop, and "From here" panels have a
   Directions link that opens transit directions to that spot in Google Maps,

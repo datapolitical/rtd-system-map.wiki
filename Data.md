@@ -1,3 +1,6 @@
+**In short:** RTD's ArcGIS layers and GTFS supply the network, schedules and
+live vehicles; OpenStreetMap supplies the ground and place search.
+
 All data is public. The network, its schedules and its live trains come from
 RTD. Two things come from OpenStreetMap:
 

@@ -1,3 +1,6 @@
+**In short:** a model acting as a new rider tries named tasks in a phone-size
+browser, and a confident wrong answer ranks worst.
+
 Before a version is called done, the agent tries the applicable tasks in a
 phone-size browser and measures completion, time and wrong answers. Physical
 device behavior is checked separately where the available tools cannot verify it.

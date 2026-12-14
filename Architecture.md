@@ -1,3 +1,6 @@
+**In short:** RTD data flows through one build into static sheets and tiles,
+while one Live relay polls RTD and pushes changes to open pages.
+
 ```
 hourly check (refresh/watch.mjs) ── RTD changed? ──> phone alert
 

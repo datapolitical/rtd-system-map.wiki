@@ -1,3 +1,6 @@
+**In short:** riders choosing service at a place, riders on the move who need
+what is running, and the people who explain the system to others.
+
 **People finding out what transit they can use** at a specific place:
 everyday riders (at home, at a new job), new residents, apartment hunters,
 occasional riders, visitors. They want the whole network and how often each

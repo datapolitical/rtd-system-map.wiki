@@ -1,3 +1,6 @@
+**In short:** one calm map, a few 44 px controls, panels that explain what was
+tapped, search, and shareable links.
+
 **Clean, at the quality of the best product design,** in this site's own
 look rather than anyone else's: nothing on screen without a job, a few
 controls all the same size (44 px), solid white with soft depth instead of

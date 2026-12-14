@@ -1,3 +1,7 @@
+**In short:** four drawing rules serve the principles: trains in color, buses
+in ink; name what can be read as named; every mark earns its place; no name
+covers a line.
+
 Four rules shape the drawing, and each serves one of the numbered principles
 at the top of this document (see ["Principles"](Principles)): trains in color, buses in ink
 serves 3, so frequency and mode read at a glance; name what can be read as

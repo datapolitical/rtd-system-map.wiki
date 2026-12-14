@@ -1,3 +1,6 @@
+**In short:** one card per drawing change, with the Accurate, Legible and
+Smooth gates and ten rows scored from evidence, never invented.
+
 Every change to what the map draws is checked on this card before it is
 called done, and the card goes with it (Chris, 2026-11-08: "it has to be
 useful and look gorgeous"; "you should have clear design evaluation

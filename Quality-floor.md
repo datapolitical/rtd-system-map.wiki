@@ -1,3 +1,6 @@
+**In short:** the minimum for a change to be done: accurate, readable and
+smooth on a phone, in both themes, and working offline.
+
 - **Stable names:** a sheet keeps the station-name positions chosen by the
   build while it is panned. Screen edges and controls crop the drawing;
   they do not trigger alternate positions or abbreviations. Place names
