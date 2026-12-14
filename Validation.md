@@ -14,8 +14,10 @@ Not whether anyone likes the map (see "Preference is not performance" under
    weekday noon? At 9pm?
 6. Is anything wrong on the W Line right now?
 
-Tasks 1, 5 and 6 need Live or the key's other times; tasks 2 to 4 should work
-from the opening view without either.
+Tasks 1, 5 and 6 need Live (task 3's Sunday and task 5's 9pm half also need
+the secondary other-times feature, #297, not built now); tasks 2 to 4 should
+work from the opening view without either. The opening view is one time,
+weekday daytime (decided 2026-12-13, #233).
 
 **Who tries them.** The implementation agent, using the available browser
 tools and direct data checks, with rendered inspection as well as assertions.

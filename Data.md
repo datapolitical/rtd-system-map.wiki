@@ -85,11 +85,11 @@ follows the time the map shows:
 
 | Time shown | Window |
 |---|---|
-| Weekday daytime (the full map, the default) | 9am to 3pm on a representative weekday |
-| Saturday, Sunday | 9am to 3pm on a representative date |
-| Weekday evening | 7 to 10pm on a representative weekday |
+| Weekday daytime (the full map, the default, decided 2026-12-13, #233) | 9am to 3pm on a representative weekday |
+| Saturday, Sunday (secondary, opt-in; part of PMTiles #297, not built now) | 9am to 3pm on a representative date |
+| Weekday evening (secondary, opt-in; part of PMTiles #297, not built now) | 7 to 10pm on a representative weekday |
 | Live | the next 90 minutes of today's service |
-| A day and time you pick | the 90 minutes from then, on that date's service |
+| A day and time you pick (with the secondary other-times feature, #297) | the 90 minutes from then, on that date's service |
 
 Times are Denver's, whatever time zone the device is set to. Representative
 dates come from the feed's calendar (see Rule 1). Live and a picked time use
@@ -232,8 +232,9 @@ publishes:
   FlexRide page (a named constant in `public/js/select.js`).
 - **A schedule summary:** each route's departure times at its reference stop,
   for each direction and service pattern, plus the calendar with its
-  exceptions. It loads in the background after the map draws, so Live and
-  the other times switch instantly. It must stay small: tens of KB
+  exceptions. It loads in the background after the map draws, so Live
+  switches instantly (and, when other times are built as a secondary
+  feature under PMTiles #297, those times too). It must stay small: tens of KB
   compressed, measured on every build.
 - **Per-route timetables:** compact stop patterns with trip start times and
   offsets, one small file per route. They load when a stop, station, or route

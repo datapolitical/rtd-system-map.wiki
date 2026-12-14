@@ -3,12 +3,16 @@
   busiest are no longer capped at rail's width on sheets 1 to 3 (decided
   2026-11-15, decision log). Still open: the right threshold for strands against a core line
   (six routes today).
-- **Span (decided 2026-11-08):** "Frequent" does not also require all-day
-  service. A strict test (4 or more departures in every hour from 6am to 8pm)
-  leaves only 4 routes: FreeRide, 15, 31, and SKIP, and even 15-minute rail
-  fails it at the edges of the day. Lines keep the frequency of the window
-  the Key names ("Weekdays, 9am to 3pm"), and span shows by switching times
-  (milestone 8: Saturday, Sunday, evening), not as a stricter tier.
+- **Span (decided 2026-11-08; resolved 2026-12-13, #233):** "Frequent" does
+  not also require all-day service. A strict test (4 or more departures in
+  every hour from 6am to 8pm) leaves only 4 routes: FreeRide, 15, 31, and
+  SKIP, and even 15-minute rail fails it at the edges of the day. Lines keep
+  the frequency of the window the Key names. Resolved by #233 (Chris,
+  2026-12-13): the map stays at one time, weekday daytime ("Weekdays, 9am
+  to 3pm"), not as a stricter tier and not switching times on its own.
+  Span at other times (Saturday, Sunday, evening) shows only if built
+  later as a secondary, opt-in feature under PMTiles (#297, milestone 8;
+  #11 waits on #297), picked by the reader.
 - **Rail frequency (decided, weights open):** weekday midday, A, C, E, G, R,
   T, and W run every 15 minutes; N every 30; and B hourly. (The feed's D
   trips are positioning trains and aren't drawn; see ["Trains that aren't a

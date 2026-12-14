@@ -10,9 +10,10 @@ its next departures in either view.
 
 **People who talk about the system.** Advocates, journalists, and elected
 officials need a clear picture of where Denver has useful transit and when.
-A frequency map at any time of the week ("here's Denver's Sunday network")
-is that picture, and every view can be shared as a link. They need no extra
-features.
+The opening picture is one time, weekday daytime (decided 2026-12-13,
+#233); a frequency map at another time of the week ("here's Denver's Sunday
+network") is a secondary, opt-in view under PMTiles (#297), when built,
+and every view can be shared as a link. They need no extra features.
 
 ---
 

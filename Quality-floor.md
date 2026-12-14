@@ -148,8 +148,10 @@
     and the key, and a read off a GPU canvas waits for the GPU. That wait
     was over half the page's opening main-thread time (#105).
 - **Offline:** after the first visit, a service worker keeps the page, the
-  map data, and the schedule, so the full map, other times, and scheduled
-  departures work with no signal (underground at Union Station, say). Live
+  map data, and the schedule, so the full map and scheduled departures
+  work with no signal (underground at Union Station, say) — and, when
+  other times are built as a secondary feature under PMTiles (#297),
+  those too. Live
   says it's offline. Tiles already seen are kept up to a size cap.
   This is dependable only once the site is on the Home Screen, where
   Safari's seven-day deletion of a site's storage does not apply (see

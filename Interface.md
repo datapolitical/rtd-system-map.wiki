@@ -353,8 +353,11 @@ key says so. Every swatch is taken from `public/js/sheets/style.js`'s
 constants (`public/js/sheets/key.js` builds the rows), so the key cannot
 drift from the map. The stop-group box (#198) is separate and unchanged.
 
-Once the other times (Weekday evening, Saturday, Sunday, Pick a day and
-time) are built, they go under the title.
+Other times are a secondary, opt-in feature worked out as part of PMTiles
+(#297; decided 2026-12-13, #233). When they are built (Weekday evening,
+Saturday, Sunday, Pick a day and time — reader-picked, never switching to
+now on its own), they go under the title. Until then the title names the
+one time the map shows: weekday daytime.
 
 It shows what a symbol means, not statistics about it: no route counts.
 Rows appear only when the data has that thing (the closed-station row only

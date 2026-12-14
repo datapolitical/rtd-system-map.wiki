@@ -226,10 +226,20 @@ of this address?" in under 30.
 
 ## 4. Other times of the week
 
-The full map shows weekday daytime, and its key says so. The key also offers
-Weekday evening, Saturday, Sunday, or a day and time you pick:
+Decided 2026-12-13 (#233, Chris): the map stays a picture of service at one
+time, weekday daytime (the build's 9am–3pm measure), as it is now. Most
+transit maps work this way: it shows what the system offers, not what is
+running this minute, and someone looking late at night may be planning the
+next day and want the full map. The key says so ("Weekdays, 9am to 3pm").
 
-- The map redraws for the time you chose, and the key's title says which.
+Other times (Weekday evening, Saturday, Sunday) become a secondary,
+opt-in feature, worked out as part of PMTiles (#297), not now; nothing
+from the #233 candidates is built under #233. If other times are built
+later:
+
+- The reader picks the time; the map never switches to the current time
+  on its own. (Live is separate: it shows the next 90 minutes.)
+- The map redraws for the time chosen, and the key's title says which.
 - The choice is part of the link, so "Denver's Sunday network" can be shared.
 - Turning on Live replaces the chosen time with now. Turning it off returns
   to the chosen time.

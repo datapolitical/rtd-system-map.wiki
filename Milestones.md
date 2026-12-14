@@ -59,7 +59,8 @@
       *Done when:* every route and station can be opened by keyboard, and a
       tapped route is unmistakable on a phone.
 3. **V3, right now: what the map says matches the moment.** Fix what the
-   V2 review found, then finish Live and other times, in this order. Steps
+   V2 review found, then finish Live (other times are secondary under
+   PMTiles #297, decided 2026-12-13 in #233), in this order. Steps
    1 to 7 are the first screen, each a few hours and independent of the
    schedule work; 8 to 10 are the build; 11 closes the version.
    1. **Station marks hold their theme.** Withdrawn 2026-11-07: pixel
@@ -144,12 +145,16 @@
       the dot's states (fresh, stale, off) are named in the Key's Live row.
       *Done when:* Live on at any zoom shows something live or says why
       not, and nothing on the pill can be read as the time of day.
-   8. **Other times: the key's time choices.** The schedule summary in the
-      build (tiers per route for weekday midday, weekday evening, Saturday,
-      Sunday, and now), and a chooser in the Key's title. The Key opens on
-      the time it is, so a Saturday morning says Saturday.
-      *Done when:* validation task 5 is answerable, and the Key never names
-      a time other than the one the lines are drawn for.
+   8. **Other times: the key's time choices (secondary, under PMTiles #297;
+      decided 2026-12-13, #233).** Not built now: the main map stays at
+      weekday daytime. When PMTiles lands, work out evening, Saturday and
+      Sunday as an opt-in secondary view here (#11 waits on #297): the
+      schedule summary in the build (tiers per route for weekday midday,
+      weekday evening, Saturday, Sunday, and now), and a chooser in the
+      Key's title. The reader picks the time; the Key never switches to
+      the current time on its own.
+      *Done when:* validation task 5 is answerable at the picked time, and
+      the Key never names a time other than the one the lines are drawn for.
    9. **Live tiers and hairlines.** From the summary and the feeds, the
       next-90-minute tier per route when Live is on, hairlines for lines not
       running with when they start, holding a tier a few minutes at the
@@ -177,7 +182,8 @@
    (14.5 since step 5), jumping to each reported position; a tap on a vehicle opens its route; Live is
    remembered between visits; stale or missing positions are said so. The
    build learns the realtime route names. Not done: the schedule summary and
-   live tiers, the not-running hairlines, the key's time choices, alerts on
+   live tiers, the not-running hairlines, the key's time choices (secondary
+   under PMTiles #297; the map stays weekday daytime, #233), alerts on
    the map (the relay carries them, the page doesn't draw them yet),
    predictions and vehicle panels.
 4. **From here, search, near me, shareable links, Directions.**
@@ -234,8 +240,10 @@ The roadmap now uses three open milestones (Chris, 2026-12-06):
    - End-to-end route tracing (#251), including route ends and a view that
      leaves room for the panel. Existing highlight and stop picking are its
      starting point.
-   - Other times: first measure and choose how their drawings fit (#233),
-     then add Saturday, Sunday and evening (#11).
+   - Other times (decided 2026-12-13, #233): the map stays at one time,
+     weekday daytime. Saturday, Sunday and evening are a secondary,
+     opt-in feature worked out as part of PMTiles (#297; #11 waits on
+     #297), reader-picked and never switching to now on its own.
 3. **Later.** Unscheduled work: sharing (#183 to #189), joint lettering
    and basemap names (#331, #235), visual overrides (#64), ground and
    water/area lettering (#241, #242), edge letters, relief, archive packing,
