@@ -18,7 +18,9 @@ Not whether anyone likes the map (see "Preference is not performance" under
 6. Is anything wrong on the W Line right now?
 
 Tasks 1, 5 and 6 need Live (task 3's Sunday and task 5's 9pm half also need
-the secondary other-times feature, #297, not built now); tasks 2 to 4 should
+the secondary other-times feature, built in the Key #11: task 3's Sunday
+figure is in the route panel's rows and on the Sunday-drawn map; task 5's
+9pm half is the Weekday evenings view); tasks 2 to 4 should
 work from the opening view without either. The opening view is one time,
 weekday daytime (decided 2026-12-13, #233).
 

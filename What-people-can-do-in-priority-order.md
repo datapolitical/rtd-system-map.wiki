@@ -247,17 +247,22 @@ transit maps work this way: it shows what the system offers, not what is
 running this minute, and someone looking late at night may be planning the
 next day and want the full map. The key says so ("Weekdays, 9am to 3pm").
 
-Other times (Weekday evening, Saturday, Sunday) become a secondary,
-opt-in feature, worked out as part of PMTiles (#297), not now; nothing
-from the #233 candidates is built under #233. If other times are built
-later:
+Other times (Weekday evening, Saturday, Sunday) are a secondary,
+opt-in feature in the Key (#11, built 2026-12-14, after PMTiles #297 landed):
+the build measures each street at those times as it measures weekday midday,
+and the page switches between the measured classes by the chosen time.
 
 - The reader picks the time; the map never switches to the current time
   on its own. (Live is separate: it shows the next 90 minutes.)
-- The map redraws for the time chosen, and the key's title says which.
-- The choice is part of the link, so "Denver's Sunday network" can be shared.
-- Turning on Live replaces the chosen time with now. Turning it off returns
-  to the chosen time.
+- The map redraws for the time chosen, and the Key says which, under its
+  title ("Showing Sunday, 9am to 3pm"), with the hours from the build's
+  measured windows.
+- The choice is part of the link (`?time=sunday`), so "Denver's Sunday
+  network" can be shared.
+- Turning on Live replaces the chosen time with now (the chooser sleeps).
+  Turning it off returns to the chosen time.
+- A day and time you pick remains unbuilt: the three typical times above
+  are the Key's choices.
 
 ## 5. Find anything
 

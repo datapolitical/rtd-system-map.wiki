@@ -41,10 +41,10 @@ The roadmap now uses three open milestones (Chris, 2026-12-06):
    - End-to-end route tracing (#251), including route ends and a view that
      leaves room for the panel. Existing highlight and stop picking are its
      starting point.
-   - Other times (decided 2026-12-13, #233): the map stays at one time,
-     weekday daytime. Saturday, Sunday and evening are a secondary,
-     opt-in feature worked out as part of PMTiles (#297; #11 waits on
-     #297), reader-picked and never switching to now on its own.
+   - Other times (decided 2026-12-13, #233; built 2026-12-14, #11): the map
+     opens at one time, weekday daytime. Saturday, Sunday and evening are
+     a secondary, opt-in feature in the Key, reader-picked and never
+     switching to now on its own; Live replaces the chosen time while on.
 3. **Later.** Unscheduled work: sharing (#183 to #189), joint lettering
    and basemap names (#331, #235), visual overrides (#64), ground and
    water/area lettering (#241, #242), edge letters, relief, archive packing,

@@ -271,7 +271,8 @@ also the keyboard path to every route.
 ## Shareable links
 
 The URL reflects what's open (`#route=15`, `#station=…`, `#here=lat,lon`) and
-when (`#at=sunday`, `#at=2026-11-27T18:00`, `#live`), so any view can be
+when (`#at=sunday`, `#at=2026-11-27T18:00`, `#live`) in the older design;
+on today's sheets it is the address below, so any view can be
 shared or bookmarked.
 
 The address is the share link (#14). It holds the current fractional zoom,
@@ -282,7 +283,9 @@ clears the pick. A plain visit keeps its plain address until the view changes.
 An address that names no view or a centre off the map opens the default
 view. Routes removed from the build are dropped from old links. A mode other
 than Network follows the view as `?mode=live` or `?mode=go` (#400); Go's rider
-position is never written.
+position is never written. The chosen time (#11) follows beside it as
+`?time=sunday` (or `?mode=live&time=sunday` under Live), weekday daytime
+writing nothing; picking a time rewrites only that part, never the centre.
 
 ## Link preview
 
@@ -382,11 +385,16 @@ key says so. Every swatch is taken from `public/js/sheets/style.js`'s
 constants (`public/js/sheets/key.js` builds the rows), so the key cannot
 drift from the map. The stop-group box (#198) is separate and unchanged.
 
-Other times are a secondary, opt-in feature worked out as part of PMTiles
-(#297; decided 2026-12-13, #233). When they are built (Weekday evening,
-Saturday, Sunday, Pick a day and time — reader-picked, never switching to
-now on its own), they go under the title. Until then the title names the
-one time the map shows: weekday daytime.
+Other times are a secondary, opt-in feature under the title (#11, built
+2026-12-14; decided 2026-12-13, #233): a line naming the time the lines are
+drawn for ("Showing Sunday, 9am to 3pm", hours from the build's windows)
+and four picks — Weekday daytime, Weekday evenings, Saturday, Sunday —
+reader-picked, never switching to now on its own. Picking one redraws the
+streets at that time (each street carries its measured class there; a
+street with no bus then is a faint hairline, a few trips then the dotted
+part-time line far out) and writes `?time=` in the address. While Live is
+on the picks sleep and the line reads "Live, next 90 minutes"; Live off
+brings the chosen time back. A day and time you pick is not built.
 
 It shows what a symbol means, not statistics about it: no route counts.
 Rows appear only when the data has that thing (the closed-station row only

@@ -14,9 +14,10 @@ evidence; resolved ones stay as history.
   the frequency of the window the Key names. Resolved by #233 (Chris,
   2026-12-13): the map stays at one time, weekday daytime ("Weekdays, 9am
   to 3pm"), not as a stricter tier and not switching times on its own.
-  Span at other times (Saturday, Sunday, evening) shows only if built
-  later as a secondary, opt-in feature under PMTiles (#297, milestone 8;
-  #11 waits on #297), picked by the reader.
+  Span at other times (Saturday, Sunday, evening) shows in the secondary,
+  opt-in Key chooser built under #11 (2026-12-14), picked by the reader:
+  a street draws at the frequency of the window the chooser names, as at
+  weekday midday.
 - **Rail frequency (decided, weights open):** weekday midday, A, C, E, G, R,
   T, and W run every 15 minutes; N every 30; and B hourly. (The feed's D
   trips are positioning trains and aren't drawn; see ["Trains that aren't a

@@ -102,10 +102,10 @@ follows the time the map shows:
 | Time shown | Window |
 |---|---|
 | Weekday daytime (the full map, the default, decided 2026-12-13, #233) | 9am to 3pm on a representative weekday |
-| Saturday, Sunday (secondary, opt-in; part of PMTiles #297, not built now) | 9am to 3pm on a representative date |
-| Weekday evening (secondary, opt-in; part of PMTiles #297, not built now) | 7 to 10pm on a representative weekday |
+| Saturday, Sunday (secondary, opt-in in the Key, #11) | 9am to 3pm on a representative date |
+| Weekday evening (secondary, opt-in in the Key, #11) | 7 to 10pm on a representative weekday |
 | Live | the next 90 minutes of today's service |
-| A day and time you pick (with the secondary other-times feature, #297) | the 90 minutes from then, on that date's service |
+| A day and time you pick (not built) | the 90 minutes from then, on that date's service |
 
 Times are Denver's, whatever time zone the device is set to. Representative
 dates come from the feed's calendar (see Rule 1). Live and a picked time use
@@ -141,7 +141,7 @@ disagree about the same route.
 | Every 30 | 16–30 min | medium |
 | Hourly | 31–60 min | thin, light |
 | Infrequent | more than 60 min, or a single trip | thin, light (the same look as hourly) |
-| Not running | no departure in the next hour (Live, picked time); no trips that day (typical times) | hairline, faint, no tag |
+| Not running | no departure in the next hour (Live, picked time); no trips in the window (the other typical times, #11) or that day (weekday midday) | hairline, faint, no tag |
 
 Hourly and infrequent stay separate in the data (`tier` keeps both) but share
 one look and one row in the key, "Every 31 min or more", because the 30-minute,
@@ -252,8 +252,9 @@ publishes:
 - **A schedule summary:** each route's departure times at its reference stop,
   for each direction and service pattern, plus the calendar with its
   exceptions. It loads in the background after the map draws, so Live
-  switches instantly (and, when other times are built as a secondary
-  feature under PMTiles #297, those times too). It must stay small: tens of KB
+  switches instantly. (The other typical times, #11, are measured in the
+  build into the tiles themselves, like weekday midday, so they switch
+  with no download at all.) It must stay small: tens of KB
   compressed, measured on every build.
 - **Per-route timetables:** compact stop patterns with trip start times and
   offsets, one small file per route. They load when a stop, station, or route

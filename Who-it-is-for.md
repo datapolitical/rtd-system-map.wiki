@@ -15,7 +15,7 @@ its next departures in either view.
 officials need a clear picture of where Denver has useful transit and when.
 The opening picture is one time, weekday daytime (decided 2026-12-13,
 #233); a frequency map at another time of the week ("here's Denver's Sunday
-network") is a secondary, opt-in view under PMTiles (#297), when built,
+network") is a secondary, opt-in view in the Key (#11, built 2026-12-14),
 and every view can be shared as a link. They need no extra features.
 
 ---
