@@ -226,8 +226,14 @@ next one?" and "is anything wrong?" in either view, Live or not:
 Built on today's sheets (2026-11-27, #13): a stop's and a station's card
 show the next departures, live where RTD has a prediction and scheduled
 otherwise (see "Departures", "Live times on a card"). Alerts in panels and
-the vehicle panel are not built; the vehicle panel and alert marks on the
-map wait for Live on the zoomable map (#251).
+the vehicle panel followed with Live on the zoomable map (2026-12-14, #13):
+a stop's, station's and line's card shows every in-effect alert naming its
+stops or routes, while alerts are arriving fresh (see "Alerts on a card"),
+a line's card lists its vehicles now, and tapping a vehicle in Live opens
+its panel — route, where it is headed and its next stop, how late it is
+when a prediction matches its trip, and how full. The words are their own
+code (`public/js/panel/alerts.js`, `public/js/panel/vehicle.js`), like the
+departures panel's.
 
 *Done when:* someone can answer "when's the next bus I can catch from here?"
 in under 20 seconds, and "what's the most frequent bus within a 5-minute walk
