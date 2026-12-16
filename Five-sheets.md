@@ -192,10 +192,11 @@ How it is built:
   its own lines, and a near one puts its letters on the first name. A hall
   long enough is lettered down its length with what it is ("Bus concourse"
   where the data says underground, "Bus station" otherwise), and street
-  names give way to it. From sheet 3 a bus station that is not a rail
+  names give way to it. From zoom 13 (the zoom-13 drawing, the earliest the
+  whole-zoom redraw allows) a bus station that is not a rail
   station's (Civic Center, Downtown Boulder) is named beside its hall, as a
   station is, on whichever side has room once the route numbers are
-  placed. A place the ground map names the same as a station
+  placed (#578; below 13 the hall stays unnamed). A place the ground map names the same as a station
   is not lettered twice. Places are named by rank: cities and towns on
   sheets 1 and 2, a city's neighbourhoods on 3 and 4 (its own statistical
   neighbourhoods before smaller ones), the most important first. A place's
