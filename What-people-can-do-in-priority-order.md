@@ -284,7 +284,6 @@ drawn side by side, never on top of each other.
   places you might want to go fade in, from the points-of-interest database
   the project has access to. Which database, and how it's updated and
   licensed, is an open question.
-- **Spanish.** The interface in Spanish, chosen from the device's language.
 
 ---
 

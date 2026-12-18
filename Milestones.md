@@ -45,14 +45,15 @@ The roadmap now uses three open milestones (Chris, 2026-12-06):
      opens at one time, weekday daytime. Saturday, Sunday and evening are
      a secondary, opt-in feature in the Key, reader-picked and never
      switching to now on its own; Live replaces the chosen time while on.
-3. **Later.** Unscheduled work: sharing (#183 to #189), joint lettering
-   and basemap names (#331, #235), visual overrides (#64), ground and
-   water/area lettering (#241, #242), edge letters, relief, archive packing,
-   broader QA tools and research. These remain open with their acceptance
-    criteria; they are deferred, not cancelled. Live tiers and not-running
-    hairlines (#12) shipped 2026-12-14, completing Live 2a: running means a
-    departure inside the next hour, and a line changes tier only once the new
-    tier has held about ten minutes (see "Live window").
+3. **Later.** Unscheduled work: sharing (#183 to #189), edge letters,
+    relief, archive packing, broader QA tools and research. These remain open
+    with their acceptance criteria; they are deferred, not cancelled. Live
+    tiers and not-running hairlines (#12) shipped 2026-12-14, completing
+    Live 2a: running means a departure inside the next hour, and a line
+    changes tier only once the new tier has held about ten minutes (see "Live
+    window").
+
+Moved out of Later (implemented): visual overrides #64 (`scripts/visual-fixes.json`, read by `scripts/sheets.mjs`); joint lettering #331 for station names, route lists and street names (build: `scripts/lib/sheets.mjs`, `scripts/basenames.mjs`; renderer: `public/js/sheets/style.js` `FADE_BASES`, `fadeLetterLayer`); water/area names #241/#242 (build: `scripts/lib/basemap.mjs` `groundBuildNeeds`/`groundBuildDraws`; renderer: `public/js/sheets/style.js` `WATER_SIZE`, `WATER_SPACING`, `AREA_SPACING`, `AREA_MAX_WIDTH`, `placeClassesAt`). The #235 ground-name adapter for renderer consumption remains open (`scripts/lib/basenames.mjs` `GROUND_NAME_CONTRACT`).
 
 Fixes remains active alongside the feature queue. The former v1.2 milestone
 is now Fixes, and v2.x is Next. The empty v2, v1.3 and Parked milestones are
