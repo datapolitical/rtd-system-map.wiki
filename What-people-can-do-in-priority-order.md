@@ -267,11 +267,13 @@ and the page switches between the measured classes by the chosen time.
 ## 5. Find anything
 
 One search box for routes (by number or name), stations, Park-n-Rides, stops
-(by name or stop number), landmarks, and street addresses.
+(by name or stop number), landmarks, street intersections, and street
+addresses.
 
-Built so far: routes, rail stations, Park-n-Rides and transit centers, and
-bus stops (on the classic map 2026-11-06; on today's sheets 2026-11-27, #238).
-Landmarks and street addresses are not built.
+Built so far: routes, rail stations, Park-n-Rides and transit centers, bus
+stops (on the classic map 2026-11-06; on today's sheets 2026-11-27, #238),
+landmarks (2026-12-19, #965) and street intersections (2026-12-19, #966).
+Street addresses are not built.
 
 ## 6. Understand rail and transfers
 
