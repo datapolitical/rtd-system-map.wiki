@@ -89,7 +89,7 @@ every hour   timer on our machine (refresh/watch.mjs)
    changed?  ──yes──> one phone alert; nothing is rebuilt
 
 when we choose   npm run build:data on our machine (download, checks, sheets,
-                 loading pictures) ─> look at it ─> npm run deploy
+                 place names, loading pictures) ─> look at it ─> npm run deploy
                    └─> publish check, then wrangler uploads public/ to
                        Cloudflare Pages (from main: the live site)
 ```
