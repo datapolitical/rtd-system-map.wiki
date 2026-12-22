@@ -258,6 +258,12 @@ the stretch note and "here" are not on the sheets, since which stretch is
 under the finger is the drawing's to say. Data built before a row existed
 leaves that row out.
 
+When the feed's last date is past (#1198), the card says the schedule may be
+out of date, with the date it runs to (`meta.json`'s feed end), under its
+hint and above the fold: the frequency rows would otherwise read as current.
+The comparison uses the device's date, since the route panel knows no time
+zone.
+
 The panel's words are their own code (`public/js/panel/route.js`): it takes
 a route's directory entry and returns the rows, with no page and nothing of
 the sheets in it (`test/panel-route.test.mjs` fails if it names them). The
